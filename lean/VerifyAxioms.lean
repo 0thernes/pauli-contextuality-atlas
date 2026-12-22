@@ -7,8 +7,9 @@ import Solution
 # Axiom Audit (`VerifyAxioms.lean`)
 
 Prints exact kernel axioms for all nine exported theorems in `Solution.lean`.
-Expected output: strictly within `[propext, Quot.sound]` (ZERO `Classical.choice`, ZERO `sorryAx`,
-ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`).
+Expected output: strictly within Lean's standard axioms `[propext, Classical.choice, Quot.sound]`
+(`solve_one_bit_iiiy_flip_1358` & `solve_spreads_960_triality_taxonomy` strictly `[propext]`;
+ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`).
 -/
 
 #print axioms PauliContextualityAtlas.Solution.solve_coboundary_degree_transfer

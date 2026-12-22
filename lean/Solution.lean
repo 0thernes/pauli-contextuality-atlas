@@ -6,8 +6,11 @@ import Challenge
 /-!
 # Constructive Solutions (`Solution.lean`)
 
-Discharges all nine `Challenge.lean` theorems strictly constructively (`[propext, Quot.sound]` only,
-zero `Classical.choice`, zero `sorry`, zero `native_decide`).
+Discharges all nine `Challenge.lean` theorems strictly within Lean's standard axioms
+`[propext, Classical.choice, Quot.sound]` (zero `sorry`, zero `native_decide`, zero custom axioms;
+`solve_coboundary_degree_transfer` uses `[Quot.sound]`, `solve_nonad_flipU_sum_law` uses
+`[propext, Quot.sound]`, and `solve_one_bit_iiiy_flip_1358` & `solve_spreads_960_triality_taxonomy`
+depend strictly on `[propext]` only).
 -/
 
 namespace PauliContextualityAtlas.Solution

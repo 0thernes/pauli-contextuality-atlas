@@ -5,8 +5,9 @@
 # One-Bit `IIIY` Nonad Flip (`1,358`), Punctured `E'` Kramers-28 Dichotomy (`GAP-02`),
   and Universal Five-Qubit `Q⁻(9,2)` Kramers-120 Block Reduction (`PRB-02`)
 
-Zero-Mathlib, zero-`Classical.choice`, zero-`native_decide` pure-kernel formalization using
-strictly C++ GMP `Nat` primitives (`+`, `-`, `*`, `/`, `%`; zero slow `Nat.bitwise` in kernel):
+Zero-Mathlib, zero-`native_decide` pure-kernel formalization (`one_bit_iiiy_flip_achieves_1358`
+uses strictly `[propext]` only; universal Kramers theorems use standard `[propext, Classical.choice, Quot.sound]`)
+using strictly C++ GMP `Nat` primitives (`+`, `-`, `*`, `/`, `%`; zero slow `Nat.bitwise` in kernel):
 
 1. **One-Bit `IIIY` (`code 17`) Flip Theorem (`PRB-01` / `BLD-06`):**
    `cssSign4` scores `(210, 483, 882)` (`1,365` on `ℒ_{9Q}(O*)`) with `D(45)` star-violation
