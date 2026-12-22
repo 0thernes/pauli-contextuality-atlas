@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d_type" for="node" attr.name="type" attr.type="string"/>
+  <key id="d_label" for="node" attr.name="label" attr.type="string"/>
+  <key id="d_rel" for="edge" attr.name="relation" attr.type="string"/>
+  <graph id="PauliContextualityAtlas" edgedefault="directed">
+    <node id="DOM-SYMP"><data key="d_type">domain</data><data key="d_label">Symplectic Geometry &amp; Doilies</data></node>
+    <node id="DOM-SPEC"><data key="d_type">domain</data><data key="d_label">Spectral &amp; Hoggar Bounds</data></node>
+    <node id="DOM-COHO"><data key="d_type">domain</data><data key="d_label">Cohomology, Hypergrams &amp; Parity Circuits</data></node>
+    <node id="DOM-SAT"><data key="d_type">domain</data><data key="d_label">SAT/MaxSAT, SDP &amp; Orbit Censuses</data></node>
+    <node id="DOM-QEC"><data key="d_type">domain</data><data key="d_label">Magic, Lambda-Polytopes &amp; QEC/QSS</data></node>
+    <node id="DOM-LEAN"><data key="d_type">domain</data><data key="d_label">6-Kernel Lean 4 Formalization</data></node>
+    <node id="DOM-PHYS"><data key="d_type">domain</data><data key="d_label">Nonlocal Games, Noise &amp; Simulation</data></node>
+    <node id="ORG-SANIGA"><data key="d_type">origin</data><data key="d_label">Saniga-Holweck-Muller-Kelleher-Giorgetti-Levay Network</data></node>
+    <node id="ORG-JONAH"><data key="d_type">origin</data><data key="d_label">B. W. Jonah Spectral Corpus</data></node>
+    <node id="ORG-LGG"><data key="d_type">origin</data><data key="d_label">Li-Gupta-Ganesh-Bright SAT+CAS</data></node>
+    <node id="ORG-FOUNDATIONS"><data key="d_type">origin</data><data key="d_label">Cohomology / Magic / Games Foundations</data></node>
+    <node id="ORG-AI-ATP"><data key="d_type">origin</data><data key="d_label">AI Discovery &amp; Multi-Kernel Checkers</data></node>
+    <node id="ORG-0THERNES"><data key="d_type">origin</data><data key="d_label">0thernes 9-Repo Quantum Portfolio</data></node>
+    <node id="TWR-1"><data key="d_type">tower</data><data key="d_label">Tower I: N=2..8 Polar-Space Degree Ladder</data></node>
+    <node id="TWR-2"><data key="d_type">tower</data><data key="d_label">Tower II: Q+(7,2) Triality, Ovoids &amp; Nonad</data></node>
+    <node id="TWR-3"><data key="d_type">tower</data><data key="d_label">Tower III: Doily Cohomology &amp; Zero-Cone</data></node>
+    <node id="TWR-4"><data key="d_type">tower</data><data key="d_label">Tower IV: Spectral -&gt; Parity-Circuit -&gt; MET-SDP</data></node>
+    <node id="TWR-5"><data key="d_type">tower</data><data key="d_label">Tower V: 7-Level Formal Assurance Hierarchy</data></node>
+    <node id="TWR-6"><data key="d_type">tower</data><data key="d_label">Tower VI: Physical &amp; QEC/QSS Resources</data></node>
+    <node id="BRG-01"><data key="d_type">bridge</data><data key="d_label">Bridge 1: Hypergrams &lt;-&gt; H^1 &lt;-&gt; Parity Circuits</data></node>
+    <node id="BRG-02"><data key="d_type">bridge</data><data key="d_label">Bridge 2: Kramers-28 &lt;-&gt; E'=252 &lt;-&gt; Q-(9,2)</data></node>
+    <node id="BRG-03"><data key="d_type">bridge</data><data key="d_label">Bridge 3: Complement V(L_9Q) = V(W) - V(M)</data></node>
+    <node id="BRG-04"><data key="d_type">bridge</data><data key="d_label">Bridge 4: D_4 Triality Ovoids &lt;-&gt; 960 Spreads</data></node>
+    <node id="BRG-05"><data key="d_type">bridge</data><data key="d_label">Bridge 5: Pauli Degree &lt;-&gt; Ray-KS Pools</data></node>
+    <node id="BRG-06"><data key="d_type">bridge</data><data key="d_label">Bridge 6: Pauli Degree &lt;-&gt; CNC Lambda-Polytopes</data></node>
+    <node id="BRG-07"><data key="d_type">bridge</data><data key="d_label">Bridge 7: Real Solids &lt;-&gt; Pentagon/Heptagon QSS</data></node>
+    <node id="BRG-08"><data key="d_type">bridge</data><data key="d_label">Bridge 8: AI Discovery &lt;-&gt; 6-Kernel Palomar Gate</data></node>
+    <node id="PRB-01"><data key="d_type">open_problem</data><data key="d_label">OPEN: Nonad L_9Q(O) in [1260, 1358]</data></node>
+    <node id="PRB-02"><data key="d_type">open_problem</data><data key="d_label">OPEN: 5Q/6Q Ladder Q-(9,2)..W(11,2)</data></node>
+    <node id="PRB-03"><data key="d_type">open_problem</data><data key="d_label">OPEN: 960 Spreads 2+2 Splits vs Zero-Two Gap</data></node>
+    <node id="PRB-04"><data key="d_type">open_problem</data><data key="d_label">OPEN: 5Q Q+(9,2) Subgeometries &amp; 2+3/3+4 QSS</data></node>
+    <node id="PRB-05"><data key="d_type">open_problem</data><data key="d_label">OPEN: All Non-Closed Floor-Saturating Sets</data></node>
+    <node id="PRB-06"><data key="d_type">open_problem</data><data key="d_label">OPEN: 6Q PG(5,2) Hexagons &amp; N=7,8 Optima</data></node>
+    <node id="PRB-07"><data key="d_type">open_problem</data><data key="d_label">OPEN: All-n CNC Lambda-Polytope Conj 1 &amp; 2</data></node>
+    <node id="PRB-08"><data key="d_type">open_problem</data><data key="d_label">OPEN: N&gt;=5 Quadratic Doilies &amp; Hypergrams</data></node>
+    <node id="PRB-09"><data key="d_type">open_problem</data><data key="d_label">OPEN: Asymptotic Exponent of 1/2 - d/L</data></node>
+    <node id="PRB-10"><data key="d_type">open_problem</data><data key="d_label">OPEN: Doily-Game Noise Thresholds</data></node>
+    <node id="SOL-THM23"><data key="d_type">solved</data><data key="d_label">SOLVED: Triality Deletions (0,210,252,252)</data></node>
+    <node id="SOL-THM24"><data key="d_type">solved</data><data key="d_label">SOLVED: PG(N-1,2) Rigidity No-Go (4.75M gap)</data></node>
+    <node id="SOL-THM26A"><data key="d_type">solved</data><data key="d_label">SOLVED: Octad of 8 Troilies Exact 308</data></node>
+    <node id="SOL-THM27"><data key="d_type">solved</data><data key="d_label">SOLVED: 960-Ovoid AG(2,3) &amp; Zero-Two Gap</data></node>
+    <node id="SOL-THM28"><data key="d_type">solved</data><data key="d_label">SOLVED: d(E')=252 &amp; 130,560-Nonad 1365 Barrier</data></node>
+    <node id="SOL-THM29"><data key="d_type">solved</data><data key="d_label">SOLVED: Quasi-Quadrics Exact 55,107,123,127</data></node>
+    <node id="SOL-THM30"><data key="d_type">solved</data><data key="d_label">SOLVED: Kramers-28 &amp; 42/42 Q-(7,2) Orbits</data></node>
+    <node id="SOL-QCB06"><data key="d_type">solved</data><data key="d_label">SOLVED: All-N Doily Cohomology &amp; {10,12} Gap</data></node>
+    <node id="SOL-QCB07"><data key="d_type">solved</data><data key="d_label">SOLVED: All-n Real-Solid Zero-Cone Theorem</data></node>
+    <node id="SOL-CONJE"><data key="d_type">solved</data><data key="d_label">SOLVED: Conjecture E 9-Case Failure (N&gt;=4)</data></node>
+    <node id="REPO-PCL"><data key="d_type">repo</data><data key="d_label">pauli-contextuality-lab v3.9.0 (3,361 thms)</data></node>
+    <node id="REPO-PDB"><data key="d_type">repo</data><data key="d_label">pauli-doily-bridge v2.3.0 (68 choice-free)</data></node>
+    <node id="REPO-KS"><data key="d_type">repo</data><data key="d_label">kochen-specker-extremal-lab v2.3.0</data></node>
+    <node id="REPO-QPR"><data key="d_type">repo</data><data key="d_label">quantum-phasespace-rigidity v2.0.0</data></node>
+    <node id="REPO-WMS"><data key="d_type">repo</data><data key="d_label">weyl-magic-stabilizer-frontier v2.0.0</data></node>
+    <node id="REPO-WMO"><data key="d_type">repo</data><data key="d_label">weyl-magic-obstruction-frontier v1.1.1</data></node>
+    <node id="REPO-CRS"><data key="d_type">repo</data><data key="d_label">clifford-radon-stabilizers v1.1.0</data></node>
+    <node id="REPO-SCF"><data key="d_type">repo</data><data key="d_label">schur-clifford-frontier v1.1.0</data></node>
+    <node id="REPO-NMS"><data key="d_type">repo</data><data key="d_label">nonlocal-magic-spectral-frontier v2.0.0</data></node>
+
+    <edge id="e01" source="ORG-SANIGA" target="TWR-2"><data key="d_rel">originated</data></edge>
+    <edge id="e02" source="ORG-SANIGA" target="TWR-3"><data key="d_rel">originated</data></edge>
+    <edge id="e03" source="ORG-JONAH" target="TWR-1"><data key="d_rel">spectral_floor</data></edge>
+    <edge id="e04" source="ORG-JONAH" target="TWR-4"><data key="d_rel">kramers_completion</data></edge>
+    <edge id="e05" source="ORG-LGG" target="TWR-1"><data key="d_rel">certified_Q7plus_315</data></edge>
+    <edge id="e06" source="ORG-LGG" target="TWR-5"><data key="d_rel">drat_cake_lpr</data></edge>
+    <edge id="e07" source="ORG-FOUNDATIONS" target="TWR-6"><data key="d_rel">cohomology_magic_games</data></edge>
+    <edge id="e08" source="ORG-AI-ATP" target="TWR-5"><data key="d_rel">six_kernel_palomar</data></edge>
+    <edge id="e09" source="ORG-0THERNES" target="TWR-5"><data key="d_rel">formalized_all_layers</data></edge>
+    <edge id="e10" source="SOL-THM29" target="BRG-01"><data key="d_rel">instantiates</data></edge>
+    <edge id="e11" source="BRG-01" target="PRB-01"><data key="d_rel">attacks</data></edge>
+    <edge id="e12" source="BRG-01" target="PRB-08"><data key="d_rel">attacks</data></edge>
+    <edge id="e13" source="BRG-01" target="PRB-10"><data key="d_rel">informs</data></edge>
+    <edge id="e14" source="SOL-THM30" target="BRG-02"><data key="d_rel">enables</data></edge>
+    <edge id="e15" source="SOL-THM28" target="BRG-02"><data key="d_rel">reduces_via</data></edge>
+    <edge id="e16" source="BRG-02" target="PRB-02"><data key="d_rel">attacks</data></edge>
+    <edge id="e17" source="SOL-THM28" target="BRG-03"><data key="d_rel">combines_with</data></edge>
+    <edge id="e18" source="SOL-THM30" target="BRG-03"><data key="d_rel">supplies_W72_1575</data></edge>
+    <edge id="e19" source="BRG-03" target="PRB-01"><data key="d_rel">attacks</data></edge>
+    <edge id="e20" source="SOL-THM23" target="BRG-04"><data key="d_rel">motivates_triality_split</data></edge>
+    <edge id="e21" source="SOL-THM27" target="BRG-04"><data key="d_rel">dualizes_to</data></edge>
+    <edge id="e22" source="BRG-04" target="PRB-03"><data key="d_rel">attacks</data></edge>
+    <edge id="e23" source="REPO-PCL" target="BRG-05"><data key="d_rel">observable_side</data></edge>
+    <edge id="e24" source="REPO-PDB" target="BRG-05"><data key="d_rel">doily_side</data></edge>
+    <edge id="e25" source="REPO-KS" target="BRG-05"><data key="d_rel">ray_side</data></edge>
+    <edge id="e26" source="REPO-PCL" target="BRG-06"><data key="d_rel">contextuality_degree</data></edge>
+    <edge id="e27" source="REPO-QPR" target="BRG-06"><data key="d_rel">cnc_polytopes</data></edge>
+    <edge id="e28" source="REPO-WMS" target="BRG-06"><data key="d_rel">mana_sic</data></edge>
+    <edge id="e29" source="REPO-WMO" target="BRG-06"><data key="d_rel">bent_obstruction</data></edge>
+    <edge id="e30" source="REPO-NMS" target="BRG-06"><data key="d_rel">nonlocal_sre</data></edge>
+    <edge id="e31" source="BRG-06" target="PRB-07"><data key="d_rel">attacks</data></edge>
+    <edge id="e32" source="SOL-QCB07" target="BRG-07"><data key="d_rel">factorization_law</data></edge>
+    <edge id="e33" source="REPO-CRS" target="BRG-07"><data key="d_rel">stabilizer_cohomology</data></edge>
+    <edge id="e34" source="REPO-SCF" target="BRG-07"><data key="d_rel">clifford_hierarchy</data></edge>
+    <edge id="e35" source="BRG-07" target="PRB-04"><data key="d_rel">attacks</data></edge>
+    <edge id="e36" source="ORG-AI-ATP" target="BRG-08"><data key="d_rel">discovery_engine</data></edge>
+    <edge id="e37" source="TWR-5" target="BRG-08"><data key="d_rel">verification_gate</data></edge>
+    <edge id="e38" source="BRG-08" target="PRB-05"><data key="d_rel">hunts_flat_states</data></edge>
+    <edge id="e39" source="BRG-08" target="PRB-06"><data key="d_rel">hunts_N6_N8_witnesses</data></edge>
+    <edge id="e40" source="SOL-THM24" target="PRB-06"><data key="d_rel">eliminates_PG_basin</data></edge>
+    <edge id="e41" source="SOL-THM26A" target="TWR-2"><data key="d_rel">closes_L3</data></edge>
+    <edge id="e42" source="SOL-QCB06" target="TWR-3"><data key="d_rel">closes_L2_L3</data></edge>
+    <edge id="e43" source="SOL-CONJE" target="TWR-4"><data key="d_rel">exposes_carrier_blindspot</data></edge>
+    <edge id="e44" source="TWR-1" target="PRB-09"><data key="d_rel">asymptotic_limit</data></edge>
+    <edge id="e45" source="TWR-6" target="PRB-10"><data key="d_rel">noise_robustness</data></edge>
+    <edge id="e46" source="REPO-PCL" target="SOL-THM23"><data key="d_rel">verifies</data></edge>
+    <edge id="e47" source="REPO-PCL" target="SOL-THM24"><data key="d_rel">verifies</data></edge>
+    <edge id="e48" source="REPO-PCL" target="SOL-THM26A"><data key="d_rel">verifies</data></edge>
+    <edge id="e49" source="REPO-PCL" target="SOL-THM27"><data key="d_rel">verifies</data></edge>
+    <edge id="e50" source="REPO-PCL" target="SOL-THM28"><data key="d_rel">verifies</data></edge>
+    <edge id="e51" source="REPO-PCL" target="SOL-THM29"><data key="d_rel">verifies</data></edge>
+    <edge id="e52" source="REPO-PCL" target="SOL-THM30"><data key="d_rel">verifies</data></edge>
+    <edge id="e53" source="REPO-PCL" target="SOL-CONJE"><data key="d_rel">verifies</data></edge>
+    <edge id="e54" source="REPO-PDB" target="SOL-THM27"><data key="d_rel">verifies_choice_free</data></edge>
+    <edge id="e55" source="REPO-PDB" target="SOL-THM28"><data key="d_rel">verifies_decad_1365</data></edge>
+    <edge id="e56" source="REPO-PDB" target="SOL-THM29"><data key="d_rel">verifies_choice_free</data></edge>
+    <edge id="e57" source="REPO-PDB" target="SOL-QCB06"><data key="d_rel">verifies_choice_free</data></edge>
+    <edge id="e58" source="REPO-PDB" target="SOL-QCB07"><data key="d_rel">verifies_choice_free</data></edge>
+  </graph>
+</graphml>

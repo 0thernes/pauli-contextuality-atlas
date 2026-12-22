@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-22T21:55:00Z",
+  "degree_ladder": [
+    { "N": 2, "geometry": "Q+(3,2) (Peres-Mermin grid)", "pts": 9, "lines": 6, "spectral_floor": 1, "lower_bound": 1, "upper_bound": 1, "exact": true, "status": "Lean 4 (PCL + PDB QCB-004)" },
+    { "N": 2, "geometry": "W(3,2) = GQ(2,2) (Doily)", "pts": 15, "lines": 15, "spectral_floor": 2, "lower_bound": 3, "upper_bound": 3, "exact": true, "status": "Lean 4 zero-choice (PDB QCB-004, 640 optima)" },
+    { "N": 3, "geometry": "Q-(5,2) (3Q Elliptic)", "pts": 27, "lines": 45, "spectral_floor": 9, "lower_bound": 9, "upper_bound": 9, "exact": true, "status": "Lean 4 Kramers (PCL)" },
+    { "N": 3, "geometry": "Q+(5,2) (3Q Hyperbolic / Klein)", "pts": 35, "lines": 105, "spectral_floor": 21, "lower_bound": 21, "upper_bound": 21, "exact": true, "status": "Lean 4 (PCL OctadExact308)" },
+    { "N": 3, "geometry": "W(5,2) (3Q Full / Troily)", "pts": 63, "lines": 315, "spectral_floor": 63, "lower_bound": 63, "upper_bound": 63, "exact": true, "status": "Lean 4 Hoggar saturation (PCL)" },
+    { "N": 4, "geometry": "K_95 = S_B cap Q+(7,2)", "pts": 95, "lines": 635, "spectral_floor": 39, "lower_bound": 55, "upper_bound": 55, "exact": true, "status": "Lean 4 parity-circuit (PCL Thm 29 + PDB QCB-010)" },
+    { "N": 4, "geometry": "K_103 = K_95 U red_8(XIXX)", "pts": 103, "lines": 759, "spectral_floor": 65, "lower_bound": 107, "upper_bound": 107, "exact": true, "status": "Lean 4 parity-circuit (PCL Thm 29 + PDB QCB-010)" },
+    { "N": 4, "geometry": "S_B (4Q Quasi-Quadric)", "pts": 135, "lines": 1095, "spectral_floor": 75, "lower_bound": 75, "upper_bound": 75, "exact": true, "status": "Lean 4 saturated (PCL VerifyStandalone)" },
+    { "N": 4, "geometry": "S_B^(4) (4-Fiber Flip)", "pts": 135, "lines": 1063, "spectral_floor": 59, "lower_bound": 123, "upper_bound": 123, "exact": true, "status": "Lean 4 parity-circuit (+64 above floor; Thm 29 / QCB-010)" },
+    { "N": 4, "geometry": "S_B^+ (Saniga Augmented)", "pts": 143, "lines": 1219, "spectral_floor": 95, "lower_bound": 127, "upper_bound": 127, "exact": true, "status": "Lean 4 parity-circuit (75+52; Thm 29 / QCB-010)" },
+    { "N": 4, "geometry": "Q+(7,2) \\ S (9-Solid Spread)", "pts": 135, "lines": 1260, "spectral_floor": 168, "lower_bound": 210, "upper_bound": 210, "exact": true, "status": "Lean 4 universal (PCL Thm 23)" },
+    { "N": 4, "geometry": "Q+(7,2) \\ Q(6,2) (Parabolic)", "pts": 135, "lines": 1260, "spectral_floor": 252, "lower_bound": 252, "upper_bound": 252, "exact": true, "status": "Lean 4 Kramers (PCL Thm 23)" },
+    { "N": 4, "geometry": "Q+(7,2) \\ O (9-Point Ovoid)", "pts": 126, "lines": 1260, "spectral_floor": 204, "lower_bound": 252, "upper_bound": 252, "exact": true, "status": "Lean 4 (+48 above floor, splits D_4 triality; Thm 23)" },
+    { "N": 4, "geometry": "E'_T = Q-(7,2) cap L_9Q(O)", "pts": 119, "lines": 945, "spectral_floor": 216, "lower_bound": 252, "upper_bound": 252, "exact": true, "status": "Lean 4 bridge + dual int-SDP 18,240 mats (PCL Thm 28)" },
+    { "N": 4, "geometry": "Octad of 8 Troilies = Q+(7,2)\\{p}", "pts": 134, "lines": 1540, "spectral_floor": 303, "lower_bound": 308, "upper_bound": 308, "exact": true, "status": "Lean 4 pure-algebraic universal (PCL Thm 26a)" },
+    { "N": 4, "geometry": "Q+(7,2) (4Q Hyperbolic)", "pts": 135, "lines": 1575, "spectral_floor": 315, "lower_bound": 315, "upper_bound": 315, "exact": true, "status": "Lean 4 + DRAT/cake_lpr (Li-Gupta-Ganesh 2610.26465 + PCL)" },
+    { "N": 4, "geometry": "Q-(7,2) (4Q Elliptic)", "pts": 119, "lines": 1071, "spectral_floor": 291, "lower_bound": 315, "upper_bound": 315, "exact": true, "status": "Lean 4 42/42 orbits (PCL Thm 30) + C11 census / Jonah / LGG" },
+    { "N": 4, "geometry": "L_9Q(O) (9-Ovoid-Quadric Nonad)", "pts": 255, "lines": 4725, "spectral_floor": 1123, "lower_bound": 1260, "upper_bound": 1358, "exact": false, "status": "OPEN [1,260, 1,358] (gap 98; PRB-01; css_sign barrier 1,365)" },
+    { "N": 4, "geometry": "W(7,2) (4Q Full)", "pts": 255, "lines": 5355, "spectral_floor": 1451, "lower_bound": 1575, "upper_bound": 1575, "exact": true, "status": "Lean 4 ladder from Q-(7,2)=315 (Jonah / LGG / PCL Thm 30)" },
+    { "N": 5, "geometry": "S_5 / Phi_5 (5Q Flat States)", "pts": 496, "lines": 9920, "spectral_floor": 480, "lower_bound": 480, "upper_bound": 480, "exact": true, "status": "Lean 4 saturated (Cieslinski + PCL VerifyStandalone)" },
+    { "N": 5, "geometry": "Q+(9,2) (5Q Hyperbolic)", "pts": 527, "lines": 23715, "spectral_floor": 6426, "lower_bound": 6975, "upper_bound": 6975, "exact": true, "status": "Lean 4 ladder from W(7,2)=1575 (uncond. 6444; Jonah / PCL)" },
+    { "N": 5, "geometry": "Q-(9,2) (5Q Elliptic)", "pts": 495, "lines": 19635, "spectral_floor": 6501, "lower_bound": 6510, "upper_bound": 7087, "exact": false, "status": "OPEN [6,510, 7,087] (gap 577; PRB-02)" },
+    { "N": 5, "geometry": "W(9,2) (5Q Full)", "pts": 1023, "lines": 86955, "spectral_floor": 28786, "lower_bound": 28830, "upper_bound": 31479, "exact": false, "status": "OPEN [28,830, 31,479] (gap 2,649; PRB-02; 31/7 ladder)" },
+    { "N": 6, "geometry": "|Psi_6> (Pure CCZ Non-Closed)", "pts": 1008, "lines": 15120, "spectral_floor": 2016, "lower_bound": 2016, "upper_bound": 2016, "exact": true, "status": "Lean 4 all-m family (PCL NormPhaseFamily)" },
+    { "N": 6, "geometry": "Q+(11,2) (6Q Hyperbolic)", "pts": 2079, "lines": 365211, "spectral_floor": 120901, "lower_bound": 121086, "upper_bound": 132391, "exact": false, "status": "OPEN [121,086, 132,391] (gap 11,305; PRB-02; 21/5 ladder)" },
+    { "N": 6, "geometry": "Q-(11,2) (6Q Elliptic)", "pts": 2015, "lines": 332475, "spectral_floor": 120901, "lower_bound": 120923, "upper_bound": 131700, "exact": false, "status": "OPEN [120,923, 131,700] (PRB-02)" },
+    { "N": 6, "geometry": "W(11,2) (6Q Full)", "pts": 4095, "lines": 1396395, "spectral_floor": 527621, "lower_bound": 527621, "upper_bound": 553140, "exact": false, "status": "OPEN [527,621, 553,140] (gap 25,519; M2 / PRB-02)" },
+    { "N": 7, "geometry": "Phi_7 (7Q Phase Flat State)", "pts": 8128, "lines": 3706368, "spectral_floor": 729344, "lower_bound": 729344, "upper_bound": 729344, "exact": true, "status": "Lean 4 CI audited (PCL VerifyPhaseSeven)" },
+    { "N": 7, "geometry": "W(13,2) (7Q Full)", "pts": 16383, "lines": 22364595, "spectral_floor": 9007168, "lower_bound": 9007168, "upper_bound": 9406024, "exact": false, "status": "OPEN (M2 upper 9,406,024 beats product witness 9,641,268; PRB-06)" },
+    { "N": 8, "geometry": "Q+(15,2) (8Q Hyperbolic)", "pts": 32895, "lines": 90516075, "spectral_floor": 37349846, "lower_bound": 37349846, "upper_bound": 38088999, "exact": false, "status": "OPEN (within 1.98% of floor; C11 w15_verify.c; PRB-06)" },
+    { "N": 8, "geometry": "W(15,2) (8Q Full)", "pts": 65535, "lines": 357886635, "spectral_floor": 156705492, "lower_bound": 156705492, "upper_bound": 161360335, "exact": false, "status": "OPEN (beats PG(7,2) floor 166,115,415 by 4,755,080; PCL Thm 24)" }
+  ],
+  "towers": [
+    {
+      "id": "TWR-1",
+      "name": "Tower I — Multi-Qubit Polar-Space Degree & Double-Counting Ladder (N = 2 to 8)",
+      "domains": ["DOM-SYMP", "DOM-SPEC", "DOM-SAT"],
+      "levels": [
+        "L1 (N=2): Q+(3,2)=1, W(3,2)=3 (640 optima, zero-choice Lean)",
+        "L2 (N=3): Q-(5,2)=9, Q+(5,2)=21, W(5,2)=63 (Hoggar saturation, hexagons govern 3Q)",
+        "L3 (N=4): Q+(7,2)=315 (240 DW(5,2)), Q-(7,2)=315 (42/42 Kramers-28 Lean), W(7,2)=1,575 (120/24 ladder)",
+        "L4 (N=5): Q+(9,2)=6,975 (496/112 ladder), Q-(9,2) in [6510, 7087], W(9,2) in [28830, 31479] (31/7 ladder)",
+        "L5 (N=6): Q+(11,2) in [121086, 132391] (21/5 ladder), W(11,2) in [527621, 553140], PG(5,2) hexagons (23,814 lines)",
+        "L6 (N=7..8): Phi_7=729,344 exact; W(13,2)<=9,406,024; W(15,2)<=161,360,335 beating PG(7,2) no-go 166,115,415",
+        "L7 (N->inf): Two-sided limit d/L -> 1/2 proved in Lean (AuditUpgrades.lean); exact convergence rate OPEN (PRB-09)"
+      ],
+      "key_bottlenecks": ["PRB-02", "PRB-06", "PRB-09", "GAP-01"]
+    },
+    {
+      "id": "TWR-2",
+      "name": "Tower II — Four-Qubit Q+(7,2) Triality, Quasi-Quadric, Ovoid & Nonad Anatomy",
+      "domains": ["DOM-SYMP", "DOM-COHO"],
+      "levels": [
+        "L1: Base quadric Q+(7,2) (135 pts, 1,575 lines, d=315, 240 DW(5,2) optima, Plate 1 Singer-cycle PPIG)",
+        "L2: 315-line Triality Residuals (Thm 23): DW(5,2)->0, Spread S->210, Q(6,2)->252, Ovoid O->252 (triality split!)",
+        "L3: Octad of 8 Troilies = Q+(7,2)\\{p} (Thm 26a): 134 pts, 1,540 lines, exact universal degree 308",
+        "L4: Desargues (10_3) & Quasi-Quadric Closures (Thm 25, 29, QCB-010): S_B=75, K_95=55, K_103=107, S_B^(4)=123, S_B^+=127",
+        "L5: 960-Ovoid Balanced 2+2 Splits (Thm 27, QCB-008): 13 B_4-orbits, Zero-Two Gap [760,192,0,8], 216 AG(2,3), Cl_9 H_O^2=9I",
+        "L6: CLOSED IN LEAN 4 (PRB-03 / BRG-04, [propext]): All 960 Latin + 960 Greek spreads obey (2p,9-3p,p) in 1:3:9:27, preserving Zero-Two Gap [760,192,0,8] & 13 B_4^+-orbits!",
+        "L7: Hyperbolic Nonad L_9Q(O) (PRB-01 / BRG-03): Exact D(45)-elimination (2^255->2^210) & One-Bit IIIY Flip (1,365->1,358) proved in Lean 4; exact degree OPEN [1,260, 1,358]"
+      ],
+      "key_bottlenecks": ["PRB-01", "PRB-03", "GAP-02", "BLD-06", "BLD-07"]
+    },
+    {
+      "id": "TWR-3",
+      "name": "Tower III — Multi-Qubit Doily Cohomology, Real-Solid Factorization & Lacunary Gaps",
+      "domains": ["DOM-SYMP", "DOM-COHO"],
+      "levels": [
+        "L1: 2Q canonical doily W(3,2) = GQ(2,2): d=3, 640 optimal sheets, 10 odd Peres-Mermin grids (QCB-004)",
+        "L2: All-N linear doily rigidity (d=3, 640 optima) & All-N Linear Parity Lock n^- in {3,5,7,9,11} (QCB-006 T6b)",
+        "L3: All-N quadratic-twist coboundary law nu_Q = nu_L xor delta(s_{q,p}) & 3Q/4Q exhaustive censuses (1,462,272 4Q doilies -> {10,12} lacunary gap)",
+        "L4: 8Q real-solid 35-cut census {0:1, 2:18, 4:16} & 12-grid / 4-ovoid quadric isometry (QCB-002, QCB-005)",
+        "L5: All-n Universal Real-Solid Factorization & All-n Zero-Cone Theorem (QCB-007 T7a-T7b)",
+        "L6: 5Q quadratic doily witnesses (n^-=10, anti-doily 12) & open full N>=5 multiplicity spectrum (PRB-08)"
+      ],
+      "key_bottlenecks": ["PRB-08", "GAP-06", "GAP-07"]
+    },
+    {
+      "id": "TWR-4",
+      "name": "Tower IV — Lower-Bound Engines: Spectral -> Kramers -> Disjoint Grids -> Parity Circuits -> MET-SDP",
+      "domains": ["DOM-SPEC", "DOM-COHO", "DOM-SAT"],
+      "levels": [
+        "L1: Okumura / Jonah universal cubic-trace spectral floor (exact on W(5,2), Q+(7,2), S_B, |Psi_{3m}>; blind on S_B^(4) by -64)",
+        "L2: Kramers antiunitary doubling floor (n=D/2: exact on Q-(5,2)=9, Q+(7,2)\\Q(6,2)=252; lifts Q-(7,2)->291, Q-(9,2)->6501)",
+        "L3: Pairwise-line-disjoint Peres-Mermin grid packings (24-uniform 210 on Q+\\S; stalls at 87 on K_103 and 112 on S_B^(4))",
+        "L4: Weighted F_2 negative-parity-circuit packing duality (closes K_95=55, K_103=107, S_B^(4)=123, S_B^+=127 with 0 gap!)",
+        "L5: Universal 28x28 Kramers-Hermitian Kronecker Gaussian-integer Cholesky + frustrated-triangle MET-SDP (closes C3 368/344 & all 42/42 Q-(7,2) orbits >= 315)",
+        "L6: Hybrid Complement + S_10 Symmetry + Parity-Circuit + Degree-4 SoS / LRAT (attack frontier for PRB-01 & PRB-02)"
+      ],
+      "key_bottlenecks": ["BLD-01", "BLD-02", "BLD-06", "BLD-08", "CNF-10"]
+    },
+    {
+      "id": "TWR-5",
+      "name": "Tower V — Verification & Proof-Assurance Trust Hierarchy",
+      "domains": ["DOM-LEAN", "DOM-SAT"],
+      "levels": [
+        "L1: Heuristic upper-bound search (Qontextium SA/tabu — fast, no lower-bound soundness: HOL-01)",
+        "L2: Floating-point SDP / eigenvalue relaxations (subject to rounding holes: CON-03, HOL-03)",
+        "L3: Zero-float exact-integer C11 ASan/UBSan + Safe Rust + arbitrary-precision Python differential oracles",
+        "L4: Certified SAT/MaxSAT DRAT -> drat-trim -> LRAT -> HOL4 formally verified cake_lpr (Li-Gupta-Ganesh, KS-Lab)",
+        "L5: Single-kernel Lean 4 + Mathlib (VerifyAll.lean 3,361 constants, VerifyQ7Minus42 42/42 orbits, Batteries 0-error linter)",
+        "L6: Six-kernel Palomar Comparator inside bubblewrap + live tamper gates (37 PCL + 43 PDB targets; lean, paranoid, lean4lean, nanoda, con-leche, con-ron)",
+        "L7: Zero-Mathlib, Zero-Classical.choice constructive proofs strictly in [propext, Quot.sound] + RFC 3161 TSA + Bitcoin OTS + SLSA + SWHID + Zenodo DOI"
+      ],
+      "key_bottlenecks": ["GAP-01", "GAP-02", "GAP-03", "CON-01", "ISS-06", "ISS-07"]
+    },
+    {
+      "id": "TWR-6",
+      "name": "Tower VI — Physical & Quantum-Information Resource Applications",
+      "domains": ["DOM-QEC", "DOM-PHYS"],
+      "levels": [
+        "L1: Observable-based noncontextual inequality violations & sequential betting-tree martingales (PCL Track 3)",
+        "L2: k-copy disjoint Mermin stacking (eps_k -> 1) & k-independent readout-noise thresholds 6.32%/5.99% (PCL Track 2)",
+        "L3: Doily-like nonlocal games (Eloily / Bodor et al. arXiv:2612.12092) & simultaneous 2+2 ovoid Cl_9 entanglement witnesses (PDB QCB-008)",
+        "L4: Spread-optimal commuting Pauli clique covers vs. covariance-aware Neyman variance for VQE/QGT spectroscopy (PDB QCB-007)",
+        "L5: Pentagon (3,5) & Heptagon (4,7) quantum secret-sharing breaking via 2+3/3+4 polar-space factorizations (Levay-Saniga 2602.08410)",
+        "L6: CNC Lambda-polytope classical simulation boundary, Weyl-Heisenberg magic, Clifford-Radon & Schur Clifford ceilings (0thernes QPR/WMS/WMO/CRS/SCF/NMS)"
+      ],
+      "key_bottlenecks": ["PRB-07", "PRB-10", "GAP-06", "GAP-10", "CON-08", "BLD-09"]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "BRG-01",
+      "name": "Hypergrams <-> Cech/Group Cohomology H^1 <-> F_2 Negative-Parity-Circuit Duality",
+      "connects_domains": ["DOM-COHO", "DOM-SYMP", "DOM-LEAN"],
+      "connects_origins": ["ORG-SANIGA", "ORG-FOUNDATIONS", "ORG-0THERNES"],
+      "mechanism": "A Pauli configuration's sign vector s in F_2^L defines a class [s] in H^1 = F_2^L / im(delta^0); Muller-Giorgetti hypergram invariance says [s] depends only on incidence+anticommutation, and F_2 negative parity circuits are dual elements c in ker(delta^0^T) with <c, s> = 1 whose fractional packings lower-bound d(G) = min weight([s]).",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/ParityCircuitDuality.lean"
+    },
+    {
+      "id": "BRG-02",
+      "name": "Kramers 28x28 Block Reduction <-> Theorem 28 Punctured Elliptic E' <-> 5-Qubit Q-(9,2) Kramers-120",
+      "connects_domains": ["DOM-SPEC", "DOM-SAT", "DOM-LEAN"],
+      "connects_origins": ["ORG-JONAH", "ORG-SANIGA", "ORG-0THERNES"],
+      "mechanism": "Proved in KramersAndNonadCerts.lean: exact 3 Type-A ({17,35,50}) vs 7 Type-B Kramers-28 dichotomy on E'_{0,1,2} across all 2^63 masks (zero gauge at pole 17=IIIY), plus universal zero-gauge 120x120 Kramers-Hermitian halving on five-qubit Q-(9,2) across all 2^255 masks.",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/KramersAndNonadCerts.lean + solvers/attack_nonad_19orbit_kramers28.py + solvers/attack_5q_ladder_and_hypergrams.py"
+    },
+    {
+      "id": "BRG-03",
+      "name": "Complement Decomposition V(L_9Q) = V(W(7,2)) - V(M), D(45)-Elimination & One-Bit IIIY Flip",
+      "connects_domains": ["DOM-SYMP", "DOM-COHO", "DOM-SAT"],
+      "connects_origins": ["ORG-SANIGA", "ORG-0THERNES"],
+      "mechanism": "Proved in NonadComplementBound.lean + KramersAndNonadCerts.lean: exact U-flip law, exact closed-form D(45) 45-variable elimination (2^255->2^210), and One-Bit IIIY Flip (cssSign4Flip17 drops L_{1,2} 483->476 giving 1,358).",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/NonadComplementBound.lean + lean/PauliContextualityAtlas/KramersAndNonadCerts.lean + solvers/attack_nonad_1260_1358.py"
+    },
+    {
+      "id": "BRG-04",
+      "name": "D_4 Triality Split Bridge: 960 Ovoids <-> 960+960 Spreads of Solids (PRB-03 CLOSED)",
+      "connects_domains": ["DOM-SYMP", "DOM-PHYS"],
+      "connects_origins": ["ORG-SANIGA", "ORG-0THERNES"],
+      "mechanism": "CLOSED IN LEAN 4 (SpreadSplitsTriality.lean, [propext]): All 960 Latin + 960 Greek spreads obey Exact Affine Conservation (2p,9-3p,p) in 1:3:9:27, preserving Zero-Two Gap [760,192,0,8] and 13 B_4^+-orbits identically under D_4 triality!",
+      "status": "closed_lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/SpreadSplitsTriality.lean + solvers/attack_q7plus_960_spreads_splits.py"
+    },
+    {
+      "id": "BRG-05",
+      "name": "Observable Pauli Contextuality <-> Ray-Based Kochen-Specker Pools (PCL/PDB <-> KS-Lab)",
+      "connects_domains": ["DOM-SYMP", "DOM-SAT", "DOM-LEAN"],
+      "connects_origins": ["ORG-SANIGA", "ORG-LGG", "ORG-0THERNES"],
+      "mechanism": "Connects Pauli contextuality degree over {+1,-1} triples (pauli-contextuality-lab, pauli-doily-bridge) with 0/1 orthogonal-basis KS sets in integer/cyclotomic pools (kochen-specker-extremal-lab) and shared SAT+DRAT/cake_lpr verification infrastructure.",
+      "status": "mapped_in_atlas",
+      "artifact": "docs/TOWERS_PATHWAYS_BRIDGES.md"
+    },
+    {
+      "id": "BRG-06",
+      "name": "Pauli Contextuality Degree <-> Zurel-Okay-Raussendorf CNC Lambda-Polytopes & Magic (PCL <-> QPR/WMS/WMO/NMS)",
+      "connects_domains": ["DOM-QEC", "DOM-SPEC", "DOM-SYMP"],
+      "connects_origins": ["ORG-FOUNDATIONS", "ORG-0THERNES"],
+      "mechanism": "Every maximally noncontextual subset S subset W(2N-1,2) with d(S)=0 and closed under commuting products defines a CNC phase-point operator A_Omega in Lambda_n; bridging d(S)>0 obstructions to Lambda-polytope circumradii (QPR T3c-T3d) and stabilizer entropy (NMS/WMS/WMO) unifies classical-simulation barriers.",
+      "status": "mapped_in_atlas",
+      "artifact": "docs/TOWERS_PATHWAYS_BRIDGES.md"
+    },
+    {
+      "id": "BRG-07",
+      "name": "UniversalRealSolids & Ovoids <-> Levay-Saniga 2026 Pentagon/Heptagon Quantum Secret Sharing",
+      "connects_domains": ["DOM-SYMP", "DOM-QEC"],
+      "connects_origins": ["ORG-SANIGA", "ORG-0THERNES"],
+      "mechanism": "Connects QCB-007's All-n Real-Solid Factorization and Zero-Cone Theorem (Omega_L=Omega_R, q_L=q_R) to Levay & Saniga's (arXiv:2602.08410) 2+3 and 3+4 tensorial factorizations of (3,5) pentagon and (4,7) heptagon stabilizer secret-sharing codes.",
+      "status": "mapped_in_atlas",
+      "artifact": "docs/TOWERS_PATHWAYS_BRIDGES.md"
+    },
+    {
+      "id": "BRG-08",
+      "name": "AI Discovery (AlphaEvolve / SATLUTION / Qontextium / Antigravity) <-> 6-Kernel Palomar Gate",
+      "connects_domains": ["DOM-LEAN", "DOM-SAT", "DOM-PHYS"],
+      "connects_origins": ["ORG-AI-ATP", "ORG-LGG", "ORG-SANIGA", "ORG-0THERNES"],
+      "mechanism": "Separates untrusted AI/heuristic/SAT discovery (proposing parity circuits, Kronecker-Cholesky factors, flat states, symmetry breakers) from zero-trust multi-kernel verification (6 Lean kernels + cake_lpr + C11/Rust exact checks + RFC 3161 TSA).",
+      "status": "operational_architecture",
+      "artifact": "docs/TOWERS_PATHWAYS_BRIDGES.md"
+    }
+  ]
+}

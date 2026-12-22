@@ -1,0 +1,158 @@
+digraph PauliContextualityAtlas {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, labelloc=t, label="Pauli Contextuality Atlas — Interconnected Multi-Domain Knowledge Graph (56 Nodes, 58 Edges)"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
+  edge [fontname="Helvetica", fontsize=8, color="#64748b"];
+
+  subgraph cluster_domains {
+    label="7 Domains"; style=dashed; color="#38bdf8";
+    "DOM-SYMP" [label="DOM-SYMP\nSymplectic Geometry & Doilies", fillcolor="#e0f2fe"];
+    "DOM-SPEC" [label="DOM-SPEC\nSpectral & Hoggar Bounds", fillcolor="#e0f2fe"];
+    "DOM-COHO" [label="DOM-COHO\nCohomology, Hypergrams & Parity Circuits", fillcolor="#e0f2fe"];
+    "DOM-SAT"  [label="DOM-SAT\nSAT/MaxSAT, SDP & Orbit Censuses", fillcolor="#e0f2fe"];
+    "DOM-QEC"  [label="DOM-QEC\nMagic, Lambda-Polytopes & QEC/QSS", fillcolor="#e0f2fe"];
+    "DOM-LEAN" [label="DOM-LEAN\n6-Kernel Lean 4 Formalization", fillcolor="#e0f2fe"];
+    "DOM-PHYS" [label="DOM-PHYS\nNonlocal Games, Noise & Simulation", fillcolor="#e0f2fe"];
+  }
+
+  subgraph cluster_origins {
+    label="6 Origin Lineages"; style=dashed; color="#a855f7";
+    "ORG-SANIGA"      [label="ORG-SANIGA\nSaniga-Holweck-Muller-Kelleher-Giorgetti-Levay", fillcolor="#f3e8ff"];
+    "ORG-JONAH"       [label="ORG-JONAH\nB. W. Jonah Spectral Corpus", fillcolor="#f3e8ff"];
+    "ORG-LGG"         [label="ORG-LGG\nLi-Gupta-Ganesh-Bright SAT+CAS", fillcolor="#f3e8ff"];
+    "ORG-FOUNDATIONS" [label="ORG-FOUNDATIONS\nCohomology / Magic / Games", fillcolor="#f3e8ff"];
+    "ORG-AI-ATP"      [label="ORG-AI-ATP\nAI Discovery & Multi-Kernel Checkers", fillcolor="#f3e8ff"];
+    "ORG-0THERNES"    [label="ORG-0THERNES\n0thernes 9-Repo Quantum Portfolio", fillcolor="#f3e8ff"];
+  }
+
+  subgraph cluster_towers {
+    label="6 Escalation Towers"; style=dashed; color="#f59e0b";
+    "TWR-1" [label="TWR-1\nN=2..8 Polar-Space Degree Ladder", fillcolor="#fef3c7"];
+    "TWR-2" [label="TWR-2\nQ+(7,2) Triality, Ovoids & Nonad", fillcolor="#fef3c7"];
+    "TWR-3" [label="TWR-3\nDoily Cohomology & Zero-Cone", fillcolor="#fef3c7"];
+    "TWR-4" [label="TWR-4\nSpectral -> Parity-Circuit -> MET-SDP", fillcolor="#fef3c7"];
+    "TWR-5" [label="TWR-5\n7-Level Formal Assurance Hierarchy", fillcolor="#fef3c7"];
+    "TWR-6" [label="TWR-6\nPhysical & QEC/QSS Resources", fillcolor="#fef3c7"];
+  }
+
+  subgraph cluster_bridges {
+    label="8 Cross-Domain Bridges"; style=dashed; color="#14b8a6";
+    "BRG-01" [label="BRG-01\nHypergrams <-> H^1 <-> Parity Circuits", fillcolor="#ccfbf1"];
+    "BRG-02" [label="BRG-02\nKramers-28 <-> E'=252 <-> Q-(9,2)", fillcolor="#ccfbf1"];
+    "BRG-03" [label="BRG-03\nComplement V(L_9Q) = V(W) - V(M)", fillcolor="#ccfbf1"];
+    "BRG-04" [label="BRG-04\nD_4 Triality Ovoids <-> 960 Spreads", fillcolor="#ccfbf1"];
+    "BRG-05" [label="BRG-05\nPauli Degree <-> Ray-KS Pools", fillcolor="#ccfbf1"];
+    "BRG-06" [label="BRG-06\nPauli Degree <-> CNC Lambda-Polytopes", fillcolor="#ccfbf1"];
+    "BRG-07" [label="BRG-07\nReal Solids <-> Pentagon/Heptagon QSS", fillcolor="#ccfbf1"];
+    "BRG-08" [label="BRG-08\nAI Discovery <-> 6-Kernel Palomar Gate", fillcolor="#ccfbf1"];
+  }
+
+  subgraph cluster_open {
+    label="10 Hard Open Problems"; style=dashed; color="#ef4444";
+    "PRB-01" [label="PRB-01\nOPEN: Nonad L_9Q(O) in [1260, 1358]", fillcolor="#fee2e2"];
+    "PRB-02" [label="PRB-02\nOPEN: 5Q/6Q Ladder Q-(9,2)..W(11,2)", fillcolor="#fee2e2"];
+    "PRB-03" [label="PRB-03\nOPEN: 960 Spreads 2+2 Splits vs Zero-Two Gap", fillcolor="#fee2e2"];
+    "PRB-04" [label="PRB-04\nOPEN: 5Q Q+(9,2) Subgeometries & QSS", fillcolor="#fee2e2"];
+    "PRB-05" [label="PRB-05\nOPEN: All Non-Closed Floor-Saturating Sets", fillcolor="#fee2e2"];
+    "PRB-06" [label="PRB-06\nOPEN: 6Q PG(5,2) Hexagons & N=7,8 Optima", fillcolor="#fee2e2"];
+    "PRB-07" [label="PRB-07\nOPEN: All-n CNC Lambda-Polytope Conj 1 & 2", fillcolor="#fee2e2"];
+    "PRB-08" [label="PRB-08\nOPEN: N>=5 Quadratic Doilies & Hypergrams", fillcolor="#fee2e2"];
+    "PRB-09" [label="PRB-09\nOPEN: Asymptotic Exponent of 1/2 - d/L", fillcolor="#fee2e2"];
+    "PRB-10" [label="PRB-10\nOPEN: Doily-Game Noise Thresholds", fillcolor="#fee2e2"];
+  }
+
+  subgraph cluster_solved {
+    label="10 Solved & Verified Anchor Theorems"; style=dashed; color="#22c55e";
+    "SOL-THM23"  [label="SOL-THM23\nTriality Deletions (0,210,252,252)", fillcolor="#dcfce7"];
+    "SOL-THM24"  [label="SOL-THM24\nPG(N-1,2) Rigidity No-Go (4.75M)", fillcolor="#dcfce7"];
+    "SOL-THM26A" [label="SOL-THM26A\nOctad of 8 Troilies Exact 308", fillcolor="#dcfce7"];
+    "SOL-THM27"  [label="SOL-THM27\n960-Ovoid AG(2,3) & Zero-Two Gap", fillcolor="#dcfce7"];
+    "SOL-THM28"  [label="SOL-THM28\nd(E')=252 & 130,560-Nonad 1365 Barrier", fillcolor="#dcfce7"];
+    "SOL-THM29"  [label="SOL-THM29\nQuasi-Quadrics Exact 55,107,123,127", fillcolor="#dcfce7"];
+    "SOL-THM30"  [label="SOL-THM30\nKramers-28 & 42/42 Q-(7,2) Orbits", fillcolor="#dcfce7"];
+    "SOL-QCB06"  [label="SOL-QCB06\nAll-N Doily Cohomology & {10,12} Gap", fillcolor="#dcfce7"];
+    "SOL-QCB07"  [label="SOL-QCB07\nAll-n Real-Solid Zero-Cone Theorem", fillcolor="#dcfce7"];
+    "SOL-CONJE"  [label="SOL-CONJE\nConjecture E 9-Case Failure (N>=4)", fillcolor="#dcfce7"];
+  }
+
+  subgraph cluster_repos {
+    label="9 0thernes Quantum Repositories"; style=dashed; color="#6366f1";
+    "REPO-PCL" [label="REPO-PCL\npauli-contextuality-lab v3.9.0", fillcolor="#e0e7ff"];
+    "REPO-PDB" [label="REPO-PDB\npauli-doily-bridge v2.3.0", fillcolor="#e0e7ff"];
+    "REPO-KS"  [label="REPO-KS\nkochen-specker-extremal-lab v2.3.0", fillcolor="#e0e7ff"];
+    "REPO-QPR" [label="REPO-QPR\nquantum-phasespace-rigidity v2.0.0", fillcolor="#e0e7ff"];
+    "REPO-WMS" [label="REPO-WMS\nweyl-magic-stabilizer-frontier v2.0.0", fillcolor="#e0e7ff"];
+    "REPO-WMO" [label="REPO-WMO\nweyl-magic-obstruction-frontier v1.1.1", fillcolor="#e0e7ff"];
+    "REPO-CRS" [label="REPO-CRS\nclifford-radon-stabilizers v1.1.0", fillcolor="#e0e7ff"];
+    "REPO-SCF" [label="REPO-SCF\nschur-clifford-frontier v1.1.0", fillcolor="#e0e7ff"];
+    "REPO-NMS" [label="REPO-NMS\nnonlocal-magic-spectral-frontier v2.0.0", fillcolor="#e0e7ff"];
+  }
+
+  "ORG-SANIGA" -> "TWR-2" [label="originated"];
+  "ORG-SANIGA" -> "TWR-3" [label="originated"];
+  "ORG-JONAH" -> "TWR-1" [label="spectral_floor"];
+  "ORG-JONAH" -> "TWR-4" [label="kramers_completion"];
+  "ORG-LGG" -> "TWR-1" [label="certified_Q7plus_315"];
+  "ORG-LGG" -> "TWR-5" [label="drat_cake_lpr"];
+  "ORG-FOUNDATIONS" -> "TWR-6" [label="cohomology_magic_games"];
+  "ORG-AI-ATP" -> "TWR-5" [label="six_kernel_palomar"];
+  "ORG-0THERNES" -> "TWR-5" [label="formalized_all_layers"];
+
+  "SOL-THM29" -> "BRG-01" [label="instantiates"];
+  "BRG-01" -> "PRB-01" [label="attacks"];
+  "BRG-01" -> "PRB-08" [label="attacks"];
+  "BRG-01" -> "PRB-10" [label="informs"];
+
+  "SOL-THM30" -> "BRG-02" [label="enables"];
+  "SOL-THM28" -> "BRG-02" [label="reduces_via"];
+  "BRG-02" -> "PRB-02" [label="attacks"];
+
+  "SOL-THM28" -> "BRG-03" [label="combines_with"];
+  "SOL-THM30" -> "BRG-03" [label="supplies_W72_1575"];
+  "BRG-03" -> "PRB-01" [label="attacks"];
+
+  "SOL-THM23" -> "BRG-04" [label="motivates_triality_split"];
+  "SOL-THM27" -> "BRG-04" [label="dualizes_to"];
+  "BRG-04" -> "PRB-03" [label="attacks"];
+
+  "REPO-PCL" -> "BRG-05" [label="observable_side"];
+  "REPO-PDB" -> "BRG-05" [label="doily_side"];
+  "REPO-KS"  -> "BRG-05" [label="ray_side"];
+
+  "REPO-PCL" -> "BRG-06" [label="contextuality_degree"];
+  "REPO-QPR" -> "BRG-06" [label="cnc_polytopes"];
+  "REPO-WMS" -> "BRG-06" [label="mana_sic"];
+  "REPO-WMO" -> "BRG-06" [label="bent_obstruction"];
+  "REPO-NMS" -> "BRG-06" [label="nonlocal_sre"];
+  "BRG-06"   -> "PRB-07" [label="attacks"];
+
+  "SOL-QCB07" -> "BRG-07" [label="factorization_law"];
+  "REPO-CRS"  -> "BRG-07" [label="stabilizer_cohomology"];
+  "REPO-SCF"  -> "BRG-07" [label="clifford_hierarchy"];
+  "BRG-07"    -> "PRB-04" [label="attacks"];
+
+  "ORG-AI-ATP" -> "BRG-08" [label="discovery_engine"];
+  "TWR-5"      -> "BRG-08" [label="verification_gate"];
+  "BRG-08"     -> "PRB-05" [label="hunts_flat_states"];
+  "BRG-08"     -> "PRB-06" [label="hunts_N6_N8_witnesses"];
+
+  "SOL-THM24"  -> "PRB-06" [label="eliminates_PG_basin"];
+  "SOL-THM26A" -> "TWR-2"  [label="closes_L3"];
+  "SOL-QCB06"  -> "TWR-3"  [label="closes_L2_L3"];
+  "SOL-CONJE"  -> "TWR-4"  [label="exposes_carrier_blindspot"];
+  "TWR-1"      -> "PRB-09" [label="asymptotic_limit"];
+  "TWR-6"      -> "PRB-10" [label="noise_robustness"];
+
+  "REPO-PCL" -> "SOL-THM23"  [label="verifies"];
+  "REPO-PCL" -> "SOL-THM24"  [label="verifies"];
+  "REPO-PCL" -> "SOL-THM26A" [label="verifies"];
+  "REPO-PCL" -> "SOL-THM27"  [label="verifies"];
+  "REPO-PCL" -> "SOL-THM28"  [label="verifies"];
+  "REPO-PCL" -> "SOL-THM29"  [label="verifies"];
+  "REPO-PCL" -> "SOL-THM30"  [label="verifies"];
+  "REPO-PCL" -> "SOL-CONJE"  [label="verifies"];
+  "REPO-PDB" -> "SOL-THM27"  [label="verifies_choice_free"];
+  "REPO-PDB" -> "SOL-THM28"  [label="verifies_decad_1365"];
+  "REPO-PDB" -> "SOL-THM29"  [label="verifies_choice_free"];
+  "REPO-PDB" -> "SOL-QCB06"  [label="verifies_choice_free"];
+  "REPO-PDB" -> "SOL-QCB07"  [label="verifies_choice_free"];
+}

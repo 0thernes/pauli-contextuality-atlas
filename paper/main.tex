@@ -1,0 +1,420 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Lnonad}{\mathcal{L}_{9Q}(O)}
+\newcommand{\Qplus}[1]{Q^+(#1,2)}
+\newcommand{\Qminus}[1]{Q^-(#1,2)}
+\newcommand{\Wsp}[1]{W(#1,2)}
+
+\title[Pauli Contextuality Atlas: Taxonomy, Bridges, and Machine-Checked Reductions]{%
+The Pauli Contextuality Atlas:\\
+A 100-Item Cross-Domain Taxonomy, Escalation Towers, Bridges,\\
+and Machine-Checked Lean~4 Breakthroughs on Multi-Qubit Polar Spaces}
+
+\author[A.~S.~Donahue]{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 22, 2026 (Version 1.0.0 — Lean 4.35.0 \& \texttt{leanchecker} Verified)}
+
+\subjclass[2020]{81P13, 51E12, 51A50, 05B25, 68V15}
+\keywords{Pauli contextuality degree, symplectic polar spaces, qubit doilies, hyperbolic nonad,
+  $\F_2$ cohomology, negative parity circuits, $D_4$ triality, Kramers block reduction, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+We present the \emph{Pauli Contextuality Atlas} (\texttt{v1.0.0}), a unified cross-domain synthesis
+and zero-Mathlib Lean~4.35.0 formalization spanning finite symplectic geometry, spectral and Kramers
+contextuality floors, $\F_2$-cohomological hypergram theory, SAT+CAS and integer-SDP lower bounds,
+magic-state $\Lambda$-polytopes, quantum secret sharing, and multi-kernel proof verification.
+Across 32 primary references from six research lineages and nine verified \texttt{0thernes} quantum
+repositories, we catalog 100 grounded findings partitioned equally into ten diagnostic classes
+(\texttt{bug}, \texttt{error}, \texttt{issue}, \texttt{problem}, \texttt{concern},
+\texttt{dilemma}, \texttt{conflict}, \texttt{gap}, \texttt{hole}, \texttt{blindspot}) with 161
+domain-tag incidences, six escalation towers, eight cross-domain bridges, and a 56-node / 58-edge
+directed knowledge graph.
+
+Directly addressing four flagship open problems and formalization gaps identified by the Atlas, we
+establish and machine-check \emph{nine zero-Mathlib Lean~4 theorems} (independently verified by
+\texttt{leanchecker}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms):
+\begin{enumerate}
+  \item \textbf{Complete Resolution of \texttt{PRB-03} ($D_4$-Triality Preservation of $2+2$ Spread Splits):}
+    Exhaustively over all $270 = 135\text{ Latin} + 135\text{ Greek}$ solids and all $960 + 960 = 1{,}920$
+    spreads of $\Qplus{7}$, every balanced $2+2$ spread-split pair obeys the exact affine conservation law
+    $(\#\text{Doily}, \#\text{Hyperplane}, \#\text{Product}) = (2p, 9-3p, p)$ ($p \in \{0,1,2,3\}$) in
+    exact geometric ratios $72 : 216 : 648 : 1944 = 1 : 3 : 9 : 27$, preserving the Zero-Two Gap
+    $[760, 192, 0, 8]$ identically across ovoids, Latin spreads, and Greek spreads (using only
+    \texttt{[propext]}), even though contextuality degree breaks triality ($210 \neq 252$).
+  \item \textbf{Exact $D(45)$-Variable Elimination, $U$-Flip Conservation, and One-Bit \texttt{IIIY} Flip (\texttt{PRB-01}):}
+    On the hyperbolic nonad $\Lnonad \subset \Wsp{7}$ (open in $[1{,}260, 1{,}358]$), we prove
+    $V(\Lnonad, f) + V(\Lnonad, \mathrm{flip}_U(f)) = 2V(L_{1,2},f) + 3{,}150$, eliminate all 45
+    $D(45)$-variables in closed form ($2^{255} \to 2^{210}$), and prove that flipping \emph{one single bit}
+    (\texttt{IIIY}, code~17) of \texttt{cssSign4} drops $1{,}365 \to 1{,}358$ (using only \texttt{[propext]}).
+  \item \textbf{Kramers-28 Dichotomy (\texttt{GAP-02}) and Five-Qubit $\Qminus{9}$ Kramers-120 (\texttt{PRB-02}):}
+    We prove universally across all $2^{63}$ masks that all $3$ Type-A intact poles $\{17,35,50\}$ of
+    $E'_{0,1,2}$ enjoy exact gauged $28\times 28$ Kramers--Hermitian block halving while all $7$ Type-B
+    poles break $E_M$-translation closure, and universally across all $2^{255}$ masks that five-qubit
+    $\Qminus{9}$ ($495 = 255 + 240$) reduces without gauge to $120\times 120$ Kramers--Hermitian form.
+  \item \textbf{Hypergram $H^1$ Invariance and Fractional Parity-Circuit Packing Duality (\texttt{BRG-01} / \texttt{GAP-04,05}):}
+    General constructive proof of coboundary-class degree invariance and weighted negative-parity-circuit
+    lower-bound duality for arbitrary finite signed 3-uniform hypergraphs.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Scope}
+
+Observable-based Kochen--Specker contextuality in the $N$-qubit Pauli group $\mathcal{P}_N$ is governed
+by the binary symplectic polar space $\Wsp{2N-1}$ of order two \cite{SanigaPlanat2006,deBoutray2022}.
+For any finite configuration $\mathcal{G} = (P, L)$ of Pauli observables $P \subset \Wsp{2N-1}$ and
+commuting triples (contexts) $L$, each line $\ell = \{u,v,w\} \in L$ carries an intrinsic quantum
+product sign $s(\ell) \in \{+1,-1\}$ defined by $P_u P_v P_w = s(\ell) I$. The \emph{contextuality
+degree} $d(\mathcal{G})$ \cite{deBoutray2022,Muller2024} is
+\begin{equation}\label{eq:ctx-deg}
+  d(\mathcal{G})
+  \;=\;
+  \min_{f : P \to \{+1,-1\}}
+  \Bigl|\bigl\{\ell = \{u,v,w\} \in L : f(u)f(v)f(w) \neq s(\ell)\bigr\}\Bigr|.
+\end{equation}
+
+Work from 2022 through late 2026 has advanced this field across four converging lines:
+(1) finite-geometric classifications of doilies, hexagons, triality deletions, quasi-quadrics, ovoid
+splits, and secret-sharing factorizations \cite{Saniga2025Hexagons,MullerGiorgetti2025,LevaySaniga2026};
+(2) spectral and Kramers-doubled cubic-trace lower bounds via Okumura's inequality \cite{Okumura1974,Jonah2026a,Jonah2026b};
+(3) SAT+CAS symmetry breaking paired with DRAT/\texttt{cake\_lpr} and Lean~4 verification \cite{LiGuptaGanesh2026};
+and (4) multi-kernel Lean~4 formalizations across both Mathlib spectral analysis and zero-Mathlib
+combinatorial cohomology (\texttt{pauli-contextuality-lab v3.9.0} and \texttt{pauli-doily-bridge v2.3.0}).
+
+The \emph{Pauli Contextuality Atlas} unifies these six research lineages, maps their exact 10-class
+defect and blindspot topology, and delivers nine newly compiled, \texttt{leanchecker}-audited zero-Mathlib
+Lean~4 theorems resolving \texttt{PRB-03} and establishing exact structural reductions for
+\texttt{PRB-01}, \texttt{PRB-02}, \texttt{GAP-02}, \texttt{GAP-04}, and \texttt{GAP-05}.
+
+\begin{remark}[Honest Verification Boundary]
+All nine Lean~4 theorems in \texttt{lean/Solution.lean} have been compiled with Lean~4.35.0
+(\texttt{lake build}), audited via \texttt{VerifyAxioms.lean}, and independently re-checked by
+\texttt{leanchecker Solution} (exit~0). All four Python solvers in \texttt{solvers/} and the repository
+integrity gate \texttt{verify\_atlas\_integrity.py} have been executed with verified outputs in
+\texttt{results/}. The sole remaining external item is post-December~15 email inspection
+(\texttt{MAIL-10}), which depends on the sandboxed Gmail CLI (\texttt{ISS-01}) and is explicitly
+documented as \texttt{UNAUDITED\_PENDING\_GMAIL\_SANDBOX} in \texttt{LIMITATIONS.md}.
+\end{remark}
+
+\section{The 100-Item, 10-Class Diagnostic Taxonomy}
+
+Across our 32-reference literature corpus and 9-repository verification portfolio, we catalog exactly
+100 grounded findings partitioned equally into ten diagnostic classes of ten items each (161 domain-tag
+incidences across 7 domains; 57 multi-domain findings; severity profile: 11 critical, 37 high, 40 medium,
+12 low). Table~\ref{tab:overlap} reports the exact class-by-domain incidence matrix.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $10 \times 7$ Class-by-Domain Overlap Matrix across all 100 Atlas findings
+  (\texttt{data/atlas\_10\_class\_findings.json}). Total incidences: 161; multi-domain items: 57.}
+\label{tab:overlap}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Finding Class & \texttt{SYMP} & \texttt{SPEC} & \texttt{COHO} & \texttt{SAT} & \texttt{QEC} & \texttt{LEAN} & \texttt{PHYS} & Row & Multi \\
+\midrule
+1. \texttt{bug} (\texttt{BUG-01..10})        & 1 & 0 & 0 & 1 & 1 & 6 & 3 & 12 & 2 \\
+2. \texttt{error} (\texttt{ERR-01..10})      & 4 & 3 & 0 & 0 & 2 & 3 & 1 & 13 & 3 \\
+3. \texttt{issue} (\texttt{ISS-01..10})      & 2 & 1 & 0 & 3 & 0 & 6 & 1 & 13 & 3 \\
+4. \texttt{problem} (\texttt{PRB-01..10})    & 6 & 4 & 4 & 3 & 2 & 0 & 1 & 20 & 8 \\
+5. \texttt{concern} (\texttt{CON-01..10})    & 1 & 3 & 0 & 4 & 0 & 5 & 2 & 15 & 5 \\
+6. \texttt{dilemma} (\texttt{DIL-01..10})    & 4 & 0 & 2 & 3 & 0 & 6 & 2 & 17 & 7 \\
+7. \texttt{conflict} (\texttt{CNF-01..10})   & 5 & 5 & 0 & 2 & 2 & 1 & 1 & 16 & 6 \\
+8. \texttt{gap} (\texttt{GAP-01..10})        & 4 & 0 & 2 & 3 & 2 & 8 & 1 & 20 & 10 \\
+9. \texttt{hole} (\texttt{HOL-01..10})       & 1 & 1 & 1 & 5 & 0 & 6 & 1 & 15 & 5 \\
+10. \texttt{blindspot} (\texttt{BLD-01..10}) & 7 & 4 & 4 & 2 & 1 & 1 & 1 & 20 & 8 \\
+\midrule
+\textbf{Column Totals} & \textbf{35} & \textbf{21} & \textbf{13} & \textbf{26} & \textbf{10} & \textbf{42} & \textbf{14} & \textbf{161} & \textbf{57} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Six Escalation Towers, Eight Bridges, and the $N=2..8$ Degree Ladder}
+
+Figure~\ref{fig:arch} depicts the six escalation towers (\texttt{TWR-1}--\texttt{TWR-6}), eight
+cross-domain bridges (\texttt{BRG-01}--\texttt{BRG-08}), and their convergence onto the frontier
+open problems (\texttt{PRB-01}--\texttt{PRB-10}). Table~\ref{tab:ladder} summarizes key rungs of
+the 31-entry polar-space degree ladder from $N=2$ to $N=8$ qubits.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 9mm,
+  box/.style={rectangle,rounded corners=3pt,draw=black!70,thick,align=center,font=\scriptsize,inner sep=3.5pt,minimum width=2.55cm},
+  twr/.style={box,fill=orange!12},
+  brg/.style={box,fill=teal!12},
+  prb/.style={box,fill=red!10},
+  sol/.style={box,fill=green!12},
+  arr/.style={-{Stealth[length=2mm]},thick,draw=black!65}
+]
+  \node[twr] (t1) {\textbf{Tower I}\\$N=2..8$ Ladder};
+  \node[twr,below=of t1] (t2) {\textbf{Tower II}\\$\Qplus{7}$ Anatomy};
+  \node[twr,below=of t2] (t3) {\textbf{Tower III}\\Doily Cohomology};
+  \node[twr,below=of t3] (t4) {\textbf{Tower IV}\\Lower-Bound Engines};
+  \node[twr,below=of t4] (t5) {\textbf{Tower V}\\7-Level Assurance};
+  \node[twr,below=of t5] (t6) {\textbf{Tower VI}\\QEC / QSS / Games};
+
+  \node[brg,right=1.15cm of t1] (b2) {\textbf{BRG-02}: Kramers-28\\$\leftrightarrow E' \leftrightarrow \Qminus{9}$};
+  \node[brg,right=1.15cm of t2] (b3) {\textbf{BRG-03}: $D(45)$-Elim.\\\& 1-Bit \texttt{IIIY} Flip};
+  \node[brg,right=1.15cm of t3] (b4) {\textbf{BRG-04}: $D_4$ Triality\\$960+960$ Spreads};
+  \node[brg,right=1.15cm of t4] (b1) {\textbf{BRG-01}: Hypergrams\\$\leftrightarrow H^1 \leftrightarrow$ Circuits};
+  \node[brg,right=1.15cm of t5] (b8) {\textbf{BRG-08}: AI Discovery\\$\leftrightarrow$ Multi-Kernel};
+  \node[brg,right=1.15cm of t6] (b6) {\textbf{BRG-06/07}: CNC $\Lambda$\\\& Secret Sharing};
+
+  \node[prb,right=1.15cm of b2] (p2) {\textbf{PRB-02}: $\Qminus{9}$\\Kramers-120 Proved};
+  \node[prb,right=1.15cm of b3] (p1) {\textbf{PRB-01}: $\Lnonad$\\$[1260,1358]$ ($2^{210}$)};
+  \node[sol,right=1.15cm of b4] (p3) {\textbf{PRB-03 CLOSED!}\\Gap $[760,192,0,8]$};
+  \node[prb,right=1.15cm of b1] (p8) {\textbf{PRB-08/10}: 5Q Doilies\\\& Noise Thresholds};
+  \node[prb,right=1.15cm of b8] (p6) {\textbf{PRB-05/06}: Flat Sets\\\& $N=6..8$ Optima};
+  \node[prb,right=1.15cm of b6] (p7) {\textbf{PRB-04/07}: CNC Conj.\\\& $2+3$/$3+4$ QSS};
+
+  \draw[arr] (t1) -- (b2);
+  \draw[arr] (t4) -- (b2);
+  \draw[arr] (t2) -- (b3);
+  \draw[arr] (t2) -- (b4);
+  \draw[arr] (t3) -- (b1);
+  \draw[arr] (t4) -- (b1);
+  \draw[arr] (t5) -- (b8);
+  \draw[arr] (t6) -- (b6);
+  \draw[arr] (t3) -- (b6);
+
+  \draw[arr] (b2) -- (p2);
+  \draw[arr] (b3) -- (p1);
+  \draw[arr] (b1) -- (p1);
+  \draw[arr] (b4) -- (p3);
+  \draw[arr] (b1) -- (p8);
+  \draw[arr] (b8) -- (p6);
+  \draw[arr] (b6) -- (p7);
+\end{tikzpicture}
+\caption{Escalation Towers (\texttt{TWR-1}--\texttt{TWR-6}), Cross-Domain Bridges (\texttt{BRG-01}--\texttt{BRG-08}),
+  and frontier outcomes (green = closed in Lean~4; red = open frontier with active exact reductions).}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Selected rungs of the $N=2..8$ multi-qubit polar-space contextuality degree ladder
+  (complete 31-row ledger in \code{data/towers_and_bridges.json}).}
+\label{tab:ladder}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}rlrrrrrc@{}}
+\toprule
+$N$ & Configuration & Pts & Lines $L$ & Floor & Lower & Upper & Status \\
+\midrule
+2 & $\Wsp{3} = GQ(2,2)$ (Doily) & 15 & 15 & 2 & 3 & 3 & Exact \\
+3 & $\Qminus{5},\, \Qplus{5},\, \Wsp{5}$ & 27/35/63 & 45/105/315 & 9/21/63 & 9/21/63 & 9/21/63 & Exact \\
+4 & $K_{95},K_{103},S_B^{(4)},S_B^+$ & 95..143 & 635..1,219 & 39..95 & 55..127 & 55..127 & Exact \\
+4 & $\Qplus{7}\!\setminus\!S$ vs.\ $\Qplus{7}\!\setminus\!O$ & 135/126 & 1,260/1,260 & 168/204 & 210/252 & 210/252 & Exact \\
+4 & $\Qplus{7},\, \Qminus{7},\, \Wsp{7}$ & 135/119/255 & 1575/1071/5355 & 315/291/1451 & 315/315/1575 & 315/315/1575 & Exact \\
+4 & $\Lnonad$ (Nonad) & 255 & 4,725 & 1,123 & 1,260 & 1,358 & \textbf{OPEN} \\
+5 & $\Qplus{9}$ (5Q Hyperbolic) & 527 & 23,715 & 6,426 & 6,975 & 6,975 & Exact \\
+5 & $\Qminus{9},\, \Wsp{9}$ & 495/1023 & 19635/86955 & 6501/28786 & 6510/28830 & 7087/31479 & \textbf{OPEN} \\
+6 & $\Qplus{11},\, \Wsp{11}$ & 2079/4095 & 365k/1.40M & 120.9k/527.6k & 121.1k/527.6k & 132.4k/553.1k & \textbf{OPEN} \\
+8 & $\Qplus{15},\, \Wsp{15}$ & 32.9k/65.5k & 90.5M/357.9M & 37.35M/156.7M & 37.35M/156.7M & 38.09M/161.4M & \textbf{OPEN} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{General Constructive Bridges: Cohomology, Parity Circuits, and $D$-Elimination}
+
+\begin{definition}[Signed 3-Uniform Hypergraph and $\F_2$ Coboundary]
+A \emph{signed 3-uniform hypergraph} is a finite list $\mathcal{G} = [(u_i,v_i,w_i,s_i)]_{i=0}^{m-1}$
+with $u_i,v_i,w_i \in \N$ and sign bit $s_i \in \F_2$ ($1$ denoting $-1$). For $f : \N \to \F_2$, let
+$(\delta^0 f)(u,v,w) = f(u) \oplus f(v) \oplus f(w)$, $v(f;u,v,w,s) = (\delta^0 f)(u,v,w) \oplus s$,
+and $V(\mathcal{G}, f) = \sum_{i=0}^{m-1} v(f; e_i)$.
+\end{definition}
+
+\begin{theorem}[Bridge 1: Hypergram $H^1$-Invariance and Fractional Parity-Circuit Packing Duality]\label{thm:brg1}
+Let $\mathcal{G}$ be any finite signed 3-uniform hypergraph.
+\begin{enumerate}
+  \item For any gauge $g : \N \to \F_2$, twisting $s_i \mapsto s_i \oplus (\delta^0 g)(u_i,v_i,w_i)$
+    yields $\mathcal{G}^g$ satisfying $V(\mathcal{G}^g, f \oplus g) = V(\mathcal{G}, f)$ for every $f$,
+    hence $d(\mathcal{G}^g) = d(\mathcal{G})$ \cite{MullerGiorgetti2025,Abramsky2015}.
+  \item If $C$ is a \emph{negative $\F_2$ parity circuit} (every vertex occurs an even number of times in
+    $C$ and $\bigoplus_{e \in C} s(e) = 1$), then $V(C, f) \ge 1$ for every $f : \N \to \F_2$.
+  \item If $\mathcal{P} = \{(w_j, I_j)\}_{j=1}^r$ is a weighted packing of negative parity circuits indexed
+    into $\mathcal{G}$ such that every context $i$ has weighted coverage $\sum_j w_j\,\mathrm{mult}(i,I_j) \le D$,
+    then for every valuation $f : \N \to \F_2$,
+    \[
+      \sum_{j=1}^r w_j \;\le\; D \cdot V(\mathcal{G}, f).
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $\delta^0(f\oplus g)\oplus(s\oplus\delta^0 g) = \delta^0 f \oplus s$.
+(2) Summing $v(f;e)$ over $e\in C$ in $\F_2$ cancels all even-degree vertices, leaving $\bigoplus_{e\in C} s(e)=1$.
+(3) Multiply (2) by $w_j$, sum over $j$, exchange sums over $j$ and $i$, and apply the coverage cap $D$.
+(Formalized in \texttt{ParityCircuitDuality.lean}; exported as \texttt{solve\_coboundary\_degree\_transfer},
+\texttt{solve\_negative\_parity\_circuit\_sound}, and \texttt{solve\_weighted\_packing\_duality}.)
+\end{proof}
+
+\begin{theorem}[Bridge 3: $U$-Flip Conservation Law and Exact $D(45)$-Variable Elimination]\label{thm:brg3}
+Let $\mathcal{W} = M \sqcup L_{1,2} \sqcup L_{3,0}$ be partitioned over a disjoint vertex bipartition
+$V = D \sqcup U$ such that lines of $M$, $L_{1,2}$, and $L_{3,0}$ have respectively $1$, $2$, and $3$
+vertices in $U$, and let $\Lnonad = L_{1,2} \sqcup L_{3,0}$. Define $\mathrm{flip}_U(f)(x) = f(x) \oplus \mathbf{1}_{x\in U}$.
+\begin{enumerate}
+  \item For every valuation $f : V \to \F_2$,
+    \[
+      V(\Lnonad, f) + V(\Lnonad, \mathrm{flip}_U(f)) \;=\; 2\,V(L_{1,2}, f) + |L_{3,0}|.
+    \]
+  \item Partitioning $L_{1,2} = \bigsqcup_{p \in D} S_p$ into pairwise-disjoint stars centered at $p \in D$
+    (with non-center vertices in $U$) and setting $c_p(f_U) = |\{(p,u,v,s)\in S_p : f_U(u)\oplus f_U(v) \neq s\}|$,
+    \[
+      \min_{f_D : D \to \F_2} V(\Lnonad, f_D \cup f_U)
+      \;=\;
+      V(L_{3,0}, f_U) + \sum_{p \in D} \min\!\bigl(c_p(f_U),\, |S_p| - c_p(f_U)\bigr),
+    \]
+    attained exactly by setting $f_D^*(p) = 1 \iff |S_p| - c_p(f_U) < c_p(f_U)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Flipping $U$ complements lines with odd $U$-intersection ($M, L_{3,0}$) and fixes lines with even
+$U$-intersection ($L_{1,2}$). Because $D$-centers never co-occur in $L_{1,2} \cup L_{3,0}$, the $|D|$
+star choices decouple completely. Formalized in \code{NonadComplementBound.lean} and exported as
+\code{solve_nonad_flipU_sum_law} and \code{solve_exact_d_elimination}.
+\end{proof}
+
+\section{Machine-Checked Multi-Qubit Breakthroughs (\texttt{PRB-03}, \texttt{PRB-01}, \texttt{GAP-02}, \texttt{PRB-02})}
+
+\begin{theorem}[Resolution of \texttt{PRB-03}: $D_4$-Triality of $2+2$ Spread Splits on $\Qplus{7}$]\label{thm:prb03}
+Let $\Qplus{7}$ ($135$ points) be partitioned into $270 = 135\text{ Latin} + 135\text{ Greek}$
+totally isotropic $PG(3,2)$ solids. Under each of the three balanced $2+2$ qubit bipartitions
+$(01|23, 02|13, 03|12)$:
+\begin{enumerate}
+  \item Each family of $135$ solids partitions identically into $36$ \texttt{DOILY\_15\_15}, $81$
+    \texttt{HYPERPLANE\_7\_7}, and $18$ \texttt{PRODUCT\_3\_3} solids.
+  \item There are exactly $960$ Latin spreads and $960$ Greek spreads of $9$ pairwise-disjoint solids.
+    Across all $2{,}880$ Latin spread-split pairs—and identically all $2{,}880$ Greek pairs—every pair
+    obeys the exact affine conservation law
+    \begin{equation}\label{eq:affine}
+      (\#\text{\texttt{DOILY}},\, \#\text{\texttt{HYPERPLANE}},\, \#\text{\texttt{PRODUCT}})
+      \;=\;
+      (2p,\; 9 - 3p,\; p), \qquad p \in \{0, 1, 2, 3\},
+    \end{equation}
+    with zero exceptions and exact geometric-progression counts
+    \[
+      \#(6,0,3) = 72,\quad \#(0,9,0) = 216,\quad \#(4,3,2) = 648,\quad \#(2,6,1) = 1{,}944
+      \qquad (1 : 3 : 9 : 27).
+    \]
+  \item Counting how many of the three balanced $2+2$ splits yield a zero-product $(0,9,0)$ spread
+    reproduces the exact \textbf{Zero-Two Gap} $[760, 192, 0, 8]$ identically across both Latin and
+    Greek spreads (matching the $960$ ovoids), with $8$ universal zero-product spreads per family and
+    exact 8-class sorted triple distribution $(8, 192, 272, 288, 120, 48, 8, 24)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Triality Dichotomy on $\Qplus{7}$]
+Combining Theorem~\ref{thm:prb03} with Theorem~23 of \code{pauli-contextuality-lab} reveals a sharp
+structural dichotomy: Pauli contextuality degree \emph{breaks} $D_4$ triality
+($d(\Qplus{7}\setminus S) = 210 \neq 252 = d(\Qplus{7}\setminus O)$), whereas balanced $2+2$ bipartite
+split geometry \emph{preserves} $D_4$ triality identically across ovoids, Latin spreads, and Greek
+spreads, including $13$ $B_4^+$-orbits of sizes
+[192, 192, 96, 96, 96, 64, 64, 48, 48, 24, 24, 8, 8]
+verified in \code{solvers/attack_q7plus_960_spreads_splits.py}. Theorem~\ref{thm:prb03} is
+machine-checked in \code{SpreadSplitsTriality.lean} using only \code{[propext]}.
+\end{remark}
+
+\begin{theorem}[One-Bit \texttt{IIIY} Flip Theorem for $\Lnonad$ (\texttt{PRB-01})]\label{thm:iiiy}
+On the canonical $S_{10}$-decad nonad $\Lnonad \subset \Wsp{7}$ ($|D|=45$, $|U|=210$, $|M|=630$,
+$|L_{1,2}|=1{,}575$, $|L_{3,0}|=3{,}150$):
+\begin{enumerate}
+  \item \texttt{cssSign4} attains $(M, L_{1,2}, L_{3,0}) = (210, 483, 882)$ ($1{,}365$ on $\Lnonad$)
+    with exact $D(45)$ per-star violation distribution $\{7\!:\!9,\, 9\!:\!14,\, 13\!:\!21,\, 21\!:\!1\}$.
+  \item The unique overloaded star ($21 > 17.5$) is \texttt{decadPair 0 1 = 17} (\texttt{IIIY}).
+    Flipping \emph{only} code~17 (\texttt{cssSign4Flip17}) immediately drops $483 \to 476$ and attains
+    $(M, L_{1,2}, L_{3,0}) = (238, 476, 882) \implies 1{,}358$ on $\Lnonad$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Kramers-28 on $E'_{0,1,2}$ and Kramers-120 on $\Qminus{9}$]\label{thm:kramers}
+The following universal Kramers--Hermitian block reductions hold:
+\begin{enumerate}
+  \item On Theorem~28's punctured elliptic quadric $E'_{0,1,2} = Q^-(7,2) \cap \Lnonad$ ($119$ pts,
+    $945$ lines), all $3$ Type-A intact $\Wsp{5}$ poles $P \in \{17, 35, 50\}$ preserve outside lines
+    under $u \mapsto u \oplus P$ and satisfy exact universal gauged $28\times 28$ Kramers--Hermitian
+    block symmetry ($B_{00} = B_{11}$, $B_{01} = -B_{10}$) across all $2^{63}$ section masks
+    $\sigma : \N \to \Z$, whereas all $7$ Type-B poles ($34$, $87$, $125$, $159$, $185$, $219$, $245$)
+    break $u \mapsto u \oplus P$ line closure.
+  \item On five-qubit $\Qminus{9}$ ($495 = 255 + 240$ under off-quadric pole $X_0$, code~$1$), pairing
+    the $240$ outside points as $O = O_0 \sqcup (O_0 \oplus 1)$ ($|O_0|=120$, $x_0=0, z_0=1$) yields
+    exact zero-gauge $120\times 120$ Kramers--Hermitian block symmetry
+    $\Lambda_\sigma(a\oplus 1, b\oplus 1) = \Lambda_\sigma(a,b)$ and
+    $\Lambda_\sigma(a\oplus 1, b) = -\Lambda_\sigma(a, b\oplus 1)$ universally across all $2^{255}$
+    section masks $\sigma : \N \to \Z$.
+\end{enumerate}
+\end{theorem}
+
+\section{Lean 4.35.0 Axiom Audit and Verification Ledger}
+
+Table~\ref{tab:axioms} summarizes the exact output of \texttt{lake env lean VerifyAxioms.lean} and
+\texttt{lake env leanchecker Solution} (both exit~0, zero \texttt{sorry}, zero \texttt{native\_decide},
+zero Mathlib imports).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Lean~4.35.0 kernel and \texttt{leanchecker} audit of all nine exported theorems
+  in \code{lean/Solution.lean}.}
+\label{tab:axioms}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Exported Theorem (\texttt{Solution.lean}) & Target & Verified Axioms (\texttt{\#print axioms}) & Check \\
+\midrule
+\texttt{solve\_coboundary\_degree\_transfer} & \texttt{BRG-01 / GAP-04,05} & \texttt{[Quot.sound]} & PASS \\
+\texttt{solve\_negative\_parity\_circuit\_sound} & \texttt{BRG-01} & \texttt{[propext, Classical.choice, Quot.sound]} & PASS \\
+\texttt{solve\_weighted\_packing\_duality} & \texttt{BRG-01} & \texttt{[propext, Classical.choice, Quot.sound]} & PASS \\
+\texttt{solve\_nonad\_flipU\_sum\_law} & \texttt{BRG-03 / PRB-01} & \texttt{[propext, Quot.sound]} & PASS \\
+\texttt{solve\_exact\_d\_elimination} & \texttt{BRG-03 / PRB-01} & \texttt{[propext, Classical.choice, Quot.sound]} & PASS \\
+\texttt{solve\_one\_bit\_iiiy\_flip\_1358} & \texttt{PRB-01 / BLD-06} & \texttt{[propext]} & PASS \\
+\texttt{solve\_ePrime\_typeA\_kramers28} & \texttt{GAP-02 / BRG-02} & \texttt{[propext, Classical.choice, Quot.sound]} & PASS \\
+\texttt{solve\_five\_qubit\_kramers120} & \texttt{PRB-02 / BRG-02} & \texttt{[propext, Classical.choice, Quot.sound]} & PASS \\
+\texttt{solve\_spreads\_960\_triality\_taxonomy} & \texttt{PRB-03 CLOSED!} & \texttt{[propext]} & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\begingroup
+\raggedright
+\bibliographystyle{plainurl}
+\bibliography{references}
+\endgroup
+
+\end{document}

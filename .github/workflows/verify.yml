@@ -1,0 +1,59 @@
+name: Verify Atlas, Solvers & Lean 4 Proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  integrity-and-solvers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify SHA-256 release artifact manifest
+        run: sha256sum --strict -c CHECKSUMS.sha256
+      - name: Run Atlas integrity gate
+        run: python3 solvers/verify_atlas_integrity.py
+      - name: Run PRB-03 960+960 spreads split classifier
+        run: python3 solvers/attack_q7plus_960_spreads_splits.py
+      - name: Run GAP-02 E' Kramers-28 dichotomy verifier
+        run: python3 solvers/attack_nonad_19orbit_kramers28.py
+      - name: Run PRB-02 5Q Q-(9,2) Kramers-120 verifier
+        run: python3 solvers/attack_5q_ladder_and_hypergrams.py
+
+  lean4-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build all Lean 4 targets (zero Mathlib)
+        working-directory: lean
+        run: lake build
+      - name: Audit #print axioms (strictly standard Lean axioms, zero sorry/native_decide)
+        working-directory: lean
+        run: |
+          out=$(lake env lean VerifyAxioms.lean)
+          echo "$out"
+          echo "$out" | grep -q "solve_spreads_960_triality_taxonomy' depends on axioms: \[propext\]"
+          echo "$out" | grep -q "solve_one_bit_iiiy_flip_1358' depends on axioms: \[propext\]"
+          ! echo "$out" | grep -E "sorryAx|ofReduceBool|trustCompiler"
+      - name: Independent kernel verification via leanchecker --fresh
+        working-directory: lean
+        run: lake env leanchecker --fresh Solution
+      - name: Live negative tamper gate (kernel must reject false theorem)
+        working-directory: lean
+        run: |
+          printf 'theorem tamper_false : 1 = 2 := by decide\n' > /tmp/TamperTest.lean
+          if lake env lean /tmp/TamperTest.lean; then
+            echo "ERROR: Lean kernel failed to reject false theorem!"
+            exit 1
+          fi
+          rm -f /tmp/TamperTest.lean
+          echo "Negative tamper gate PASSED: kernel rejected 1 = 2."

@@ -1,0 +1,52 @@
+{
+  "problem": "PRB-01 (Four-Qubit Hyperbolic Nonad L_9Q(O) in [1,260, 1,358])",
+  "elapsed_sec": 24.18,
+  "subgeometries": {
+    "M": {
+      "num_points": 255,
+      "num_lines": 630,
+      "pos_lines": 440,
+      "neg_lines": 190
+    },
+    "L12": {
+      "num_points": 255,
+      "num_lines": 1575,
+      "pos_lines": 1051,
+      "neg_lines": 524
+    },
+    "L30": {
+      "num_points": 210,
+      "num_lines": 3150,
+      "pos_lines": 1956,
+      "neg_lines": 1194
+    }
+  },
+  "css_sign_check": {
+    "M": 210,
+    "L12": 483,
+    "L30": 882,
+    "L9Q": 1365,
+    "after_exact_D_elim": {
+      "L9Q": 1358,
+      "L12": 476,
+      "L30": 882
+    }
+  },
+  "witness_1358_check": {
+    "M": 238,
+    "L12": 476,
+    "L30": 882,
+    "L9Q": 1358,
+    "after_exact_D_elim": {
+      "L9Q": 1358,
+      "L12": 476,
+      "L30": 882
+    }
+  },
+  "reduced_210_sa": {
+    "best_total": 1358,
+    "L12": 476,
+    "L30": 882,
+    "beats_1358": false
+  }
+}

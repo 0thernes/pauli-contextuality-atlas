@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pauli Contextuality Atlas — Interactive Knowledge Graph &amp; 100-Item Observatory</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: #121932;
+    --surface-2: #182244;
+    --border: #2a3763;
+    --text: #eef2ff;
+    --muted: #a5b4d6;
+    --accent: #38bdf8;
+    --accent-2: #2dd4bf;
+    --purple: #c084fc;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --green: #4ade80;
+    --indigo: #818cf8;
+    --focus: #fde047;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at top right, #162148 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  header {
+    padding: 1.5rem 2rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 16, 32, 0.9);
+  }
+  .top-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  }
+  h1 { margin: 0 0 0.25rem; font-size: 1.65rem; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin: 0; }
+  .status-banner {
+    margin-top: 0.9rem; padding: 0.65rem 1rem; border-radius: 8px;
+    background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fef3c7; font-size: 0.86rem;
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 0.75rem; padding: 1rem 2rem; max-width: 1520px; margin: 0 auto;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+  }
+  .kpi .val { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+  .kpi .lbl { font-size: 0.78rem; color: var(--muted); }
+  nav[role="tablist"] {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0 2rem 0.75rem;
+    max-width: 1520px; margin: 0 auto; border-bottom: 1px solid var(--border);
+  }
+  button.tab {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+    padding: 0.55rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+  }
+  button.tab[aria-selected="true"] {
+    background: linear-gradient(135deg, #0284c7, #0f766e); color: #ffffff; border-color: var(--accent);
+  }
+  main { padding: 1.25rem 2rem 3rem; max-width: 1520px; margin: 0 auto; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1rem 1.2rem; margin-bottom: 1rem;
+  }
+  .card h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+  .card p.desc { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.88rem; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.9rem;
+  }
+  select, input[type="search"], button.btn {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    padding: 0.45rem 0.7rem; border-radius: 7px; font-size: 0.86rem;
+  }
+  button.btn { cursor: pointer; font-weight: 600; }
+  button.btn:hover { border-color: var(--accent); }
+  .graph-layout {
+    display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1rem;
+  }
+  @media (max-width: 1050px) { .graph-layout { grid-template-columns: 1fr; } }
+  .svg-wrap {
+    background: #080d1a; border: 1px solid var(--border); border-radius: 10px;
+    overflow: auto; min-height: 600px;
+  }
+  svg text { user-select: none; }
+  .node-g { cursor: pointer; transition: opacity 0.15s ease; }
+  .node-g.dim { opacity: 0.18; }
+  .edge-path { transition: opacity 0.15s ease, stroke-width 0.15s ease; fill: none; }
+  .edge-path.dim { opacity: 0.08; }
+  .edge-path.hi { opacity: 1; stroke-width: 2.3; }
+  .badge {
+    display: inline-block; padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.74rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; margin-right: 0.25rem;
+  }
+  .sev-critical { background: rgba(248, 113, 113, 0.22); color: #fecaca; border: 1px solid #ef4444; }
+  .sev-high { background: rgba(251, 146, 60, 0.22); color: #fed7aa; border: 1px solid #f97316; }
+  .sev-medium { background: rgba(56, 189, 248, 0.2); color: #bae6fd; border: 1px solid #38bdf8; }
+  .sev-low { background: rgba(148, 163, 184, 0.2); color: #e2e8f0; border: 1px solid #64748b; }
+  .tag {
+    display: inline-block; padding: 0.1rem 0.42rem; border-radius: 5px; font-size: 0.72rem;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); margin: 0.1rem;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td {
+    text-align: left; padding: 0.52rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  th { background: var(--surface-2); color: var(--accent); position: sticky; top: 0; }
+  tr:hover td { background: rgba(56, 189, 248, 0.06); }
+  .table-scroll { max-height: 620px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1rem; }
+  .hm-cell { cursor: pointer; font-weight: 700; text-align: center; border-radius: 4px; }
+  .hm-cell:hover { outline: 2px solid var(--focus); }
+  .tower-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem; }
+  .tower-card h3 { margin: 0 0 0.45rem; font-size: 1rem; color: var(--amber); }
+  .bridge-card h3 { color: var(--accent-2); }
+  ol.levels { margin: 0.4rem 0; padding-left: 1.2rem; font-size: 0.83rem; color: #dbe4ff; }
+  ol.levels li { margin-bottom: 0.25rem; }
+  footer {
+    text-align: center; color: var(--muted); font-size: 0.8rem; padding: 1.2rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <div>
+      <h1>Pauli Contextuality Atlas — Interactive Observatory</h1>
+      <p class="subtitle">Alexander Stephen Donahue · Independent Researcher, Spokane, WA, USA · ORCID 0009-0006-8168-9648 · Zero-CDN WCAG 2.2 AA Build</p>
+    </div>
+    <div>
+      <span class="badge sev-medium" style="background:rgba(74,222,128,0.22);color:#bbf7d0;border-color:#22c55e;">v1.0.0 · 9 Lean 4 Theorems Verified</span>
+      <span class="badge sev-low">Zero-CDN</span>
+    </div>
+  </div>
+  <div class="status-banner" role="note" style="background:rgba(74,222,128,0.10);border-color:rgba(74,222,128,0.45);color:#dcfce7;">
+    <strong>Verified Release Status (v1.0.0):</strong> All <strong>9 zero-Mathlib Lean 4.35.0 theorems</strong> (including <strong>PRB-03 CLOSED</strong> in <code>[propext]</code> only, One-Bit <code>IIIY</code> Flip <code>1,365 → 1,358</code>, <code>D(45)</code>-elimination, <code>E'</code> 3 Type-A vs 7 Type-B Kramers-28, and 5Q <code>Q⁻(9,2)</code> Kramers-120) pass <code>lake build</code>, <code>VerifyAxioms.lean</code>, and independent <code>leanchecker Solution</code>; all 4 exact Python solvers and the Tectonic AMS-LaTeX monograph are verified. <em>Honest external boundary (ISS-01 / MAIL-10):</em> post-Dec 15 sandboxed Gmail inspection remains <code>UNAUDITED_PENDING_GMAIL_SANDBOX</code>.
+  </div>
+</header>
+
+<div class="kpi-grid" aria-label="Atlas Summary Metrics">
+  <div class="kpi"><div class="val">100</div><div class="lbl">10×10 Grounded Findings</div></div>
+  <div class="kpi"><div class="val">161</div><div class="lbl">Domain-Tag Incidences</div></div>
+  <div class="kpi"><div class="val">32 / 9</div><div class="lbl">Primary Refs / 0thernes Repos</div></div>
+  <div class="kpi"><div class="val">31</div><div class="lbl">N=2..8 Ladder Geometries</div></div>
+  <div class="kpi"><div class="val">6 / 8</div><div class="lbl">Escalation Towers / Bridges</div></div>
+  <div class="kpi"><div class="val">56 / 58</div><div class="lbl">Knowledge Graph Nodes / Edges</div></div>
+  <div class="kpi"><div class="val">11 / 37</div><div class="lbl">Critical / High Findings</div></div>
+</div>
+
+<nav role="tablist" aria-label="Observatory Views">
+  <button class="tab" role="tab" aria-selected="true" data-tab="graph">1. Knowledge Graph (56×58)</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="heatmap">2. 10×7 Overlap Heatmap &amp; Charts</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="ladder">3. N=2..8 Degree Ladder (31)</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="towers">4. 6 Towers &amp; 8 Bridges</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="dossier">5. 100-Item Dossier Explorer</button>
+</nav>
+
+<main>
+  <!-- TAB 1: KNOWLEDGE GRAPH -->
+  <section id="panel-graph" class="panel active" role="tabpanel">
+    <div class="card">
+      <h2>Interconnected Multi-Domain Knowledge Graph (56 Nodes, 58 Directed Edges)</h2>
+      <p class="desc">Click any node to illuminate its full upstream/downstream attack pathway across Origins, Domains, Escalation Towers, Cross-Domain Bridges, Solved Theorems, Open Problems, and 0thernes Repositories.</p>
+      <div class="controls">
+        <label>Filter Layer:
+          <select id="kgTypeFilter">
+            <option value="all">All 7 Layers (56 nodes)</option>
+            <option value="origin">Origin Lineages (6)</option>
+            <option value="domain">Domains (7)</option>
+            <option value="tower">Escalation Towers (6)</option>
+            <option value="bridge">Cross-Domain Bridges (8)</option>
+            <option value="solved">Solved Anchor Theorems (10)</option>
+            <option value="open_problem">Hard Open Problems (10)</option>
+            <option value="repo">0thernes Repositories (9)</option>
+          </select>
+        </label>
+        <input type="search" id="kgSearch" placeholder="Find node (e.g. PRB-01, BRG-03, SANIGA)..." aria-label="Search knowledge graph nodes">
+        <button class="btn" id="kgReset" type="button">Reset Selection</button>
+      </div>
+      <div class="graph-layout">
+        <div class="svg-wrap">
+          <svg id="kgSvg" width="1160" height="720" viewBox="0 0 1160 720" role="img" aria-label="Interactive Knowledge Graph"></svg>
+        </div>
+        <aside class="card" id="kgInspector" style="margin-bottom:0;">
+          <h3 style="margin-top:0;color:var(--accent);">Node Inspector</h3>
+          <p class="desc">Select any node in the graph to inspect its type, incoming derivations, and outgoing attack pathways.</p>
+          <div id="kgDetails"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: HEATMAP & CHARTS -->
+  <section id="panel-heatmap" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>10-Class × 7-Domain Overlap Heatmap (161 Incidences across 100 Findings)</h2>
+      <p class="desc">Click any non-zero cell to jump directly to the 100-Item Dossier filtered to that exact Class × Domain intersection.</p>
+      <div class="table-scroll" id="heatmapWrap"></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h2>Domain Density (Total Incidences = 161)</h2>
+        <svg id="domainBarSvg" width="100%" height="260" viewBox="0 0 520 260" role="img" aria-label="Domain density bar chart"></svg>
+      </div>
+      <div class="card">
+        <h2>Severity Breakdown (100 Findings)</h2>
+        <svg id="sevBarSvg" width="100%" height="260" viewBox="0 0 520 260" role="img" aria-label="Severity breakdown bar chart"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: DEGREE LADDER -->
+  <section id="panel-ladder" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>Multi-Qubit Polar-Space Degree Ladder (N = 2 to 8, 31 Geometries)</h2>
+      <p class="desc">Normalized violation ratio d/L plotted against the Lean-proved asymptotic 1/2 ceiling. Cyan bars show exact Lean-verified degrees; amber bands show open brackets [lower, upper]; dashed markers denote universal/Kramers spectral floors.</p>
+      <div class="svg-wrap" style="min-height:300px;margin-bottom:1rem;">
+        <svg id="ladderSvg" width="1120" height="310" viewBox="0 0 1120 310" role="img" aria-label="Degree ladder chart"></svg>
+      </div>
+      <div class="controls">
+        <label>Filter Qubits N:
+          <select id="ladderNFilter">
+            <option value="all">All N = 2..8 (31)</option>
+            <option value="2">N = 2</option><option value="3">N = 3</option><option value="4">N = 4</option>
+            <option value="5">N = 5</option><option value="6">N = 6</option><option value="7">N = 7</option><option value="8">N = 8</option>
+          </select>
+        </label>
+        <label>Status:
+          <select id="ladderStatusFilter">
+            <option value="all">All (22 Exact + 9 Open)</option>
+            <option value="exact">Exact Verified Only</option>
+            <option value="open">Open Frontier Brackets Only</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>N</th><th>Configuration</th><th>Pts</th><th>Lines L</th><th>Floor</th><th>Lower</th><th>Upper</th><th>d/L</th><th>Status</th></tr></thead>
+          <tbody id="ladderBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TOWERS & BRIDGES -->
+  <section id="panel-towers" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>6 Escalation Towers (TWR-1 to TWR-6)</h2>
+      <p class="desc">Vertical progression from 2-qubit doilies and basic spectral floors up to 8-qubit rigidity, 6-kernel verification, and quantum secret sharing.</p>
+      <div class="two-col" id="towersGrid"></div>
+    </div>
+    <div class="card">
+      <h2>8 Cross-Domain Bridges (BRG-01 to BRG-08)</h2>
+      <p class="desc">Structural bridges piercing silo blindspots (`BLD-01`–`BLD-10`) and linking active Lean 4 formalizations and Python attack solvers directly to hard open problems.</p>
+      <div class="two-col" id="bridgesGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 100-ITEM DOSSIER -->
+  <section id="panel-dossier" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>Complete 100-Item, 10-Class Diagnostic Dossier</h2>
+      <p class="desc">Filter across all 10 classes (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`), 7 domains, and 4 severity levels.</p>
+      <div class="controls">
+        <select id="fClass" aria-label="Filter by class">
+          <option value="all">All 10 Classes (100)</option>
+          <option value="bug">1. bug (10)</option><option value="error">2. error (10)</option>
+          <option value="issue">3. issue (10)</option><option value="problem">4. problem (10)</option>
+          <option value="concern">5. concern (10)</option><option value="dilemma">6. dilemma (10)</option>
+          <option value="conflict">7. conflict (10)</option><option value="gap">8. gap (10)</option>
+          <option value="hole">9. hole (10)</option><option value="blindspot">10. blindspot (10)</option>
+        </select>
+        <select id="fDomain" aria-label="Filter by domain">
+          <option value="all">All 7 Domains</option>
+          <option value="DOM-SYMP">DOM-SYMP (Symplectic)</option>
+          <option value="DOM-SPEC">DOM-SPEC (Spectral)</option>
+          <option value="DOM-COHO">DOM-COHO (Cohomology)</option>
+          <option value="DOM-SAT">DOM-SAT (SAT/SDP)</option>
+          <option value="DOM-QEC">DOM-QEC (Magic/QEC/QSS)</option>
+          <option value="DOM-LEAN">DOM-LEAN (Lean 4)</option>
+          <option value="DOM-PHYS">DOM-PHYS (Games/Noise)</option>
+        </select>
+        <select id="fSev" aria-label="Filter by severity">
+          <option value="all">All Severities</option>
+          <option value="critical">Critical (11)</option><option value="high">High (37)</option>
+          <option value="medium">Medium (40)</option><option value="low">Low (12)</option>
+        </select>
+        <input type="search" id="fSearch" placeholder="Search ID, title, summary, pathway..." aria-label="Search dossier" style="min-width:250px;">
+        <button class="btn" id="fReset" type="button">Clear Filters</button>
+        <span id="fCount" style="color:var(--accent);font-weight:700;font-size:0.86rem;"></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Class</th><th>Sev</th><th>Domains</th><th>Title &amp; Grounded Summary</th><th>Status &amp; Pathway</th></tr></thead>
+          <tbody id="dossierBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Pauli Contextuality Atlas · Apache-2.0 (code/data) / CC-BY-4.0 (docs) · Alexander Stephen Donahue (ORCID 0009-0006-8168-9648) · Zero external CDNs
+</footer>
+
+<script>
+const DOMAINS = ["DOM-SYMP","DOM-SPEC","DOM-COHO","DOM-SAT","DOM-QEC","DOM-LEAN","DOM-PHYS"];
+const CLASSES = ["bug","error","issue","problem","concern","dilemma","conflict","gap","hole","blindspot"];
+
+const KG = {
+  nodes: [
+    {id:"DOM-SYMP",type:"domain",label:"Symplectic Geometry"},{id:"DOM-SPEC",type:"domain",label:"Spectral & Hoggar"},
+    {id:"DOM-COHO",type:"domain",label:"Cohomology & Circuits"},{id:"DOM-SAT",type:"domain",label:"SAT, SDP & Censuses"},
+    {id:"DOM-QEC",type:"domain",label:"Magic, CNC & QSS"},{id:"DOM-LEAN",type:"domain",label:"6-Kernel Lean 4"},
+    {id:"DOM-PHYS",type:"domain",label:"Games & Noise"},
+    {id:"ORG-SANIGA",type:"origin",label:"Saniga-Muller-Holweck"},{id:"ORG-JONAH",type:"origin",label:"B. W. Jonah Corpus"},
+    {id:"ORG-LGG",type:"origin",label:"Li-Gupta-Ganesh"},{id:"ORG-FOUNDATIONS",type:"origin",label:"Cohomology/Magic"},
+    {id:"ORG-AI-ATP",type:"origin",label:"AI & 6-Kernel Stack"},{id:"ORG-0THERNES",type:"origin",label:"0thernes 9-Repo"},
+    {id:"TWR-1",type:"tower",label:"TWR-1: N=2..8 Ladder"},{id:"TWR-2",type:"tower",label:"TWR-2: Q+(7,2) Anatomy"},
+    {id:"TWR-3",type:"tower",label:"TWR-3: Doily Cohomology"},{id:"TWR-4",type:"tower",label:"TWR-4: Lower Bounds"},
+    {id:"TWR-5",type:"tower",label:"TWR-5: 7-Lvl Assurance"},{id:"TWR-6",type:"tower",label:"TWR-6: Physical & QSS"},
+    {id:"BRG-01",type:"bridge",label:"BRG-01: Hypergram-Circuit"},{id:"BRG-02",type:"bridge",label:"BRG-02: Kramers-28->Q-(9,2)"},
+    {id:"BRG-03",type:"bridge",label:"BRG-03: Complement D(45)"},{id:"BRG-04",type:"bridge",label:"BRG-04: 960 Spreads Split"},
+    {id:"BRG-05",type:"bridge",label:"BRG-05: Pauli <-> Ray-KS"},{id:"BRG-06",type:"bridge",label:"BRG-06: Pauli <-> CNC"},
+    {id:"BRG-07",type:"bridge",label:"BRG-07: Solids <-> QSS"},{id:"BRG-08",type:"bridge",label:"BRG-08: AI <-> 6-Kernel"},
+    {id:"PRB-01",type:"open_problem",label:"PRB-01: Nonad [1260,1358]"},{id:"PRB-02",type:"open_problem",label:"PRB-02: 5Q/6Q Ladder"},
+    {id:"PRB-03",type:"open_problem",label:"PRB-03: 960 Spreads Split"},{id:"PRB-04",type:"open_problem",label:"PRB-04: 5Q Q+(9,2) & QSS"},
+    {id:"PRB-05",type:"open_problem",label:"PRB-05: Flat-State Class."},{id:"PRB-06",type:"open_problem",label:"PRB-06: 6Q Hex & N=7,8"},
+    {id:"PRB-07",type:"open_problem",label:"PRB-07: CNC Conj. 1 & 2"},{id:"PRB-08",type:"open_problem",label:"PRB-08: 5Q Doilies"},
+    {id:"PRB-09",type:"open_problem",label:"PRB-09: 1/2 - d/L Rate"},{id:"PRB-10",type:"open_problem",label:"PRB-10: Game Noise"},
+    {id:"SOL-THM23",type:"solved",label:"Thm 23: Triality Split"},{id:"SOL-THM24",type:"solved",label:"Thm 24: PG(7,2) No-Go"},
+    {id:"SOL-THM26A",type:"solved",label:"Thm 26a: Octad = 308"},{id:"SOL-THM27",type:"solved",label:"Thm 27: 960 Ovoids"},
+    {id:"SOL-THM28",type:"solved",label:"Thm 28: E'=252 / 1365"},{id:"SOL-THM29",type:"solved",label:"Thm 29: Quasi-Quadrics"},
+    {id:"SOL-THM30",type:"solved",label:"Thm 30: Kramers-28 42/42"},{id:"SOL-QCB06",type:"solved",label:"QCB-006: {10,12} Gap"},
+    {id:"SOL-QCB07",type:"solved",label:"QCB-007: Zero-Cone"},{id:"SOL-CONJE",type:"solved",label:"Conjecture E 9-Case"},
+    {id:"REPO-PCL",type:"repo",label:"pauli-contextuality-lab"},{id:"REPO-PDB",type:"repo",label:"pauli-doily-bridge"},
+    {id:"REPO-KS",type:"repo",label:"kochen-specker-extremal"},{id:"REPO-QPR",type:"repo",label:"quantum-phasespace-rig."},
+    {id:"REPO-WMS",type:"repo",label:"weyl-magic-stabilizer"},{id:"REPO-WMO",type:"repo",label:"weyl-magic-obstruction"},
+    {id:"REPO-CRS",type:"repo",label:"clifford-radon-stab."},{id:"REPO-SCF",type:"repo",label:"schur-clifford-frontier"},
+    {id:"REPO-NMS",type:"repo",label:"nonlocal-magic-spectral"}
+  ],
+  edges: [
+    ["ORG-SANIGA","TWR-2","originated"],["ORG-SANIGA","TWR-3","originated"],["ORG-JONAH","TWR-1","spectral_floor"],
+    ["ORG-JONAH","TWR-4","kramers_completion"],["ORG-LGG","TWR-1","certified_Q7plus_315"],["ORG-LGG","TWR-5","drat_cake_lpr"],
+    ["ORG-FOUNDATIONS","TWR-6","cohomology_magic_games"],["ORG-AI-ATP","TWR-5","six_kernel_palomar"],["ORG-0THERNES","TWR-5","formalized_all_layers"],
+    ["SOL-THM29","BRG-01","instantiates"],["BRG-01","PRB-01","attacks"],["BRG-01","PRB-08","attacks"],["BRG-01","PRB-10","informs"],
+    ["SOL-THM30","BRG-02","enables"],["SOL-THM28","BRG-02","reduces_via"],["BRG-02","PRB-02","attacks"],
+    ["SOL-THM28","BRG-03","combines_with"],["SOL-THM30","BRG-03","supplies_W72_1575"],["BRG-03","PRB-01","attacks"],
+    ["SOL-THM23","BRG-04","motivates_triality_split"],["SOL-THM27","BRG-04","dualizes_to"],["BRG-04","PRB-03","attacks"],
+    ["REPO-PCL","BRG-05","observable_side"],["REPO-PDB","BRG-05","doily_side"],["REPO-KS","BRG-05","ray_side"],
+    ["REPO-PCL","BRG-06","contextuality_degree"],["REPO-QPR","BRG-06","cnc_polytopes"],["REPO-WMS","BRG-06","mana_sic"],
+    ["REPO-WMO","BRG-06","bent_obstruction"],["REPO-NMS","BRG-06","nonlocal_sre"],["BRG-06","PRB-07","attacks"],
+    ["SOL-QCB07","BRG-07","factorization_law"],["REPO-CRS","BRG-07","stabilizer_cohomology"],["REPO-SCF","BRG-07","clifford_hierarchy"],["BRG-07","PRB-04","attacks"],
+    ["ORG-AI-ATP","BRG-08","discovery_engine"],["TWR-5","BRG-08","verification_gate"],["BRG-08","PRB-05","hunts_flat_states"],["BRG-08","PRB-06","hunts_N6_N8_witnesses"],
+    ["SOL-THM24","PRB-06","eliminates_PG_basin"],["SOL-THM26A","TWR-2","closes_L3"],["SOL-QCB06","TWR-3","closes_L2_L3"],
+    ["SOL-CONJE","TWR-4","exposes_carrier_blindspot"],["TWR-1","PRB-09","asymptotic_limit"],["TWR-6","PRB-10","noise_robustness"],
+    ["REPO-PCL","SOL-THM23","verifies"],["REPO-PCL","SOL-THM24","verifies"],["REPO-PCL","SOL-THM26A","verifies"],
+    ["REPO-PCL","SOL-THM27","verifies"],["REPO-PCL","SOL-THM28","verifies"],["REPO-PCL","SOL-THM29","verifies"],
+    ["REPO-PCL","SOL-THM30","verifies"],["REPO-PCL","SOL-CONJE","verifies"],["REPO-PDB","SOL-THM27","verifies_choice_free"],
+    ["REPO-PDB","SOL-THM28","verifies_decad_1365"],["REPO-PDB","SOL-THM29","verifies_choice_free"],
+    ["REPO-PDB","SOL-QCB06","verifies_choice_free"],["REPO-PDB","SOL-QCB07","verifies_choice_free"]
+  ]
+};
+
+const LADDER = [
+  {N:2,g:"Q+(3,2) Peres-Mermin",p:9,l:6,fl:1,lo:1,hi:1,ex:true,st:"Lean 4 (PCL + PDB QCB-004)"},
+  {N:2,g:"W(3,2) Doily GQ(2,2)",p:15,l:15,fl:2,lo:3,hi:3,ex:true,st:"Lean 4 zero-choice (640 optima)"},
+  {N:3,g:"Q-(5,2) 3Q Elliptic",p:27,l:45,fl:9,lo:9,hi:9,ex:true,st:"Lean 4 Kramers (PCL)"},
+  {N:3,g:"Q+(5,2) 3Q Hyperbolic",p:35,l:105,fl:21,lo:21,hi:21,ex:true,st:"Lean 4 (PCL OctadExact308)"},
+  {N:3,g:"W(5,2) 3Q Troily",p:63,l:315,fl:63,lo:63,hi:63,ex:true,st:"Lean 4 Hoggar saturation"},
+  {N:4,g:"K_95 = S_B cap Q+(7,2)",p:95,l:635,fl:39,lo:55,hi:55,ex:true,st:"Lean 4 parity-circuit (Thm 29 / QCB-010)"},
+  {N:4,g:"K_103 = K_95 U red_8",p:103,l:759,fl:65,lo:107,hi:107,ex:true,st:"Lean 4 parity-circuit (Thm 29 / QCB-010)"},
+  {N:4,g:"S_B Quasi-Quadric",p:135,l:1095,fl:75,lo:75,hi:75,ex:true,st:"Lean 4 saturated"},
+  {N:4,g:"S_B^(4) 4-Fiber Flip",p:135,l:1063,fl:59,lo:123,hi:123,ex:true,st:"Lean 4 (+64 above floor; Thm 29)"},
+  {N:4,g:"S_B^+ Saniga Augmented",p:143,l:1219,fl:95,lo:127,hi:127,ex:true,st:"Lean 4 (75+52; Thm 29 / QCB-010)"},
+  {N:4,g:"Q+(7,2) \\ S (Spread)",p:135,l:1260,fl:168,lo:210,hi:210,ex:true,st:"Lean 4 universal (Thm 23)"},
+  {N:4,g:"Q+(7,2) \\ Q(6,2)",p:135,l:1260,fl:252,lo:252,hi:252,ex:true,st:"Lean 4 Kramers (Thm 23)"},
+  {N:4,g:"Q+(7,2) \\ O (Ovoid)",p:126,l:1260,fl:204,lo:252,hi:252,ex:true,st:"Lean 4 (+48, breaks D_4 triality)"},
+  {N:4,g:"E'_T Punctured Elliptic",p:119,l:945,fl:216,lo:252,hi:252,ex:true,st:"Lean 4 + 18,240 int-SDP (Thm 28)"},
+  {N:4,g:"Octad of 8 Troilies",p:134,l:1540,fl:303,lo:308,hi:308,ex:true,st:"Lean 4 pure-algebraic (Thm 26a)"},
+  {N:4,g:"Q+(7,2) 4Q Hyperbolic",p:135,l:1575,fl:315,lo:315,hi:315,ex:true,st:"Lean 4 + DRAT/cake_lpr (LGG + PCL)"},
+  {N:4,g:"Q-(7,2) 4Q Elliptic",p:119,l:1071,fl:291,lo:315,hi:315,ex:true,st:"Lean 4 42/42 orbits (Thm 30)"},
+  {N:4,g:"L_9Q(O) Hyperbolic Nonad",p:255,l:4725,fl:1123,lo:1260,hi:1358,ex:false,st:"OPEN gap 98 (PRB-01; css_sign 1,365)"},
+  {N:4,g:"W(7,2) 4Q Full",p:255,l:5355,fl:1451,lo:1575,hi:1575,ex:true,st:"Lean 4 ladder from Q-(7,2)=315"},
+  {N:5,g:"S_5 / Phi_5 Flat States",p:496,l:9920,fl:480,lo:480,hi:480,ex:true,st:"Lean 4 saturated (Cieslinski + PCL)"},
+  {N:5,g:"Q+(9,2) 5Q Hyperbolic",p:527,l:23715,fl:6426,lo:6975,hi:6975,ex:true,st:"Lean 4 ladder from W(7,2)=1575"},
+  {N:5,g:"Q-(9,2) 5Q Elliptic",p:495,l:19635,fl:6501,lo:6510,hi:7087,ex:false,st:"OPEN gap 577 (PRB-02 keystone)"},
+  {N:5,g:"W(9,2) 5Q Full",p:1023,l:86955,fl:28786,lo:28830,hi:31479,ex:false,st:"OPEN gap 2,649 (31/7 ladder)"},
+  {N:6,g:"|Psi_6> Pure CCZ",p:1008,l:15120,fl:2016,lo:2016,hi:2016,ex:true,st:"Lean 4 all-m family"},
+  {N:6,g:"Q+(11,2) 6Q Hyperbolic",p:2079,l:365211,fl:120901,lo:121086,hi:132391,ex:false,st:"OPEN gap 11,305 (21/5 ladder)"},
+  {N:6,g:"Q-(11,2) 6Q Elliptic",p:2015,l:332475,fl:120901,lo:120923,hi:131700,ex:false,st:"OPEN gap 10,777 (PRB-02)"},
+  {N:6,g:"W(11,2) 6Q Full",p:4095,l:1396395,fl:527621,lo:527621,hi:553140,ex:false,st:"OPEN gap 25,519 (M2 / PRB-02)"},
+  {N:7,g:"Phi_7 Phase Flat State",p:8128,l:3706368,fl:729344,lo:729344,hi:729344,ex:true,st:"Lean 4 CI audited"},
+  {N:7,g:"W(13,2) 7Q Full",p:16383,l:22364595,fl:9007168,lo:9007168,hi:9406024,ex:false,st:"OPEN beats product 9,641,268"},
+  {N:8,g:"Q+(15,2) 8Q Hyperbolic",p:32895,l:90516075,fl:37349846,lo:37349846,hi:38088999,ex:false,st:"OPEN within 1.98% of floor"},
+  {N:8,g:"W(15,2) 8Q Full",p:65535,l:357886635,fl:156705492,lo:156705492,hi:161360335,ex:false,st:"OPEN beats PG(7,2) floor by 4.75M"}
+];
+
+const TOWERS = [
+  {id:"TWR-1",name:"Tower I — N=2..8 Polar-Space Degree & Double-Counting Ladder",levels:["L1 (N=2): Q+(3,2)=1, W(3,2)=3 (640 optima, zero-choice)","L2 (N=3): Q-(5,2)=9, Q+(5,2)=21, W(5,2)=63 (Hoggar saturation)","L3 (N=4): Q+(7,2)=315, Q-(7,2)=315 (42/42 Kramers-28), W(7,2)=1,575","L4 (N=5): Q+(9,2)=6,975; Q-(9,2) in [6510,7087]; W(9,2) in [28830,31479]","L5 (N=6): Q+(11,2) in [121086,132391]; W(11,2) in [527621,553140]","L6 (N=7..8): Phi_7=729,344 exact; W(15,2)<=161,360,335 beating PG(7,2) by 4.75M","L7 (N->inf): Two-sided limit d/L -> 1/2 proved in Lean; exact rate OPEN (PRB-09)"]},
+  {id:"TWR-2",name:"Tower II — Four-Qubit Q+(7,2) Triality, Quasi-Quadric, Ovoid & Nonad Anatomy",levels:["L1: Q+(7,2) base quadric (d=315, 240 DW(5,2), Plate 1 PPIG)","L2: 315-line Triality Residuals (Thm 23): 0 / 210 / 252 / 252 (triality split!)","L3: Octad of 8 Troilies = Q+(7,2)\\{p} (Thm 26a): exact universal degree 308","L4: Quasi-Quadric Closures (Thm 29 / QCB-010): 75, 55, 107, 123 (+64!), 127","L5: 960-Ovoid Balanced 2+2 Splits (Thm 27 / QCB-008): Zero-Two Gap [760,192,0,8]","L6: CLOSED IN LEAN 4 (PRB-03 / BRG-04, [propext]): All 960+960 Spreads obey (2p,9-3p,p) in 1:3:9:27, preserving Zero-Two Gap [760,192,0,8] & 13 B_4^+-orbits!","L7: Reduced in Lean 4 (PRB-01 / BRG-03): Exact D(45)-Elimination (2^255->2^210) & One-Bit IIIY Flip (1,365->1,358); exact degree OPEN [1,260, 1,358]"]},
+  {id:"TWR-3",name:"Tower III — Multi-Qubit Doily Cohomology, Real-Solid Factorization & Lacunary Gaps",levels:["L1: 2Q canonical doily W(3,2): d=3, 640 optimal sheets, 10 odd grids","L2: All-N linear doily rigidity & Linear Parity Lock n^- in {3,5,7,9,11}","L3: Quadratic-twist coboundary law & 1,462,272 4Q doilies -> {10,12} lacunary gap","L4: 8Q real-solid 35-cut census {0:1, 2:18, 4:16} & 12-grid / 4-ovoid isometry","L5: All-n Universal Real-Solid Factorization & Zero-Cone Theorem (QCB-007)","L6: 5Q quadratic witnesses (n^-=10, 12) & open full N>=5 census (PRB-08)"]},
+  {id:"TWR-4",name:"Tower IV — Lower-Bound Engines: Spectral -> Parity Circuits -> MET-SDP",levels:["L1: Okumura / Jonah cubic-trace spectral floor (blind on S_B^(4) by -64)","L2: Kramers antiunitary doubling (n=D/2: lifts Q-(7,2)->291, Q-(9,2)->6501)","L3: Pairwise-line-disjoint Peres-Mermin grids (stalls at 87 on K_103)","L4: Fractional weighted F_2 parity-circuit packing (closes 55, 107, 123, 127!)","L5: Universal 28x28 Kramers-Hermitian Kronecker-Cholesky + MET-SDP (42/42 Q-(7,2))","L6: Hybrid Complement + D(45)-Elimination + S_10 LP + Degree-4 SoS / LRAT"]},
+  {id:"TWR-5",name:"Tower V — 7-Level Formal Verification & Proof-Assurance Hierarchy",levels:["L1: Heuristic upper-bound search (Qontextium SA/tabu; zero lower-bound soundness)","L2: Floating-point SDP / eigenvalue relaxations (rounding hole CON-03)","L3: Zero-float exact-integer C11 ASan/UBSan + Safe Rust + Python differential oracles","L4: Certified SAT/MaxSAT DRAT -> LRAT -> HOL4 cake_lpr (Li-Gupta-Ganesh, KS-Lab)","L5: Single-kernel Lean 4 + Mathlib (VerifyAll 3,361 constants, Batteries 0-error)","L6: 6-kernel Palomar Comparator + live tamper gates (37 PCL + 43 PDB targets)","L7: Zero-Mathlib, zero-Classical.choice [propext, Quot.sound] + TSA + OTS + SLSA + SWHID"]},
+  {id:"TWR-6",name:"Tower VI — Physical & Quantum-Information Resource Applications",levels:["L1: Noncontextual inequalities & sequential betting-tree martingales (PCL Track 3)","L2: k-copy disjoint Mermin stacking & 6.32%/5.99% readout thresholds (Track 2)","L3: Doily nonlocal games (Bodor 2612.12092, Eloily) & Cl_9 2+2 entanglement witnesses","L4: Spread clique covers vs covariance-aware Neyman shot variance","L5: Pentagon (3,5) & Heptagon (4,7) quantum secret sharing (Levay-Saniga 2602.08410)","L6: CNC Lambda-polytopes, Weyl magic, Clifford-Radon & Schur ceilings (9 0thernes repos)"]}
+];
+
+const BRIDGES = [
+  {id:"BRG-01",name:"Hypergrams <-> H^1 Cohomology <-> F_2 Parity-Circuit Duality [LEAN 4 VERIFIED]",art:"lean/PauliContextualityAtlas/ParityCircuitDuality.lean",mech:"Zero-Mathlib Lean 4 + leanchecker proof that d(G) is invariant across [s] in H^1 ([Quot.sound]) and lower-bounded by fractional weighted packings of negative parity circuits."},
+  {id:"BRG-02",name:"Kramers-28 E'_{0,1,2} Dichotomy <-> 5Q Q-(9,2) Kramers-120 [LEAN 4 VERIFIED]",art:"lean/PauliContextualityAtlas/KramersAndNonadCerts.lean + results/*kramers*.json",mech:"Proves 3 Type-A ({17,35,50}) vs 7 Type-B poles on E'_{0,1,2} across all 2^63 masks AND universal zero-gauge 120x120 Kramers-Hermitian halving on 5Q Q-(9,2) across all 2^255 masks."},
+  {id:"BRG-03",name:"Complement V(L_9Q)=V(W)-V(M), D(45)-Elimination & One-Bit IIIY Flip [LEAN 4 VERIFIED]",art:"lean/PauliContextualityAtlas/NonadComplementBound.lean + KramersAndNonadCerts.lean",mech:"Proves exact U-flip law, exact closed-form D(45) elimination (2^255->2^210), and One-Bit IIIY Flip (cssSign4Flip17 -> 1,358, strictly [propext])."},
+  {id:"BRG-04",name:"D_4 Triality Split Bridge: 960 Ovoids <-> 960+960 Spreads [PRB-03 CLOSED IN LEAN 4]",art:"lean/PauliContextualityAtlas/SpreadSplitsTriality.lean + results/q7plus_960_spreads_splits.json",mech:"CLOSED in strictly [propext]: all 960 Latin + 960 Greek spreads obey (2p,9-3p,p) in 1:3:9:27, preserving Zero-Two Gap [760,192,0,8] & 13 B_4^+-orbits identically under triality!"},
+  {id:"BRG-05",name:"Observable Pauli Contextuality <-> Ray-Based KS Pools",art:"PCL/PDB <-> kochen-specker-extremal-lab",mech:"Maps {+1,-1} Pauli triple degrees onto 0/1 orthogonal-basis ray pools (B(3,2)=31, B(4,1)=18) sharing DRAT/LRAT/cake_lpr pipelines."},
+  {id:"BRG-06",name:"Pauli Contextuality Degree <-> CNC Lambda-Polytopes & Magic",art:"PCL <-> QPR / WMS / WMO / NMS",mech:"Identifies maximal d(S)=0 closed subsets with CNC vertices of Zurel-Okay-Raussendorf Lambda_n polytopes, unifying contextuality with magic barriers."},
+  {id:"BRG-07",name:"UniversalRealSolids <-> Levay-Saniga 2026 Secret Sharing",art:"PDB QCB-007 <-> arXiv:2602.08410",mech:"Bridges All-n Zero-Cone real-solid factorization (Omega_L=Omega_R, q_L=q_R) to 2+3 pentagon (3,5) and 3+4 heptagon (4,7) secret-sharing codes."},
+  {id:"BRG-08",name:"AI Discovery <-> 6-Kernel Palomar Verification Gate",art:"AlphaEvolve / SATLUTION / Qontextium <-> 6 Lean Kernels",mech:"Zero-trust separation: untrusted AI/heuristic solvers propose exact integer certificates; 6 independent Lean kernels + cake_lpr verify every bound."}
+];
+
+// Compact encoding of all 100 grounded findings [id, class, sev, status, domains[], title, summary, pathway]
+const FINDINGS = [
+  ["BUG-01","bug","medium","open_local_fix_ready",["DOM-LEAN"],"Stale v3.8.0 claims in pauli-contextuality-lab/LIMITATIONS.md","Still states Theorems 23-28, 35 targets, and Theorem 25 open despite v3.9.0 Theorems 29-30 (37 targets).","Patch in v3.9.1 + pytest sync guard."],
+  ["BUG-02","bug","medium","open_local_fix_ready",["DOM-LEAN"],"Stale v2.2.0 metadata & omitted QCB-010 in pauli-doily-bridge/LIMITATIONS.md","Lines 43 & 49 still cite v2.2.0 / v3.8.0 and omit QCB-010 exact quasi-quadric closures.","Patch in v2.3.1 + VERSION parity check."],
+  ["BUG-03","bug","low","open_local_fix_ready",["DOM-LEAN"],"Missing v3.9.0 row in pauli-contextuality-lab/ERRATA.md","Corrections table stops at v3.8.0, omitting Theorems 29-30 & DOI 10.5281/zenodo.25225733.","Append v3.9.0 row in v3.9.1."],
+  ["BUG-04","bug","high","resolved_historical",["DOM-PHYS","DOM-LEAN"],"Track 2 readout-noise threshold doc bug (22.48%/16.56% vs 6.32%/5.99%)","v3.3.0 prose misreported true Lean formula (1-(2/3)^(1/3))/2 = 6.32% and 5.99%; fixed v3.4.0.","Regression-tested in test_repo_integrity.py."],
+  ["BUG-05","bug","high","resolved_historical",["DOM-SAT"],"Unbounded fscanf('%s') heap overflow in legacy-search/geom.h","Fixed in v2.7.0 under ASan/UBSan + 100k fuzzing.","Enforce -Werror -Wconversion + ASan/UBSan."],
+  ["BUG-06","bug","high","resolved_historical",["DOM-SYMP","DOM-PHYS"],"Draft PPIG chord misalignment caught by Saniga's ppig_bw.pdf","Fixed to <1e-9 px exact outer-rim collinearity in v3.5.1.","Guarded by tests/test_web_models.mjs."],
+  ["BUG-07","bug","high","resolved_historical",["DOM-QEC"],"Code distance bug on Q_3* CSS code (d=2 vs d=3)","Early SCF draft claimed [[64,56,3]]_5 before weight-2 logical proved [[64,56,2]]_5.","Require exhaustive/LRAT min-weight checks."],
+  ["BUG-08","bug","medium","mitigated",["DOM-PHYS"],"WASM32 struct-offset ABI coupling in Moonlab state readout","HEAPU32[(ptr+8)>>2] depends on upstream C struct; mitigated via 6-probe ABI canary.","Keep runtime ABI canary mandatory."],
+  ["BUG-09","bug","medium","active_mitigation",["DOM-LEAN"],"LaTeX \\nolinkurl space stripping & PowerShell bracketed-path wildcarding","Requires [obeyspaces,spaces]{url} before hyperref and -LiteralPath on [Vibe Coded (AI)].","Enforce in all LaTeX & Windows templates."],
+  ["BUG-10","bug","high","resolved_historical",["DOM-LEAN"],"Masked 300s leanchecker timeout (|| true) in early CI","Hid Evidence non-completion in v3.0.0; removed in v3.1.0 with parallel jobs.","Zero '|| true' masking in CI."],
+  ["ERR-01","error","high","resolved_historical",["DOM-SYMP"],"Misnaming totally isotropic PG(3,2) D_15 as 4Q symplectic doily","Saniga (Nov 25) caught D_15 is all-Z/I (105/105 commuting) with abstract doily violation graph.","Fixed v2.7.1; separate abstract vs symplectic GQ(2,2)."],
+  ["ERR-02","error","low","documented",["DOM-SYMP"],"Arithmetic transposition L(Q-(9,2))=19,365 vs 19,635 in email","Exact count is 19,635 giving 6,510/19,635 = 62/187.","Verified in HoggarBound.Kramers."],
+  ["ERR-03","error","medium","resolved_historical",["DOM-SYMP"],"Early 2-tier {1:1575,4:3150} nonad line-multiplicity error","Exact Lean enumeration proved 4-tier {1:315, 2:1260, 3:1260, 4:1890}.","Kernel-checked in NonadS10Decad.lean."],
+  ["ERR-04","error","high","resolved_historical",["DOM-SPEC","DOM-LEAN"],"Overstated Conjecture E prose prior to Theorem B4 boundary","Lean proves per-case representative failure; whole-case orbit transfer cites Jonah Thm B4.","Narrowed v3.1.0 + IsCaseC1..15 predicates."],
+  ["ERR-05","error","medium","resolved_historical",["DOM-PHYS","DOM-SYMP"],"Reading Cl_9 witness H_O > 2*sqrt(2) as 1|3 genuine entanglement","Explicit 1|3 product eigenstate on O_4 achieves <H_O4>=3.0; witnesses all-3 2+2 only.","Documented + verified in Moonlab WASM."],
+  ["ERR-06","error","medium","resolved_historical",["DOM-QEC"],"Failure of naive 3-kink concavity envelope beyond M=1 (H-002)","Formalized as p3_h002_concavity_counterexample in nonlocal-magic-spectral-frontier.","Require multi-copy Karamata proofs."],
+  ["ERR-07","error","low","resolved_historical",["DOM-SPEC"],"NormPhaseFamily comment overclaiming m=1 contextual","|Psi_{3m}> saturates floor for m>=1 but is strictly contextual only for m>=2.","State m>=2 explicitly everywhere."],
+  ["ERR-08","error","low","resolved_historical",["DOM-LEAN"],"Conflating kernel theorem constants with authored declarations","Separated into 3,361 kernel constants, 1,907 authored, 319 explicit #print axioms.","Report all three counts distinctly."],
+  ["ERR-09","error","medium","resolved_historical",["DOM-LEAN"],"Unformed legal-entity wording in early v1.x headers","Replaced everywhere with Independent Researcher, Spokane, WA, USA.","Guarded by archive pytest firewall."],
+  ["ERR-10","error","medium","active_watch",["DOM-QEC","DOM-SPEC"],"Prior-art misattribution hazards (Alltop, Okumura, Ball-Simoens)","Frequent unattributed rediscoveries in quantum finite-geometry literature.","Mandatory pre-release prior-work ledger audit."],
+  ["ISS-01","issue","critical","partially_mitigated_gmail_pending",["DOM-LEAN","DOM-SAT"],"Conversation scratch symlink blocks run_command (Dec 15-22 Gmail sandbox still pending)","Local solvers, Lean 4.35.0 + leanchecker, Tectonic PDF, and GitHub push succeeded via run_workflow; ONLY sandboxed Gmail (MAIL-10) remains pending.","Open pauli-contextuality-atlas as workspace in fresh session to audit MAIL-10."],
+  ["ISS-02","issue","medium","open_queued",["DOM-LEAN"],"Software Heritage rate limits delaying v3.9.0/v2.3.0/archive SWHIDs","Queued #2765480/#2765481; archive POST throttled.","Poll SWH queue & submit archive post-unblock."],
+  ["ISS-03","issue","medium","open",["DOM-SPEC"],"Unpublished raw 3-qubit Conjecture E datasets in Jonah [J3]","Replaced by explicit deterministic algebraic constructions in Theorem 17.","Publish deterministic generators + receipts."],
+  ["ISS-04","issue","medium","open",["DOM-SAT","DOM-SYMP"],"Qontextium C heuristics emit upper bounds without dual certificates","Scales fast to 4-6Q but trapped at 1,365 on L_9Q(O) without lower bounds.","Pair with parity-circuit LP & Kramers-SDP duals."],
+  ["ISS-05","issue","medium","open",["DOM-LEAN"],"pauli-doily-bridge lacks a Zenodo DOI","Currently anchored via GitHub Release + SLSA + TSA + OTS + SWH.","Enable Zenodo GitHub webhook for PDB & Atlas."],
+  ["ISS-06","issue","medium","open",["DOM-LEAN"],"Independent human line-by-line statement fidelity review unrecorded","Automated 6-kernel + NonVacuity pass, but human sign-off flag is false.","Solicit collaborator/Lean reviewer sign-off."],
+  ["ISS-07","issue","medium","open",["DOM-LEAN"],"Zero recorded third-party human replications (B44 partial)","All clean-clone replications are author-local or 3-OS GitHub Actions CI.","Publish 3-command recipe & log external PRs."],
+  ["ISS-08","issue","medium","open",["DOM-SYMP","DOM-LEAN"],"Joint Q+(7,2) draft awaiting coauthor confirmation & ESPEJ6","Saniga agreed Dec 5; collaborator replies post-Dec 15 await MAIL-10 audit.","Check Gmail immediately post-unblock."],
+  ["ISS-09","issue","low","open",["DOM-SAT"],"Git 100 MB cap blocks full 83-branch 5D B(5,1) DRAT/LRAT logs","Multi-GB dim-5 proof logs exceed GitHub file limit.","Archive on Zenodo/OSF with SHA-256 manifest."],
+  ["ISS-10","issue","low","open",["DOM-PHYS"],"Local LLVM Eshkol v1.3.6 compiler absent on cloud CI runners","Mirrored via deterministic Python dual-number oracles in CI.","Package Linux Eshkol runner or retain dual oracle."],
+  ["PRB-01","problem","critical","open_reduced_lean4_v1",["DOM-SYMP","DOM-COHO","DOM-SAT"],"Exact degree of 4Q hyperbolic nonad L_9Q(O) in [1,260, 1,358]","Exact D(45)-elimination (2^255->2^210) & One-Bit IIIY Flip (1,365->1,358, [propext]) proved in Lean 4; exact degree still in [1,260, 1,358].","Apply S_10 parity-circuit / deg-4 SoS duals on reduced 210-var problem."],
+  ["PRB-02","problem","critical","open_kramers120_lean4",["DOM-SYMP","DOM-SPEC","DOM-SAT"],"Exact 5Q & 6Q polar-space degrees Q-(9,2)..W(11,2)","Universal zero-gauge 120x120 Kramers-Hermitian reduction on Q-(9,2) proved in Lean 4 across all 2^255 masks; brackets remain open.","Deploy Kramers-120 Hermitian blocks + 31/7 and 21/5 ladder cascades."],
+  ["PRB-03","problem","high","closed_lean4_verified",["DOM-SYMP"],"CLOSED IN LEAN 4: Complete 960+960 spread balanced 2+2 split taxonomy of Q+(7,2)","Exact Affine Conservation (2p,9-3p,p) in 1:3:9:27 & Zero-Two Gap [760,192,0,8] survive D_4 triality identically (strictly [propext]!).","Closed in SpreadSplitsTriality.lean & results/q7plus_960_spreads_splits.json."],
+  ["PRB-04","problem","high","open_active_attack",["DOM-SYMP","DOM-QEC"],"5Q Q+(9,2) subgeometries & Levay-Saniga 2+3/3+4 secret sharing","Spread/Q(8,2) deletions and pentagon/heptagon codes (arXiv:2602.08410).","Kramers blocks + UniversalRealSolids (BRG-07)."],
+  ["PRB-05","problem","high","open",["DOM-SPEC"],"Classification of all non-closed spectral-floor-saturating Pauli sets","Known: S_B (75), S_5/Phi_5 (480), Phi_7 (729,344), |Psi_{3m}>.","Classify flat pure states via (2^N-1)|S|=square."],
+  ["PRB-06","problem","high","open",["DOM-SYMP","DOM-SAT"],"6Q polar-disjoint PG(5,2) hexagons (23,814 lines) & N=7,8 upper bounds","Can W(11,2)<=553,140, W(13,2)<=9,406,024, W(15,2)<=161,360,335 be beaten?","Non-PG(N-1,2) fiber-flip tabu + duals."],
+  ["PRB-07","problem","critical","open",["DOM-QEC","DOM-SPEC"],"All-n Zurel-Okay-Raussendorf Lambda-polytope CNC Conjectures 1 & 2","Degree-2 RLT+SoS fails (quantum-phasespace-rigidity T3d).","Bridge CNC vertices to d(S)=0 + deg-4 SoS (BRG-06)."],
+  ["PRB-08","problem","medium","open",["DOM-SYMP","DOM-COHO"],"Exhaustive N>=5 quadratic doily census & hypergram realizability","Extends 4Q {10,12} lacunary gap & arXiv:2410.14463 embedding bounds.","Sp(10,2) orbits + hypergram rank criteria."],
+  ["PRB-09","problem","high","open",["DOM-SPEC","DOM-COHO"],"Exact asymptotic decay exponent of 1/2 - d(W(2N-1,2))/L","Spectral floor proves O(2^{-N/2}); true exponent vs random Max-3-XOR open.","Compare symplectic vs random covering radii."],
+  ["PRB-10","problem","medium","open",["DOM-PHYS","DOM-COHO"],"Sharp depolarizing & readout noise thresholds across doily games","Unifies PCL Track 2 (6.32%/5.99%) with Bodor et al. (arXiv:2612.12092).","Bridge hypergram d(H) to v_crit(H) in Lean 4."],
+  ["CON-01","concern","high","mitigated_in_0thernes",["DOM-LEAN"],"Single-kernel monoculture across Lean 4 formalizations","Mitigated via 6-kernel Palomar Comparator + live tamper gates.","Mandate multi-kernel replay on every release."],
+  ["CON-02","concern","high","active_watch",["DOM-SPEC"],"Unreviewed/AI-refereed preprint chain in Jonah [J1]-[J3]","Oct 2026 Zenodo deposits are unreviewed; unformalized citations carry risk.","Formalize every cited step (especially Thm B4)."],
+  ["CON-03","concern","high","mitigated_in_0thernes",["DOM-SAT","DOM-SPEC"],"Floating-point rounding invalidity in SDP/eigenvalue bounds","Float64 violations can shift integer bounds by +/-1.","Enforce zero-float integer Cholesky + Gershgorin."],
+  ["CON-04","concern","high","active_watch",["DOM-SAT"],"Heuristic local-minimum trapping mistaken for optimality","Illustrated by 1,365 nonad plateau and +199 barrier at W(11,2)=553,140.","Always pair witnesses with certified lower bounds."],
+  ["CON-05","concern","medium","open",["DOM-SAT","DOM-LEAN"],"Incomplete HOL4 cake_lpr replay on 3 largest KS pools & 82/83 dim-5 branches","Currently checked by custom drup_check.c.","Convert DRUP -> LRAT -> cake_lpr on cloud runners."],
+  ["CON-06","concern","medium","open",["DOM-SPEC","DOM-LEAN"],"Uncompared overlap with concurrent Zenodo 10.5281/zenodo.24567331","Nov 26, 2026 deposit covers floor bound, 1/2 limit, degree 480 in Lean 4.","Audit public metadata & document exact boundaries."],
+  ["CON-07","concern","medium","mitigated_in_0thernes",["DOM-PHYS"],"Conflating classical CPU WASM/PRNG simulation with quantum hardware","Moonlab WASM & PRNGs run classically and cannot certify physical device noise.","Maintain Real-vs-Metaphor tables everywhere."],
+  ["CON-08","concern","medium","documented",["DOM-PHYS","DOM-SYMP"],"Circuit-count optimal Pauli spreads can worsen Neyman variance","AF Heisenberg singlet: 2-circuit cliques give variance 48.0 vs 32.0 for 3-circuit QWC.","Benchmark covariance-aware Neyman variance."],
+  ["CON-09","concern","high","mitigated_in_0thernes",["DOM-LEAN"],"Specification drift & vacuous hypotheses in AI-assisted formalization","LLMs can prove weakened/vacuous Lean statements unless audited.","Require Challenge.lean, NonVacuity, AdversarialTests."],
+  ["CON-10","concern","medium","open",["DOM-LEAN","DOM-SAT"],"Lean decide +kernel scaling wall beyond 4 qubits (N >= 5)","5-qubit spaces (19,635-86,955 lines) exceed direct kernel reduction.","Use Sp(2N,2) orbits, Kramers blocks & sharded LRAT."],
+  ["DIL-01","dilemma","medium","dual_resolved",["DOM-LEAN"],"Zero-Mathlib minimal TCB vs. Mathlib real/complex spectral machinery","Two-repo split keeps combinatorial proofs choice-free and spectral proofs in Mathlib.","Maintain PCL (Mathlib) + PDB/Atlas (choice-free)."],
+  ["DIL-02","dilemma","medium","open_design",["DOM-SYMP","DOM-LEAN"],"Single 4-thread joint Q+(7,2) paper vs. splitting ovoid AG(2,3)","Combining all 4 threads creates a dense panorama; splitting sharpens refereeing.","Decide with Saniga/Muller/Holweck/Kelleher/Giorgetti."],
+  ["DIL-03","dilemma","medium","open_design",["DOM-SAT","DOM-LEAN"],"Opaque SAT+DRAT/cake_lpr vs. structured Kramers-SDP/parity circuits","SAT scales mechanically; Kramers-28 & parity circuits reveal algebraic structure.","Combine both: LRAT for censuses, Kramers/LP for duals."],
+  ["DIL-04","dilemma","medium","open_design",["DOM-LEAN","DOM-SAT"],"Internalizing multi-million-case censuses in Lean vs. fast 6-kernel CI","Heavy censuses bloat RAM/time; external C11 leaves a TCB boundary.","Use parallel shard jobs + lean Comparator targets."],
+  ["DIL-05","dilemma","medium","open_design",["DOM-COHO","DOM-SYMP"],"Abstract hypergram generality vs. Pauli D_4/S_10/Kramers symmetry","Hypergrams abstract away Pauli coordinates needed for triality & Kramers blocks.","Formalize hypergram base layer, then instantiate."],
+  ["DIL-06","dilemma","low","open_design",["DOM-PHYS","DOM-SYMP"],"Minimum circuit count (spreads) vs. minimum Neyman shot variance","Unweighted clique covers can hurt shot efficiency on antiferromagnets.","Use covariance-weighted adaptive grouping."],
+  ["DIL-07","dilemma","medium","open_design",["DOM-COHO","DOM-SAT"],"Parity-circuit LP packing vs. degree-2/4 SoS + MET-SDP duals","Circuit LP closed quasi-quadrics sharply; column generation grows on L_9Q(O).","Hybrid complement + orbit SDP + circuit cuts."],
+  ["DIL-08","dilemma","low","active_policy",["DOM-LEAN"],"Rapid open GitHub/Zenodo velocity vs. arXiv/journal pacing","Fast releases preserve priority but risk citation fragmentation.","Batch milestones & anchor on single Concept DOI."],
+  ["DIL-09","dilemma","low","active_policy",["DOM-PHYS"],"Deterministic PRNG reproducibility vs. physical quantum entropy","Deterministic seeds give bit-exact CI but are classical.","Label CI seeds explicitly; archive hardware logs separately."],
+  ["DIL-10","dilemma","low","active_policy",["DOM-SYMP","DOM-LEAN"],"Publishing open brackets ([1,260, 1,358]) vs. withholding until closed","Open certified lifts invite collaboration while keeping honest [OPEN] boundaries.","Always publish certified lifts with explicit gaps."],
+  ["CNF-01","conflict","high","resolved_by_proof",["DOM-SPEC"],"Strict completion-spectrum law vs. universal 9-case failure (N >= 4)","Binary optima 368 vs 344 in C3 refute strict carrier-spectrum determination.","Closed in ConjectureE.lean & C3ExactOptima.lean."],
+  ["CNF-02","conflict","high","resolved_by_proof",["DOM-SYMP"],"D_4 triality equivalence of spreads & ovoids vs. degree split (210 != 252)","Both delete 315 lines from Q+(7,2), yet Pauli contextuality breaks triality.","Explained by Theorem 23 (36 DW(5,2) absorption)."],
+  ["CNF-03","conflict","high","resolved_by_proof",["DOM-SYMP","DOM-SPEC"],"Identical (135, 71/63) quasi-quadric parameters vs. +64 rupture on S_B^(4)","S_B saturates floor (75), while S_B^(4) has exact degree 123 = 59 + 64.","Closed by Theorem 29 & QCB-010."],
+  ["CNF-04","conflict","high","resolved_by_proof",["DOM-SYMP","DOM-SAT"],"Global optimality of css_sign on W(7,2) (1,575) vs. suboptimality on L_9Q (1,365>1,358)","Universal 1,365 barrier across all 130,560 nonads beaten on L_{1,2} (476<483).","Closed in NonadS10Decad.lean (QCB-009)."],
+  ["CNF-05","conflict","high","resolved_by_proof",["DOM-SYMP","DOM-SPEC"],"PG(N-1,2) optimality at N=4,5 vs. provable 4.75M-context failure at N=8","Theorem 24 proves >=166,115,415 for all PG(7,2) vs witness 161,360,335.","Explained by P_+ T P_+ = 0 (PGRigidity.lean)."],
+  ["CNF-06","conflict","medium","open",["DOM-SAT","DOM-SPEC"],"Widening 5-9% upper-vs-lower bound chasm at N=5,6","W(9,2): 28,830 vs 31,479; W(11,2): 527,621 vs 553,140.","Attack Q-(9,2) keystone first (PRB-02)."],
+  ["CNF-07","conflict","medium","documented",["DOM-LEAN"],"Priority boundaries with concurrent Nov 2026 Lean deposits","Zenodo 24567331 & Kernaghan arXiv:2603.16988v10.","Anchor transparently on TSA/OTS/GitHub/DOI timestamps."],
+  ["CNF-08","conflict","medium","resolved_by_proof",["DOM-PHYS"],"All-3 2+2 entanglement witness H_O > 2*sqrt(2) vs. 1|3 biseparable attainment 3.0","Product state across 1|3 saturates max eigenvalue +3 on O_4.","Separate 2+2 witnesses from full 7-bipartition GME."],
+  ["CNF-09","conflict","medium","open",["DOM-QEC","DOM-SYMP"],"Ray-based KS minimality (0/1) vs. Pauli observable contextuality (+/-1)","Distinct resource metrics & combinatorial encodings.","Functorial translation in Bridge 5 (BRG-05)."],
+  ["CNF-10","conflict","medium","open",["DOM-SPEC","DOM-QEC"],"Continuous spherical / deg-2 RLT+SoS relaxations vs. binary/CNC optima","C3 (347 vs 368) and Lambda-polytopes (QPR T3d barrier).","Upgrade to MET-SDP, parity circuits & deg-4 SoS."],
+  ["GAP-01","gap","high","open",["DOM-LEAN","DOM-SAT"],"External C11 42-orbit W(5,2) census in Theorem 30","Lean verifies all 42/42 orbit bounds; Sp(6,2) census sits in w52_census_verify.c.","Formalize canonical Sp(6,2) reduction or LRAT."],
+  ["GAP-02","gap","high","typeA_kramers28_lean4",["DOM-LEAN","DOM-SAT"],"External 19-orbit / 18,240-matrix zero-float SDP in Theorem 28 (d(E')=252)","Lean 4 now proves exact 3 Type-A ({17,35,50}) vs 7 Type-B Kramers-28 dichotomy across all 2^63 masks (zero gauge at pole 17=IIIY).","Internalize 19-orbit Cholesky proofs using pole-17 Kramers-28 reduction."],
+  ["GAP-03","gap","medium","open",["DOM-LEAN","DOM-SYMP"],"Unformalized single-orbit transitivity (Jonah Thm B4) in Conjecture E","Representative failures + signed-Clifford transport are in Lean; Witt transitivity external.","Formalize symplectic transvection transitivity."],
+  ["GAP-04","gap","high","closed_lean4_verified",["DOM-COHO","DOM-LEAN"],"CLOSED IN LEAN 4: Bridge from Muller-Giorgetti hypergrams to parity-circuit duality","Verified in ParityCircuitDuality.lean + leanchecker Solution (zero Mathlib).","Closed in ParityCircuitDuality.lean (BRG-01)."],
+  ["GAP-05","gap","high","closed_lean4_verified",["DOM-COHO","DOM-LEAN"],"CLOSED IN LEAN 4: Formal bridge between d(G) and Abramsky-Raussendorf H^1 cohomology","Coboundary-class degree invariance proved strictly in [Quot.sound].","Closed in ParityCircuitDuality.lean (BRG-01)."],
+  ["GAP-06","gap","high","open",["DOM-SYMP","DOM-QEC"],"Unbridged link between Levay-Saniga 2026 secret sharing & UniversalRealSolids","2+3 pentagon & 3+4 heptagon codes vs All-n Zero-Cone theorem.","Map into UniversalRealSolids.lean (BRG-07)."],
+  ["GAP-07","gap","low","open",["DOM-SYMP","DOM-LEAN"],"Missing explicit 2k-qubit Pauli matrices for k disjoint doilies in Track 2","Track 2 gives matrices for squares & pentagrams; doily coordinates omitted.","Add tensor-product 2k-qubit doily stack."],
+  ["GAP-08","gap","medium","open",["DOM-PHYS","DOM-LEAN"],"2+2 separable ceiling 2*sqrt(2) on Type G ovoids checked numerically, not Lean","H_O^2 = 9I is kernel-proved; product-state ceiling 2*sqrt(2) is numerical.","Prove via SVD/Tsirelson bound on 9x9 matrix."],
+  ["GAP-09","gap","low","open",["DOM-SAT","DOM-LEAN"],"8-qubit witnesses 161,360,335 and 38,088,999 verified in C11+Python, outside Lean","PG(7,2) no-go 166,115,415 is in Lean; 357.8M-line witness replay is C11.","Keep dual C11/Python receipts or algebraic formula."],
+  ["GAP-10","gap","high","open",["DOM-QEC","DOM-SYMP"],"Unconnected formal bridge across 0thernes's 9 quantum repos","Each repo verified separately without a unified cross-repo ontology.","Unified in this Atlas's 6 Towers & 8 Bridges."],
+  ["HOL-01","hole","high","active_field_hole",["DOM-SAT"],"Zero certified lower bounds in heuristic-only contextuality search","SA/tabu/Qontextium cannot certify global optimality.","Require dual certificates for equality claims."],
+  ["HOL-02","hole","high","active_field_hole",["DOM-SAT","DOM-LEAN"],"Unverified symmetry-breaking clause soundness in SAT+CAS","DRAT/cake_lpr checks UNSAT of CNF, not soundness of external symmetry breakers.","Formalize encoder & symmetry-breaker soundness."],
+  ["HOL-03","hole","high","mitigated_in_0thernes",["DOM-SAT","DOM-SPEC"],"Unrounded float64 SDP/eigenvalue solvers silently violating PSD","Floating-point errors invalidate strict integer bounds.","Require exact integer LDL^T/Cholesky + Gershgorin."],
+  ["HOL-04","hole","critical","mitigated_in_0thernes",["DOM-LEAN"],"native_decide / Lean.trustCompiler / custom axiom bypass","Trusts entire C++ compiler & codegen instead of kernel.","Strict VerifyAxioms + 6-kernel Comparator + tamper gate."],
+  ["HOL-05","hole","high","mitigated_in_0thernes",["DOM-LEAN"],"Vacuously true Lean theorems from contradictory hypotheses","Compiling Lean proofs can assert nothing without inhabitants.","Mandatory NonVacuity + AdversarialTests."],
+  ["HOL-06","hole","high","mitigated_in_0thernes",["DOM-COHO","DOM-LEAN"],"Base-2^20 / 2^44 Kronecker packing lane overflow hole","Packed integer arithmetic corrupts adjacent lanes if carry occurs.","Proved carry-free precondition inside Lean theorem."],
+  ["HOL-07","hole","medium","open_local_fix_ready",["DOM-LEAN"],"Documentation/boundary desync across README, CLAIMS, LIMITATIONS, ERRATA","Flagged live by BUG-01..03.","Enforce cross-file version/count assertions in pytest."],
+  ["HOL-08","hole","medium","mitigated_in_0thernes",["DOM-PHYS"],"Unpinned CDN script injection hole in web observatories","External CDNs can break or compromise hosted blueprints.","Zero-CDN self-contained HTML (as in site/index.html)."],
+  ["HOL-09","hole","medium","open",["DOM-SYMP","DOM-SAT"],"Unchecked orbit-transitivity assumptions when lifting canonical bounds","Canonical copy bound requires proved Sp(2N,2)/O+(2N,2) transitivity.","Formalize explicit transvection transitivity in Lean."],
+  ["HOL-10","hole","medium","mitigated_in_0thernes",["DOM-SAT","DOM-LEAN"],"Unvalidated DIMACS CNF parity-clause encoding hole","Single sign flip in 4-clause XOR translation breaks SAT bounds.","Zero-axiom Lean bi-implication (prove_t4a)."],
+  ["BLD-01","blindspot","critical","partially_pierced",["DOM-SPEC","DOM-COHO"],"Spectral-floor blindness to F_2 parity obstructions (+64 on S_B^(4), +48 on Q+\\O)","Global cubic trace misses localized F_2 parity circuits.","Combine spectral floors with parity-circuit duals."],
+  ["BLD-02","blindspot","critical","pierced_v390",["DOM-SYMP","DOM-COHO"],"Pairwise-disjoint Peres-Mermin grid blindness to overlapping circuits","Stalled at 87 on K_103 & 112 on S_B^(4); fractional circuits closed both.","Standardized in ParityCircuitDuality.lean."],
+  ["BLD-03","blindspot","critical","pierced_v320",["DOM-SPEC"],"Carrier-spectrum blindness to central-Pauli block allocation (Conjecture E)","Global carrier spectrum discards P_d = +/-1 eigenspace splitting.","Pierced by Theorem 22 block-resolved tr(A^2 P_u)."],
+  ["BLD-04","blindspot","critical","pierced_v340",["DOM-SYMP","DOM-SPEC"],"Point-hyperplane PG(N-1,2) intuition blindness for N >= 6","Optimal at N=4 but provably fails by 4.75M contexts at N=8.","Pierced by Theorem 24; search non-PG basins."],
+  ["BLD-05","blindspot","high","pierced_v380",["DOM-SYMP","DOM-SAT"],"Single-quadric css_sign basin blindness on multi-quadric unions (1,365)","Locks across all 130,560 nonads; L_{1,2} moves break to 1,358.","Stratify moves by S_10 Decad orbits."],
+  ["BLD-06","blindspot","critical","pierced_lean4_verified",["DOM-SYMP","DOM-COHO"],"PIERCED IN LEAN 4: Complement-decomposition, D(45)-elimination & One-Bit IIIY Flip","Exact U-flip law, D(45) elimination (2^255->2^210) & cssSign4Flip17 -> 1,358 verified!","NonadComplementBound.lean + KramersAndNonadCerts.lean."],
+  ["BLD-07","blindspot","high","pierced_lean4_verified",["DOM-SYMP"],"PIERCED & CLOSED IN LEAN 4: All 960+960 spreads classified under 2+2 splits","Exact (2p,9-3p,p) in 1:3:9:27 & Zero-Two Gap [760,192,0,8] survive D_4 triality ([propext])!","Closed in SpreadSplitsTriality.lean (BRG-04)."],
+  ["BLD-08","blindspot","high","pierced_lean4_5q",["DOM-SPEC","DOM-SAT"],"PIERCED IN LEAN 4: Universal 28x28 E' & 120x120 5Q Q-(9,2) Kramers-Hermitian halving","Proved across all 2^63 masks (E' Type-A) and all 2^255 masks (5Q Q-(9,2) zero-gauge)!","KramersAndNonadCerts.lean (BRG-02)."],
+  ["BLD-09","blindspot","high","open",["DOM-PHYS","DOM-SYMP"],"Blindness to bipartition entanglement & covariance penalties in finite-geom games","Contextuality degree alone misses 1|3 degeneracies & negative-covariance shots.","Evaluate full bipartitions + exact Neyman variance."],
+  ["BLD-10","blindspot","critical","open_active_attack",["DOM-SYMP","DOM-QEC","DOM-COHO","DOM-LEAN"],"Silo blindness separating Pauli polar spaces, CNC polytopes, magic & QSS","Four communities study dual faces of F_2^{2N} without a shared ontology.","Unified via Towers I-VI & Bridges 1-8."]
+];
+
+// Tab switching
+document.querySelectorAll('button.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('button.tab').forEach(b => b.setAttribute('aria-selected', 'false'));
+    document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
+    btn.setAttribute('aria-selected', 'true');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// 1. RENDER INTERACTIVE KNOWLEDGE GRAPH
+const TYPE_COL = {
+  origin: {x: 85, fill: "#3b1d5e", stroke: "#c084fc"},
+  domain: {x: 245, fill: "#0c3452", stroke: "#38bdf8"},
+  tower:  {x: 415, fill: "#4a3208", stroke: "#fbbf24"},
+  bridge: {x: 590, fill: "#0d3d3b", stroke: "#2dd4bf"},
+  solved: {x: 775, fill: "#0e3c24", stroke: "#4ade80"},
+  open_problem: {x: 965, fill: "#4b161e", stroke: "#f87171"},
+  repo:   {x: 1090, fill: "#1e245c", stroke: "#818cf8"}
+};
+// Place 7 columns cleanly across 1160px
+const COL_ORDER = ["origin","repo","domain","tower","solved","bridge","open_problem"];
+const COL_X = {origin: 82, repo: 240, domain: 398, tower: 556, solved: 714, bridge: 874, open_problem: 1042};
+
+const nodePos = {};
+const byType = {};
+KG.nodes.forEach(n => { (byType[n.type] = byType[n.type] || []).push(n); });
+COL_ORDER.forEach(t => {
+  const arr = byType[t] || [];
+  const step = 640 / (arr.length + 1);
+  arr.forEach((n, idx) => { nodePos[n.id] = {x: COL_X[t], y: 50 + step * (idx + 1), node: n}; });
+});
+
+let selectedNode = null;
+function renderKG() {
+  const svg = document.getElementById('kgSvg');
+  const filterType = document.getElementById('kgTypeFilter').value;
+  const q = document.getElementById('kgSearch').value.trim().toLowerCase();
+  const ns = "http://www.w3.org/2000/svg";
+  svg.innerHTML = "";
+
+  // Column headers
+  const headers = [
+    ["Origins (6)", COL_X.origin, "#c084fc"], ["0thernes Repos (9)", COL_X.repo, "#818cf8"],
+    ["Domains (7)", COL_X.domain, "#38bdf8"], ["Towers (6)", COL_X.tower, "#fbbf24"],
+    ["Solved (10)", COL_X.solved, "#4ade80"], ["Bridges (8)", COL_X.bridge, "#2dd4bf"],
+    ["Open Problems (10)", COL_X.open_problem, "#f87171"]
+  ];
+  headers.forEach(([txt, x, col]) => {
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("x", x); t.setAttribute("y", 24); t.setAttribute("text-anchor", "middle");
+    t.setAttribute("fill", col); t.setAttribute("font-size", "11"); t.setAttribute("font-weight", "700");
+    t.textContent = txt; svg.appendChild(t);
+  });
+
+  // Active neighborhood
+  const activeSet = new Set();
+  if (selectedNode) {
+    activeSet.add(selectedNode);
+    KG.edges.forEach(([s, t]) => {
+      if (s === selectedNode) activeSet.add(t);
+      if (t === selectedNode) activeSet.add(s);
+    });
+  }
+
+  // Edges
+  KG.edges.forEach(([s, t, rel]) => {
+    const ps = nodePos[s], pt = nodePos[t];
+    if (!ps || !pt) return;
+    const p = document.createElementNS(ns, "path");
+    const mx = (ps.x + pt.x) / 2;
+    const dy = (ps.x === pt.x) ? 35 : 0;
+    p.setAttribute("d", `M ${ps.x} ${ps.y} C ${mx + dy} ${ps.y}, ${mx - dy} ${pt.y}, ${pt.x} ${pt.y}`);
+    p.setAttribute("stroke", selectedNode && (s === selectedNode || t === selectedNode) ? "#38bdf8" : "#475569");
+    p.setAttribute("stroke-width", "1.15");
+    p.setAttribute("opacity", "0.48");
+    p.classList.add("edge-path");
+    if (selectedNode) {
+      if (s === selectedNode || t === selectedNode) p.classList.add("hi");
+      else p.classList.add("dim");
+    }
+    const title = document.createElementNS(ns, "title");
+    title.textContent = `${s} --[${rel}]--> ${t}`;
+    p.appendChild(title);
+    svg.appendChild(p);
+  });
+
+  // Nodes
+  KG.nodes.forEach(n => {
+    const pos = nodePos[n.id];
+    const col = TYPE_COL[n.type];
+    const g = document.createElementNS(ns, "g");
+    g.classList.add("node-g");
+    const matchFilter = (filterType === "all" || n.type === filterType) &&
+      (!q || n.id.toLowerCase().includes(q) || n.label.toLowerCase().includes(q));
+    if (!matchFilter || (selectedNode && !activeSet.has(n.id))) g.classList.add("dim");
+
+    const rect = document.createElementNS(ns, "rect");
+    rect.setAttribute("x", pos.x - 68); rect.setAttribute("y", pos.y - 16);
+    rect.setAttribute("width", 136); rect.setAttribute("height", 32); rect.setAttribute("rx", 7);
+    rect.setAttribute("fill", col.fill);
+    rect.setAttribute("stroke", selectedNode === n.id ? "#fde047" : col.stroke);
+    rect.setAttribute("stroke-width", selectedNode === n.id ? "2.6" : "1.3");
+    g.appendChild(rect);
+
+    const lbl = document.createElementNS(ns, "text");
+    lbl.setAttribute("x", pos.x); lbl.setAttribute("y", pos.y + 4);
+    lbl.setAttribute("text-anchor", "middle"); lbl.setAttribute("fill", "#eef2ff");
+    lbl.setAttribute("font-size", "9.4"); lbl.setAttribute("font-weight", "600");
+    lbl.textContent = n.label.length > 22 ? n.label.slice(0, 21) + "…" : n.label;
+    g.appendChild(lbl);
+
+    g.addEventListener('click', () => {
+      selectedNode = (selectedNode === n.id) ? null : n.id;
+      renderKG();
+      renderInspector(selectedNode);
+    });
+    svg.appendChild(g);
+  });
+}
+
+function renderInspector(id) {
+  const box = document.getElementById('kgDetails');
+  if (!id) { box.innerHTML = ""; return; }
+  const n = KG.nodes.find(x => x.id === id);
+  const inc = KG.edges.filter(([,t]) => t === id);
+  const out = KG.edges.filter(([s]) => s === id);
+  box.innerHTML = `
+    <div style="margin-bottom:0.6rem;"><span class="badge sev-medium">${n.type}</span> <strong>${n.id}</strong></div>
+    <div style="font-size:0.9rem;margin-bottom:0.8rem;">${n.label}</div>
+    <div style="font-size:0.82rem;color:var(--accent-2);font-weight:700;">Incoming (${inc.length})</div>
+    <ul style="padding-left:1.1rem;font-size:0.8rem;margin:0.3rem 0 0.7rem;">
+      ${inc.length ? inc.map(([s,,r]) => `<li><code>${s}</code> → <em>${r}</em></li>`).join("") : "<li>None</li>"}
+    </ul>
+    <div style="font-size:0.82rem;color:var(--amber);font-weight:700;">Outgoing (${out.length})</div>
+    <ul style="padding-left:1.1rem;font-size:0.8rem;margin:0.3rem 0;">
+      ${out.length ? out.map(([,t,r]) => `<li><em>${r}</em> → <code>${t}</code></li>`).join("") : "<li>None</li>"}
+    </ul>`;
+}
+document.getElementById('kgTypeFilter').addEventListener('change', renderKG);
+document.getElementById('kgSearch').addEventListener('input', renderKG);
+document.getElementById('kgReset').addEventListener('click', () => {
+  selectedNode = null; document.getElementById('kgTypeFilter').value = "all";
+  document.getElementById('kgSearch').value = ""; renderKG(); renderInspector(null);
+});
+renderKG();
+
+// 2. HEATMAP & BAR CHARTS
+function renderHeatmapAndCharts() {
+  const counts = {};
+  const domTot = Object.fromEntries(DOMAINS.map(d => [d, 0]));
+  const sevTot = {critical: 0, high: 0, medium: 0, low: 0};
+  FINDINGS.forEach(f => {
+    sevTot[f[2]]++;
+    f[4].forEach(d => {
+      const key = f[1] + "|" + d;
+      counts[key] = (counts[key] || 0) + 1;
+      domTot[d]++;
+    });
+  });
+
+  let html = `<table><thead><tr><th>Finding Class</th>${DOMAINS.map(d => `<th>${d.replace("DOM-","")}</th>`).join("")}<th>Row Tags</th></tr></thead><tbody>`;
+  CLASSES.forEach(c => {
+    let rowSum = 0;
+    html += `<tr><td><strong>${c}</strong></td>`;
+    DOMAINS.forEach(d => {
+      const v = counts[c + "|" + d] || 0;
+      rowSum += v;
+      const alpha = v === 0 ? 0.04 : Math.min(0.85, 0.14 + v * 0.1);
+      const bg = v === 0 ? "rgba(148,163,184,0.06)" : `rgba(56,189,248,${alpha.toFixed(2)})`;
+      html += `<td class="hm-cell" style="background:${bg};color:${v >= 5 ? "#0b1020" : "#eef2ff"}" data-c="${c}" data-d="${d}">${v}</td>`;
+    });
+    html += `<td><strong>${rowSum}</strong></td></tr>`;
+  });
+  html += `<tr><td><strong>Column Totals</strong></td>${DOMAINS.map(d => `<td><strong>${domTot[d]}</strong></td>`).join("")}<td><strong>161</strong></td></tr></tbody></table>`;
+  const wrap = document.getElementById('heatmapWrap');
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('td.hm-cell').forEach(cell => {
+    cell.addEventListener('click', () => {
+      if (cell.textContent === "0") return;
+      document.getElementById('fClass').value = cell.dataset.c;
+      document.getElementById('fDomain').value = cell.dataset.d;
+      document.getElementById('fSev').value = "all";
+      document.getElementById('fSearch').value = "";
+      renderDossier();
+      document.querySelector('button.tab[data-tab="dossier"]').click();
+    });
+  });
+
+  // Domain Bar SVG
+  const dSvg = document.getElementById('domainBarSvg');
+  const dRows = DOMAINS.map(d => [d, domTot[d]]).sort((a,b) => b[1] - a[1]);
+  dSvg.innerHTML = dRows.map(([d, v], i) => {
+    const y = 16 + i * 34; const w = (v / 45) * 340;
+    return `<text x="6" y="${y+16}" fill="#eef2ff" font-size="12" font-weight="600">${d}</text>
+      <rect x="110" y="${y+2}" width="${w}" height="20" rx="5" fill="#38bdf8"/>
+      <text x="${118+w}" y="${y+16}" fill="#bae6fd" font-size="12" font-weight="700">${v}</text>`;
+  }).join("");
+
+  // Severity Bar SVG
+  const sSvg = document.getElementById('sevBarSvg');
+  const sRows = [["Critical", sevTot.critical, "#f87171"], ["High", sevTot.high, "#fb923c"], ["Medium", sevTot.medium, "#38bdf8"], ["Low", sevTot.low, "#94a3b8"]];
+  sSvg.innerHTML = sRows.map(([lbl, v, col], i) => {
+    const y = 30 + i * 52; const w = (v / 45) * 340;
+    return `<text x="6" y="${y+18}" fill="#eef2ff" font-size="13" font-weight="600">${lbl}</text>
+      <rect x="95" y="${y+2}" width="${w}" height="24" rx="6" fill="${col}"/>
+      <text x="${104+w}" y="${y+19}" fill="#eef2ff" font-size="13" font-weight="700">${v} (${v}%)</text>`;
+  }).join("");
+}
+renderHeatmapAndCharts();
+
+// 3. DEGREE LADDER
+function renderLadder() {
+  const nVal = document.getElementById('ladderNFilter').value;
+  const stVal = document.getElementById('ladderStatusFilter').value;
+  const rows = LADDER.filter(r =>
+    (nVal === "all" || String(r.N) === nVal) &&
+    (stVal === "all" || (stVal === "exact" ? r.ex : !r.ex))
+  );
+  document.getElementById('ladderBody').innerHTML = rows.map(r => {
+    const ratio = r.ex ? (r.lo / r.l).toFixed(4) : `[${(r.lo/r.l).toFixed(4)}, ${(r.hi/r.l).toFixed(4)}]`;
+    return `<tr>
+      <td><strong>${r.N}</strong></td><td><strong>${r.g}</strong></td>
+      <td>${r.p.toLocaleString()}</td><td>${r.l.toLocaleString()}</td>
+      <td>${r.fl.toLocaleString()}</td><td>${r.lo.toLocaleString()}</td><td>${r.hi.toLocaleString()}</td>
+      <td><code>${ratio}</code></td>
+      <td><span class="badge ${r.ex ? "sev-low" : "sev-critical"}">${r.ex ? "Exact" : "Open"}</span> ${r.st}</td>
+    </tr>`;
+  }).join("");
+
+  // Plot SVG chart of all 31 geometries d/L vs 0.50 ceiling
+  const svg = document.getElementById('ladderSvg');
+  const H = 240, top = 22, left = 48, W = 1050;
+  let out = `<line x1="${left}" y1="${top}" x2="${left+W}" y2="${top}" stroke="#4ade80" stroke-dasharray="5,4" stroke-width="1.4"/>
+    <text x="${left+W-4}" y="${top-5}" text-anchor="end" fill="#4ade80" font-size="11" font-weight="700">Asymptotic Ceiling d/L = 0.500 (Proved in Lean 4)</text>`;
+  [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(v => {
+    const y = top + H * (1 - v / 0.5);
+    out += `<line x1="${left}" y1="${y}" x2="${left+W}" y2="${y}" stroke="#1e293b" stroke-width="1"/>
+      <text x="${left-6}" y="${y+4}" text-anchor="end" fill="#94a3b8" font-size="10">${v.toFixed(1)}</text>`;
+  });
+  const bw = W / LADDER.length;
+  LADDER.forEach((r, i) => {
+    const x = left + i * bw + 4;
+    const yFl = top + H * (1 - (r.fl / r.l) / 0.5);
+    const yLo = top + H * (1 - (r.lo / r.l) / 0.5);
+    const yHi = top + H * (1 - (r.hi / r.l) / 0.5);
+    const base = top + H;
+    out += `<rect x="${x}" y="${yLo}" width="${bw-8}" height="${Math.max(2, base - yLo)}" rx="2" fill="${r.ex ? "#38bdf8" : "#fbbf24"}" opacity="0.82">
+      <title>N=${r.N} ${r.g}: floor=${r.fl}, lower=${r.lo}, upper=${r.hi} / L=${r.l}</title></rect>`;
+    if (!r.ex) {
+      out += `<rect x="${x}" y="${yHi}" width="${bw-8}" height="${Math.max(2, yLo - yHi)}" fill="#f87171" opacity="0.72">
+        <title>OPEN GAP [${r.lo}, ${r.hi}]</title></rect>`;
+    }
+    out += `<line x1="${x-1}" y1="${yFl}" x2="${x+bw-7}" y2="${yFl}" stroke="#ffffff" stroke-width="1.8"/>`;
+    if (i % 2 === 0) {
+      out += `<text x="${x + (bw-8)/2}" y="${base+15}" text-anchor="middle" fill="#a5b4d6" font-size="8.5">N${r.N}</text>`;
+    }
+  });
+  out += `<text x="${left}" y="298" fill="#a5b4d6" font-size="11">Cyan = Exact Lean Verified · Amber + Red Band = Open [Lower, Upper] Bracket · White Tick = Spectral Floor</text>`;
+  svg.innerHTML = out;
+}
+document.getElementById('ladderNFilter').addEventListener('change', renderLadder);
+document.getElementById('ladderStatusFilter').addEventListener('change', renderLadder);
+renderLadder();
+
+// 4. TOWERS & BRIDGES
+document.getElementById('towersGrid').innerHTML = TOWERS.map(t => `
+  <div class="tower-card">
+    <h3>${t.id}: ${t.name}</h3>
+    <ol class="levels">${t.levels.map(l => `<li>${l}</li>`).join("")}</ol>
+  </div>`).join("");
+
+document.getElementById('bridgesGrid').innerHTML = BRIDGES.map(b => `
+  <div class="tower-card bridge-card">
+    <h3>${b.id}: ${b.name}</h3>
+    <p style="margin:0.35rem 0;font-size:0.84rem;color:#dbe4ff;">${b.mech}</p>
+    <div style="font-size:0.78rem;color:var(--accent);"><strong>Artifact:</strong> <code>${b.art}</code></div>
+  </div>`).join("");
+
+// 5. 100-ITEM DOSSIER EXPLORER
+function renderDossier() {
+  const c = document.getElementById('fClass').value;
+  const d = document.getElementById('fDomain').value;
+  const s = document.getElementById('fSev').value;
+  const q = document.getElementById('fSearch').value.trim().toLowerCase();
+  const list = FINDINGS.filter(f =>
+    (c === "all" || f[1] === c) &&
+    (d === "all" || f[4].includes(d)) &&
+    (s === "all" || f[2] === s) &&
+    (!q || (f[0]+" "+f[5]+" "+f[6]+" "+f[7]).toLowerCase().includes(q))
+  );
+  document.getElementById('fCount').textContent = `Showing ${list.length} / 100 findings`;
+  document.getElementById('dossierBody').innerHTML = list.map(f => `
+    <tr>
+      <td><strong><code>${f[0]}</code></strong></td>
+      <td>${f[1]}</td>
+      <td><span class="badge sev-${f[2]}">${f[2]}</span></td>
+      <td>${f[4].map(x => `<span class="tag">${x.replace("DOM-","")}</span>`).join("")}</td>
+      <td><strong>${f[5]}</strong><div style="color:var(--muted);font-size:0.8rem;margin-top:0.2rem;">${f[6]}</div></td>
+      <td><span class="tag">${f[3]}</span><div style="font-size:0.8rem;margin-top:0.2rem;color:#bae6fd;">${f[7]}</div></td>
+    </tr>`).join("");
+}
+["fClass","fDomain","fSev"].forEach(id => document.getElementById(id).addEventListener('change', renderDossier));
+document.getElementById('fSearch').addEventListener('input', renderDossier);
+document.getElementById('fReset').addEventListener('click', () => {
+  document.getElementById('fClass').value = "all";
+  document.getElementById('fDomain').value = "all";
+  document.getElementById('fSev').value = "all";
+  document.getElementById('fSearch').value = "";
+  renderDossier();
+});
+renderDossier();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "problem": "PRB-02 (Five-Qubit Q-(9,2) Kramers-120 Block Structure & 31/7 -> 21/5 Ladder)",
+  "elapsed_sec": 0.026,
+  "q9minus_points": 495,
+  "section_w72_points": 255,
+  "outside_points": 240,
+  "outside_lines": 14280,
+  "universal_kramers120_verified": true,
+  "cascade_sensitivity": [
+    {
+      "d_Q9minus_lb": 6510,
+      "d_W92_lb": 28830,
+      "d_Q11plus_lb": 121086
+    },
+    {
+      "d_Q9minus_lb": 6600,
+      "d_W92_lb": 29229,
+      "d_Q11plus_lb": 122762
+    },
+    {
+      "d_Q9minus_lb": 6700,
+      "d_W92_lb": 29672,
+      "d_Q11plus_lb": 124623
+    },
+    {
+      "d_Q9minus_lb": 6800,
+      "d_W92_lb": 30115,
+      "d_Q11plus_lb": 126483
+    },
+    {
+      "d_Q9minus_lb": 6900,
+      "d_W92_lb": 30558,
+      "d_Q11plus_lb": 128344
+    },
+    {
+      "d_Q9minus_lb": 7000,
+      "d_W92_lb": 31000,
+      "d_Q11plus_lb": 130200
+    },
+    {
+      "d_Q9minus_lb": 7087,
+      "d_W92_lb": 31386,
+      "d_Q11plus_lb": 131822
+    }
+  ]
+}

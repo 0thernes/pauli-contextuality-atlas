@@ -1,0 +1,99 @@
+{
+  "problem": "GAP-02 / BRG-02 (28x28 Kramers-Hermitian block reduction on Theorem 28 punctured E')",
+  "elapsed_sec": 0.026,
+  "num_intact_poles": 10,
+  "all_poles_kramers28_gauged": false,
+  "kramers28_gauged_count": 3,
+  "pole_results": [
+    {
+      "pole": 17,
+      "q4_pole": 1,
+      "closed_under_xor_P": true,
+      "lines_closed_under_xor_P": true,
+      "outside_lines_count": 630,
+      "universal_kramers28_raw": true,
+      "universal_kramers28_gauged": true
+    },
+    {
+      "pole": 34,
+      "q4_pole": 1,
+      "closed_under_xor_P": true,
+      "lines_closed_under_xor_P": false,
+      "outside_lines_count": 630,
+      "universal_kramers28_raw": false,
+      "universal_kramers28_gauged": false
+    },
+    {
+      "pole": 35,
+      "q4_pole": 1,
+      "closed_under_xor_P": true,
+      "lines_closed_under_xor_P": true,
+      "outside_lines_count": 630,
+      "universal_kramers28_raw": false,
+      "universal_kramers28_gauged": true
+    },
+    {
+      "pole": 50,
+      "q4_pole": 1,
+      "closed_under_xor_P": true,
+      "lines_closed_under_xor_P": true,
+      "outside_lines_count": 630,
+      "universal_kramers28_raw": false,
+      "universal_kramers28_gauged": true
+    },
+    {
+      "pole": 87,
+      "q4_pole": 0,
+      "closed_under_xor_P": true,
+      "lines_closed_under_xor_P": false,
+      "outside_lines_count": 630,
+      "universal_kramers28_raw": false,
+      "universal_kramers28_gauged": false
+    },
+    {
+      "pole": 125,
+      "q4_pole": 0,
+      "closed_under_xor_P": true,
+      "lines_closed_under_xor_P": false,
+      "outside_lines_count": 630,
+      "universal_kramers28_raw": false,
+      "universal_kramers28_gauged": false
+    },
+    {
+      "pole": 159,
+      "q4_pole": 0,
+      "closed_under_xor_P": true,
+      "lines_closed_under_xor_P": false,
+      "outside_lines_count": 630,
+      "universal_kramers28_raw": false,
+      "universal_kramers28_gauged": false
+    },
+    {
+      "pole": 185,
+      "q4_pole": 0,
+      "closed_under_xor_P": true,
+      "lines_closed_under_xor_P": false,
+      "outside_lines_count": 630,
+      "universal_kramers28_raw": false,
+      "universal_kramers28_gauged": false
+    },
+    {
+      "pole": 219,
+      "q4_pole": 0,
+      "closed_under_xor_P": true,
+      "lines_closed_under_xor_P": false,
+      "outside_lines_count": 630,
+      "universal_kramers28_raw": false,
+      "universal_kramers28_gauged": false
+    },
+    {
+      "pole": 245,
+      "q4_pole": 0,
+      "closed_under_xor_P": true,
+      "lines_closed_under_xor_P": false,
+      "outside_lines_count": 630,
+      "universal_kramers28_raw": false,
+      "universal_kramers28_gauged": false
+    }
+  ]
+}

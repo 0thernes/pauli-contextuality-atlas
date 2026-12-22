@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-22T21:45:00Z",
+  "author": {
+    "full_name": "Alexander Stephen Donahue",
+    "short_name": "Alexander S. Donahue",
+    "affiliation": "Independent Researcher, Spokane, WA, USA",
+    "orcid": "0009-0006-8168-9648",
+    "email": "0_0@0thernes.art",
+    "github": "https://github.com/0thernes"
+  },
+  "origin_lineages": [
+    {
+      "id": "ORG-SANIGA",
+      "name": "Saniga-Holweck-Muller-Kelleher-Giorgetti-de Boutray-Masson-Levay-Planat Network",
+      "institutions": [
+        "Astronomical Institute, Slovak Academy of Sciences (Tatranska Lomnica)",
+        "UTBM / ICB (Belfort-Montbeliard)",
+        "FEMTO-ST / Universite Marie et Louis Pasteur (Besancon)",
+        "Inria",
+        "Budapest University of Technology and Economics (BME)"
+      ],
+      "core_focus": "Binary symplectic polar spaces W(2N-1,2), doilies GQ(2,2), quadrics Q+/Q-, split Cayley hexagons, ovoids/spreads, triality, Veldkamp spaces, hypergrams, Qontextium, quantum secret sharing, NISQ Mermin/Eloily games."
+    },
+    {
+      "id": "ORG-JONAH",
+      "name": "Brent W. Jonah Spectral & Completion Corpus",
+      "institutions": ["Independent (Zenodo preprints, Oct 2026)"],
+      "core_focus": "Universal & Kramers-doubled spectral floors via Okumura (1974), 42-orbit Q-(7,2)=315 -> W(7,2)=1575 -> Q+(9,2)=6975 reduction, hyperplane completion matrices, Conjecture E (9 vertex cases)."
+    },
+    {
+      "id": "ORG-LGG",
+      "name": "Li-Gupta-Ganesh-Bright SAT+CAS & Formal Proof Network",
+      "institutions": ["Georgia Institute of Technology", "University of Windsor"],
+      "core_focus": "SAT + symmetry breaking + DRAT/cake_lpr + Lean 4 verification of d(Q+(7,2))=315, 240 DW(5,2) optima, L/5 quadric floor, d(Q-(7,2))=315, d(W(7,2))=1575, and 3D Kochen-Specker lower bounds."
+    },
+    {
+      "id": "ORG-FOUNDATIONS",
+      "name": "Cohomological, Magic-State, Nonlocal-Game & Flat-State Foundations",
+      "institutions": ["Oxford", "UBC / Bilkent", "Wigner RCP Budapest", "Gdansk", "Seville", "Perimeter / Waterloo"],
+      "core_focus": "Abramsky-Barbosa-Mansfield Cech cohomology, Raussendorf-Okay-Zurel Lambda-polytopes & CNC sets, Bodor-Homa-Naszvadi-Koniorczyk doily-like nonlocal game noise robustness, Cieslinski 5-qubit flat states, Cabello exponential growth, Howard-Wallman-Veitch-Emerson magic-contextuality."
+    },
+    {
+      "id": "ORG-AI-ATP",
+      "name": "AI-Driven Discovery, SAT+CAS, Multi-Kernel Proof Checkers & Simulation",
+      "institutions": ["Google DeepMind", "Lean / Palomar Community", "Tsotchke Open-Source Stack"],
+      "core_focus": "AlphaEvolve, SATLUTION / AlphaMapleSAT, Qontextium, Lean 4.35.0 + 6-kernel Palomar Comparator (lean, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron), HOL4 cake_lpr, Moonlab WASM / QGTL / Eshkol."
+    },
+    {
+      "id": "ORG-0THERNES",
+      "name": "0thernes Independent Formalization & Verification Portfolio",
+      "institutions": ["Independent Researcher, Spokane, WA, USA (ORCID 0009-0006-8168-9648)"],
+      "core_focus": "Nine interconnected quantum/contextuality Lean 4 repositories + Master Archive (133 audited results, 43 Tier-I papers), bridging Pauli contextuality, ray-KS, CNC polytopes, Weyl-Heisenberg magic, Clifford-Radon, Schur ceilings, and nonlocal magic."
+    }
+  ],
+  "domains": [
+    { "id": "DOM-SYMP", "name": "Finite Symplectic Geometry, Doilies, Quadrics, Ovoids & Triality" },
+    { "id": "DOM-SPEC", "name": "Spectral Floors, Hoggar / Kramers Bounds & Flat-State Saturation" },
+    { "id": "DOM-COHO", "name": "Cohomology, Hypergrams & F2 Negative-Parity-Circuit Duality" },
+    { "id": "DOM-SAT",  "name": "SAT/MaxSAT, Symmetry Breaking, QUBO/SDP & Orbit Censuses" },
+    { "id": "DOM-QEC",  "name": "Magic States, Lambda-Polytopes, Clifford Hierarchy & Secret Sharing" },
+    { "id": "DOM-LEAN", "name": "Multi-Kernel Lean 4 Formalization, Statement Fidelity & Trust Bases" },
+    { "id": "DOM-PHYS", "name": "NISQ / Classical Simulation, Nonlocal Games, Readout Noise & Sequential Tests" }
+  ],
+  "literature_corpus": [
+    { "id": "LIT-01", "origin": "ORG-FOUNDATIONS", "year": 1990, "authors": "A. Peres", "title": "Incompatible results of quantum measurements", "venue": "Phys. Lett. A 151, 107-108", "identifier": "doi:10.1016/0375-9601(90)90172-K", "peer_reviewed": true },
+    { "id": "LIT-02", "origin": "ORG-FOUNDATIONS", "year": 1990, "authors": "N. D. Mermin", "title": "Simple unified form for the major no-hidden-variables theorems", "venue": "Phys. Rev. Lett. 65, 3373-3376", "identifier": "doi:10.1103/PhysRevLett.65.3373", "peer_reviewed": true },
+    { "id": "LIT-03", "origin": "ORG-FOUNDATIONS", "year": 1974, "authors": "M. Okumura", "title": "Submanifolds and a pinching problem on the second fundamental tensors", "venue": "Trans. Amer. Math. Soc. 178, 285-291 (scalar third-moment bound)", "identifier": "Okumura-1974", "peer_reviewed": true },
+    { "id": "LIT-04", "origin": "ORG-SANIGA", "year": 2000, "authors": "F. De Clerck, N. Hamilton, C. M. O'Keefe, T. Penttila", "title": "Quasi-quadrics and related structures", "venue": "Australas. J. Combin. 22, 151-166", "identifier": "DHOP-2000", "peer_reviewed": true },
+    { "id": "LIT-05", "origin": "ORG-SANIGA", "year": 2006, "authors": "M. Saniga, M. Planat", "title": "Multiple qubits as symplectic polar spaces of order two", "venue": "Adv. Stud. Theor. Phys. 1, 1-4", "identifier": "arXiv:quant-ph/0612179", "peer_reviewed": true },
+    { "id": "LIT-06", "origin": "ORG-FOUNDATIONS", "year": 2010, "authors": "A. Cabello", "title": "Proposed test of macroscopic quantum contextuality", "venue": "Phys. Rev. A 82, 032110", "identifier": "arXiv:1002.3135", "peer_reviewed": true },
+    { "id": "LIT-07", "origin": "ORG-SANIGA", "year": 2012, "authors": "M. Saniga, P. Levay, P. Pracna", "title": "Charting the real four-qubit Pauli group via ovoids of a hyperbolic quadric of PG(7,2)", "venue": "J. Phys. A 45, 295304", "identifier": "arXiv:1202.2973", "peer_reviewed": true },
+    { "id": "LIT-08", "origin": "ORG-FOUNDATIONS", "year": 2015, "authors": "S. Abramsky, R. S. Barbosa, K. Kishida, R. Lal, S. Mansfield", "title": "Contextuality, Cohomology and Paradox", "venue": "CSL 2015", "identifier": "arXiv:1502.03097", "peer_reviewed": true },
+    { "id": "LIT-09", "origin": "ORG-FOUNDATIONS", "year": 2016, "authors": "R. Raussendorf", "title": "Cohomological framework for contextual quantum computations", "venue": "Preprint", "identifier": "arXiv:1602.04155", "peer_reviewed": false },
+    { "id": "LIT-10", "origin": "ORG-FOUNDATIONS", "year": 2017, "authors": "C. Okay, S. Roberts, S. D. Bartlett, R. Raussendorf", "title": "Topological proofs of contextuality in quantum mechanics", "venue": "Quantum Inf. Comput. 17, 1135-1166", "identifier": "arXiv:1701.01888", "peer_reviewed": true },
+    { "id": "LIT-11", "origin": "ORG-FOUNDATIONS", "year": 2020, "authors": "R. Raussendorf, J. Bermejo-Vega, E. Tyhurst, C. Okay, M. Zurel", "title": "Phase-space-simulation method for quantum computation with magic states on qubits", "venue": "Phys. Rev. A 101, 012350", "identifier": "doi:10.1103/PhysRevA.101.012350", "peer_reviewed": true },
+    { "id": "LIT-12", "origin": "ORG-FOUNDATIONS", "year": 2021, "authors": "C. Okay, M. Zurel, R. Raussendorf", "title": "On the extremal points of the Lambda polytopes and classical simulation of quantum computation with magic states", "venue": "Quantum Inf. Comput. 21", "identifier": "arXiv:2104.05822", "peer_reviewed": true },
+    { "id": "LIT-13", "origin": "ORG-SANIGA", "year": 2022, "authors": "H. de Boutray, F. Holweck, A. Giorgetti, P.-A. Masson, M. Saniga", "title": "Contextuality degree of quadrics in multi-qubit symplectic polar spaces", "venue": "J. Phys. A 55, 475301", "identifier": "arXiv:2105.13798", "peer_reviewed": true },
+    { "id": "LIT-14", "origin": "ORG-SANIGA", "year": 2022, "authors": "A. Muller, M. Saniga, A. Giorgetti, H. de Boutray, F. Holweck", "title": "Multi-qubit doilies: enumeration for all ranks and classification for ranks four and five", "venue": "J. Comput. Sci.", "identifier": "arXiv:2206.03599", "peer_reviewed": true },
+    { "id": "LIT-15", "origin": "ORG-SANIGA", "year": 2024, "authors": "A. Muller, M. Saniga, A. Giorgetti, H. de Boutray, F. Holweck", "title": "New and improved bounds on the contextuality degree of multi-qubit configurations", "venue": "Math. Struct. Comput. Sci. 34(4), 322-343", "identifier": "arXiv:2305.10225", "peer_reviewed": true },
+    { "id": "LIT-16", "origin": "ORG-SANIGA", "year": 2025, "authors": "M. Saniga, F. Holweck, C. Kelleher, A. Muller, A. Giorgetti, H. de Boutray", "title": "Hexagons govern three-qubit contextuality", "venue": "Quantum 9, 1601", "identifier": "arXiv:2312.07738", "peer_reviewed": true },
+    { "id": "LIT-17", "origin": "ORG-SANIGA", "year": 2025, "authors": "A. Muller, M. Saniga, A. Giorgetti, F. Holweck, C. Kelleher", "title": "A new heuristic approach for contextuality degree estimates and its four- to six-qubit portrayals", "venue": "J. Phys. A 58, 215302", "identifier": "arXiv:2407.02928", "peer_reviewed": true },
+    { "id": "LIT-18", "origin": "ORG-SANIGA", "year": 2025, "authors": "A. Muller, A. Giorgetti", "title": "An abstract structure determines the contextuality degree of observable-based Kochen-Specker proofs", "venue": "J. Math. Phys. (2025)", "identifier": "arXiv:2410.14463", "peer_reviewed": true },
+    { "id": "LIT-19", "origin": "ORG-SANIGA", "year": 2025, "authors": "A. Muller", "title": "Etudes algorithmiques des configurations quantiques contextuelles (PhD Thesis, advisors A. Giorgetti & F. Holweck)", "venue": "Universite Marie et Louis Pasteur / FEMTO-ST", "identifier": "Qontextium-Thesis-2025", "peer_reviewed": true },
+    { "id": "LIT-20", "origin": "ORG-SANIGA", "year": 2024, "authors": "C. Kelleher, F. Holweck, et al.", "title": "Exploiting finite geometries for better quantum advantages in Mermin-like games (Eloily & IBM Q)", "venue": "arXiv / NISQ study", "identifier": "Kelleher-Holweck-Eloily", "peer_reviewed": false },
+    { "id": "LIT-21", "origin": "ORG-SANIGA", "year": 2026, "authors": "P. Levay, M. Saniga", "title": "The Finite Geometry of Breaking Quantum Secrets (pentagon & heptagon codes)", "venue": "Preprint (Feb 2026)", "identifier": "arXiv:2602.08410", "peer_reviewed": false },
+    { "id": "LIT-22", "origin": "ORG-SANIGA", "year": 2026, "authors": "A. Muller, M. Saniga", "title": "Automated search for highly contextual Kochen-Specker proofs", "venue": "Preprint (Sep 2026)", "identifier": "arXiv:2609.19862", "peer_reviewed": false },
+    { "id": "LIT-23", "origin": "ORG-FOUNDATIONS", "year": 2026, "authors": "P. Cieslinski et al.", "title": "Five-qubit flat-state contextuality configurations", "venue": "Preprint (Oct 2026)", "identifier": "arXiv:2610.07172", "peer_reviewed": false },
+    { "id": "LIT-24", "origin": "ORG-JONAH", "year": 2026, "authors": "B. W. Jonah", "title": "A section-square law for Pauli quadrics, and an independently regenerated proof that Q-(7,2) has contextuality degree 315", "venue": "Zenodo Preprint (20 Oct 2026, unreviewed)", "identifier": "doi:10.5281/zenodo.23510634", "peer_reviewed": false },
+    { "id": "LIT-25", "origin": "ORG-JONAH", "year": 2026, "authors": "B. W. Jonah", "title": "Structure theorems for hyperplane completions in Pauli contextuality", "venue": "Zenodo Preprint v0.3 (21 Oct 2026, unreviewed)", "identifier": "doi:10.5281/zenodo.23538829", "peer_reviewed": false },
+    { "id": "LIT-26", "origin": "ORG-JONAH", "year": 2026, "authors": "B. W. Jonah", "title": "Conjecture E on completion spectra across nine vertex cases", "venue": "Zenodo Preprint (Oct 2026, unreviewed, AI-refereed)", "identifier": "doi:10.5281/zenodo.23524332", "peer_reviewed": false },
+    { "id": "LIT-27", "origin": "ORG-LGG", "year": 2026, "authors": "Z. Li, A. Gupta, V. Ganesh", "title": "Contextuality Degrees of the Four-Qubit Pauli Space and Its Quadrics (v1: The Four-Qubit Hyperbolic Quadric Has Contextuality Degree 315)", "venue": "Preprint (Oct/Dec 2026, submitted to J. Phys. A; cites pauli-contextuality-lab)", "identifier": "arXiv:2610.26465v2", "peer_reviewed": false },
+    { "id": "LIT-28", "origin": "ORG-FOUNDATIONS", "year": 2026, "authors": "A. Bodor, G. Homa, P. Naszvadi, M. Koniorczyk", "title": "Quantum advantage and its robustness to noise in doily-like nonlocal games", "venue": "Preprint (7 Dec 2026)", "identifier": "arXiv:2612.12092", "peer_reviewed": false },
+    { "id": "LIT-29", "origin": "ORG-AI-ATP", "year": 2024, "authors": "M. Carneiro", "title": "Lean4Lean: Verifying a typechecker for Lean, in Lean", "venue": "Preprint", "identifier": "arXiv:2403.14064", "peer_reviewed": false },
+    { "id": "LIT-30", "origin": "ORG-AI-ATP", "year": 2026, "authors": "Concurrent Independent Deposit", "title": "Floor-type bound, 1/2 limit, flat states, degree 480 in Lean 4 + Mathlib", "venue": "Zenodo (26 Nov 2026, uncompared overlap)", "identifier": "doi:10.5281/zenodo.24567331", "peer_reviewed": false },
+    { "id": "LIT-31", "origin": "ORG-AI-ATP", "year": 2025, "authors": "Google DeepMind (AlphaEvolve) & SATLUTION / AlphaMapleSAT", "title": "LLM-driven evolutionary algorithm discovery and SAT+CAS solver synthesis", "venue": "Technical reports / arXiv (2025-2026)", "identifier": "AI-SAT-Evolve-2025-2026", "peer_reviewed": false },
+    { "id": "LIT-32", "origin": "ORG-FOUNDATIONS", "year": 2026, "authors": "M. Kernaghan", "title": "Lean 4 verification of ray-based Kochen-Specker pools B(3,2)=31 and U(3,6)=33", "venue": "Preprint v10 (Nov 2026)", "identifier": "arXiv:2603.16988v10", "peer_reviewed": false }
+  ],
+  "othernes_repositories": [
+    { "id": "REPO-PCL", "archive_id": "0TH-2026-009", "slug": "pauli-contextuality-lab", "version": "v3.9.0", "commit": "5c4a55e41181b88e347a823091602fa394859690", "doi": "10.5281/zenodo.25225733", "lean_mode": "Mathlib 4.35.0", "audited_theorems": 3361, "comparator_targets": 37, "role": "Primary Pauli contextuality, spectral floors, Conjecture E, Theorems 23-30, Track 2 disjoint Mermin, Track 3 sequential evidence." },
+    { "id": "REPO-PDB", "archive_id": "0TH-2026-031", "slug": "pauli-doily-bridge", "version": "v2.3.0", "commit": "47bd84811a8a3a1e840b512aad6d0f34090c1928", "doi": null, "lean_mode": "Zero-Mathlib, Zero-Classical.choice", "audited_theorems": 68, "comparator_targets": 43, "role": "Constructive Pauli-doily cohomology (QCB-001..010), 8Q real solids, All-n Zero-Cone, 960 ovoids AG(2,3), S10 Decad 1365 barrier, QCB-010 exact quasi-quadrics, Moonlab WASM 1.2.1." },
+    { "id": "REPO-KS", "archive_id": "0TH-2026-004", "slug": "kochen-specker-extremal-lab", "version": "v2.3.0", "commit": "d2ebab5ec016", "doi": null, "lean_mode": "Zero-Mathlib", "audited_theorems": 126, "comparator_targets": 7, "role": "Ray-based minimal Kochen-Specker pools B(3,2)=31, B(4,1)=18, 11 HOL4 cake_lpr UNSAT/uniqueness proofs across d=3,4,5." },
+    { "id": "REPO-QPR", "archive_id": "0TH-2026-020", "slug": "quantum-phasespace-rigidity", "version": "v2.0.0", "commit": "a99f327698a4", "doi": null, "lean_mode": "Zero-Mathlib", "audited_theorems": 311, "comparator_targets": 14, "role": "Zurel-Okay-Raussendorf Lambda-polytope CNC circumradii, degree-2 RLT+SOS barrier, cyclic stabilizer AME states, resolvable QLS." },
+    { "id": "REPO-WMS", "archive_id": "0TH-2026-021", "slug": "weyl-magic-stabilizer-frontier", "version": "v2.0.0", "commit": "pinned", "doi": null, "lean_mode": "Zero-Mathlib", "audited_theorems": 471, "comparator_targets": 15, "role": "SIC-Clifford stabilizer refutation, mana spectral locking, Alltop magic attainment, Singer qudit code distances." },
+    { "id": "REPO-WMO", "archive_id": "0TH-2026-022", "slug": "weyl-magic-obstruction-frontier", "version": "v1.1.1", "commit": "pinned", "doi": null, "lean_mode": "Zero-Mathlib", "audited_theorems": 38, "comparator_targets": 23, "role": "2-adic magic obstruction, n=4 Z_4 bent-hyperplane rupture, char-3/5 WH-MUB cyclotomic certificates." },
+    { "id": "REPO-CRS", "archive_id": "0TH-2026-025", "slug": "clifford-radon-stabilizers", "version": "v1.1.0", "commit": "6fde4054f244", "doi": null, "lean_mode": "Zero-Mathlib", "audited_theorems": 929, "comparator_targets": 23, "role": "Finite-field Clifford-Radon inversion, mod-3 CCZ_p ancilla phase transition, canonical Type-I TQD Else-Nayak H3 anomaly." },
+    { "id": "REPO-SCF", "archive_id": "0TH-2026-026", "slug": "schur-clifford-frontier", "version": "v1.1.0", "commit": "pinned", "doi": null, "lean_mode": "Zero-Mathlib", "audited_theorems": 742, "comparator_targets": 20, "role": "HGP Schur saturation, prime-power Frobenius escape, two-local Q_3* phase escape, AGL(4,2) 21-orbit reduction." },
+    { "id": "REPO-NMS", "archive_id": "0TH-2026-027", "slug": "nonlocal-magic-spectral-frontier", "version": "v2.0.0", "commit": "pinned", "doi": null, "lean_mode": "Zero-Mathlib", "audited_theorems": 39, "comparator_targets": 20, "role": "Nonlocal stabilizer entropy all-N bound c1 <= log2(7/3) Lean / 2.2992 Rust (40.5 micro-bit open window), Fano-7 rank-7 duality." }
+  ],
+  "email_correspondence_threads": [
+    { "id": "MAIL-01", "date": "2026-11-15..25", "participants": "M. Saniga, A. Muller, F. Holweck, C. Kelleher, A. Giorgetti, A. Donahue", "subject": "your work on contextuality", "key_outcomes": "Exact degree table audit up to 5Q; Saniga/Muller independent disjoint-union formula; Tsotchke toolstack intro." },
+    { "id": "MAIL-02", "date": "2026-11-25..26", "participants": "M. Saniga, A. Donahue", "subject": "your central doily is not a four-qubit doily!", "key_outcomes": "Corrected D_15 totally isotropic PG(3,2) vs symplectic doily error (v2.7.1); Saniga posed 315-line Q+(7,2) spread & Q(6,2) deletions and W(15,2) PG(7,2) search; 62/187 five-to-six-qubit ladder; 6Q PG(5,2) hexagon note." },
+    { "id": "MAIL-03", "date": "2026-11-27", "participants": "M. Saniga, A. Muller, F. Holweck, C. Kelleher, A. Giorgetti, A. Donahue", "subject": "Desargues on the quasi-quadric and augmented quasi-quadric", "key_outcomes": "Metod found Desargues (10_3) in K_95 and proposed S_B^+ -> led to Theorem 25 (v3.4.0) and exact closures 55/107/123/127 in Theorem 29 & QCB-010 (v3.9.0/v2.3.0)." },
+    { "id": "MAIL-04", "date": "2026-11-28..29", "participants": "M. Saniga, A. Donahue", "subject": "eight-qubits", "key_outcomes": "W(15,2) 161,360,335 and Q+(15,2) 38,088,999 point-order & line-type exports; 15 lines of type 1267-1267-1627; W(7,2) 126 linear doilies from ovoid-4Q.pdf." },
+    { "id": "MAIL-05", "date": "2026-11-29..12-03", "participants": "M. Saniga, A. Donahue", "subject": "another four-qubit suggestions", "key_outcomes": "Octad of 8 quadratic W(5,2) troilies (closed to exact 308 in v3.6.0); 9 ovoid-indexed hyperbolics L_9Q(O); 8Q 4+4 real-solid doily splits." },
+    { "id": "MAIL-06", "date": "2026-12-03..07", "participants": "M. Saniga, A. Donahue", "subject": "suggestion for Hoggar hexagon", "key_outcomes": "Saniga shared native Plates 1-3 (ppig_bw, linear-troily-heptad, octad-of-troilies2); exposed layout bug in draft PPIG; led to QCB-005..007 & interactive explorers." },
+    { "id": "MAIL-07", "date": "2026-12-05..15", "participants": "M. Saniga, A. Muller, F. Holweck, C. Kelleher, A. Giorgetti, A. Donahue", "subject": "another suggestion - split of an ovoid", "key_outcomes": "Metod posed 960-ovoid balanced 2+2 AG(2,3) split problem -> closed completely in Theorem 27 / QCB-008; Metod answered YES to joint Q+(7,2) paper & arXiv quant-ph endorsement (ESPEJ6); 8-page draft outline sent Dec 15." },
+    { "id": "MAIL-08", "date": "2026-12-07..14", "participants": "M. Saniga, A. Muller, A. Donahue", "subject": "Fwd: a nonad of hyperbolics in W(7,2)", "key_outcomes": "Axel's July 2024 Qontextium 1,365 nonad output -> Theorem 28 & QCB-009 lifted bracket to [1,260, 1,358] via exact d(E')=252 and proved universal 130,560-nonad css_sign 1,365 barrier." },
+    { "id": "MAIL-09", "date": "2026-12-14", "participants": "Z. Li, A. Gupta, V. Ganesh, A. Donahue", "subject": "Thank you for citing pauli-contextuality-lab in arXiv:2610.26465v2", "key_outcomes": "Acknowledged citation in Dec 11 revision submitted to J. Phys. A; shared Concept DOI 10.5281/zenodo.24618607." },
+    { "id": "MAIL-10", "date": "2026-12-15..22", "participants": "Pending live Gmail CLI check", "subject": "Post-Dec 15 replies (UNAUDITED_PENDING_GMAIL_SANDBOX)", "key_outcomes": "Local Python solvers, Lean 4.35.0 + leanchecker, Tectonic PDF build, and GitHub publication succeeded via run_workflow; ONLY sandboxed Gmail CLI inspection of post-Dec 15 emails remains pending a workspace-bound session (ISS-01)." }
+  ]
+}
