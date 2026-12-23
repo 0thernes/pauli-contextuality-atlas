@@ -4,9 +4,9 @@
 import Challenge
 
 /-!
-# Constructive Solutions (`Solution.lean`, v4.0.0 — 30 Machine-Checked Theorems)
+# Constructive Solutions (`Solution.lean`, v5.0.0 — 38 Machine-Checked Theorems)
 
-Discharges all thirty `Challenge.lean` theorems strictly within Lean's standard axioms
+Discharges all thirty-eight `Challenge.lean` theorems strictly within Lean's standard axioms
 `[propext, Classical.choice, Quot.sound]` (zero `sorry`, zero `admit`, zero `native_decide`,
 zero custom axioms; `solve_regular_gf1024_spread_theorem` depends on ZERO axioms `∅`, while
 `solve_one_bit_iiiy_flip_1358` & `solve_spreads_960_triality_taxonomy` depend strictly on `[propext]`,
@@ -32,6 +32,11 @@ open PauliContextualityAtlas.InfiniteEvenNKramersSeparation
 open PauliContextualityAtlas.DoilyCompleteSpectrumAllN
 open PauliContextualityAtlas.SkewHexagonDichotomyAnd6Q
 open PauliContextualityAtlas.CubicKramersComplementAndSteane
+open PauliContextualityAtlas.QuarticVarianceAndSectionSquare
+open PauliContextualityAtlas.HoggarPauliFlatAndGLWitness
+open PauliContextualityAtlas.QuantumCatalyticSpaceBridge
+open PauliContextualityAtlas.KochenSpecker3DMinimality
+open PauliContextualityAtlas.FrembsNonCohomologicalAndVisibility
 open PauliContextualityAtlas.Challenge
 
 theorem solve_coboundary_degree_transfer : Challenge_CoboundaryDegreeTransfer :=
@@ -156,5 +161,61 @@ theorem solve_cubic_kramers_quadric_complement_bounds :
 theorem solve_steane_713_real_solid_3plus4_bridge :
     Challenge_Steane713RealSolid3Plus4Bridge :=
   steane_713_real_solid_3plus4_bridge
+
+theorem solve_quartic_variance_and_section_square :
+    Challenge_QuarticVarianceAndSectionSquare :=
+  ⟨quartic_variance_identity_exact,
+   section_square_quartic_master_cancellation,
+   finite_D_quartic_two_level_maximizer,
+   post_hoggar_quartic_variance_lifts_and_magic17_spectra.2.2.1,
+   post_hoggar_quartic_variance_lifts_and_magic17_spectra.2.2.2.1,
+   ⟨post_hoggar_quartic_variance_lifts_and_magic17_spectra.2.2.2.2.1.1,
+    post_hoggar_quartic_variance_lifts_and_magic17_spectra.2.2.2.2.1.2.2.1,
+    post_hoggar_quartic_variance_lifts_and_magic17_spectra.2.2.2.2.2.1.2.2.1,
+    post_hoggar_quartic_variance_lifts_and_magic17_spectra.2.2.2.2.2.2.2.2.1⟩⟩
+
+theorem solve_hoggar_pauli_flat_and_gl_witness :
+    Challenge_HoggarPauliFlatAndGLWitness :=
+  ⟨hoggar_two_pow_plus_one_square_iff,
+   hyperbolic_pauli_flat_unique_n4,
+   domino_transfer_q7m_w7_q9p,
+   hoggar_pauli_flat_and_gl_witness_master⟩
+
+theorem solve_quantum_catalytic_space_bridge :
+    Challenge_QuantumCatalyticSpaceBridge :=
+  ⟨clifford_1plus1_cnot_subadditivity,
+   t_gate_sqrt2_amplification_bound,
+   catalytic_t_count_and_width_lower_bound,
+   fun h => (dqc1_collapse_eq_3_and_dqck_clean_qubits h).1,
+   quantum_catalytic_bridge_finite_audit⟩
+
+theorem solve_kochen_specker_3d_minimality :
+    Challenge_KochenSpecker3DMinimality :=
+  ⟨conway_kochen_31_uncolorable,
+   rank_d_psd_dimension_witness_contradiction,
+   hoffman_singleton_sos_algebraic_identity,
+   ks_3d_minimality_master_audit⟩
+
+theorem solve_frembs_noncohomological_and_visibility :
+    Challenge_FrembsNonCohomologicalAndVisibility :=
+  ⟨frembs_cameron_liebler_and_n3_obstructions,
+   ⟨sic_visibility_wall_shattering.1.1,
+    sic_visibility_wall_shattering.1.2.2.1,
+    sic_visibility_wall_shattering.1.2.2.2.2.1,
+    sic_visibility_wall_shattering.2.1.1,
+    sic_visibility_wall_shattering.2.1.2.1,
+    sic_visibility_wall_shattering.2.1.2.2.1,
+    sic_visibility_wall_shattering.2.1.2.2.2,
+    sic_visibility_wall_shattering.2.2.1,
+    sic_visibility_wall_shattering.2.2.2⟩⟩
+
+theorem solve_quartic_moment_hoggar : Challenge_QuarticMomentHoggar :=
+  PauliContextualityAtlas.QuarticMomentHoggar.quartic_moment_hoggar_master
+
+theorem solve_frembs_frame_functions : Challenge_FrembsFrameFunctions :=
+  PauliContextualityAtlas.FrembsFrameFunctions.frembs_frame_functions_master
+
+theorem solve_ePrime_252_met_sdp : Challenge_NonadEPrime252MetSdp :=
+  PauliContextualityAtlas.NonadEPrimeCerts.ePrime_252_met_sdp_master
 
 end PauliContextualityAtlas.Solution

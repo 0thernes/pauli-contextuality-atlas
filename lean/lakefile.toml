@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
 name = "PauliContextualityAtlas"
-version = "4.0.0"
+version = "5.0.0"
 defaultTargets = ["PauliContextualityAtlas", "Challenge", "Solution", "VerifyAxioms"]
 
 [leanOptions]

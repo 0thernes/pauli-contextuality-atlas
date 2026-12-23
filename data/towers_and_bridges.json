@@ -385,7 +385,7 @@
       "lower_bound": 1575,
       "upper_bound": 1575,
       "exact": true,
-      "status": "Lean 4 ladder from Q-(7,2)=315 (Jonah / LGG / PCL Thm 30)"
+      "status": "EXACT 1,575 (Lean Thm 32 315->1,575 domino + quartic variance lifts Okumura 1,451->1,452; Thms 31-32)"
     },
     {
       "N": 5,
@@ -495,7 +495,7 @@
       "lower_bound": 28839,
       "upper_bound": 31479,
       "exact": false,
-      "status": "WORLD RECORD [28,839, 31,479] (+9 over 28,830, +48 over Kramers 28,791; Lean Thm 19)"
+      "status": "WORLD RECORD [28,839, 31,479] (+9 over 28,830; quartic variance lifts Okumura 28,786->28,787; Lean Thms 19, 31)"
     },
     {
       "N": 6,
@@ -989,7 +989,7 @@
         "L3: Pairwise-line-disjoint Peres-Mermin grid packings (24-uniform 210 on Q+\\S; stalls at 87 on K_103 and 112 on S_B^(4))",
         "L4: Weighted F_2 negative-parity-circuit packing duality (closes K_95=55, K_103=107, S_B^(4)=123, S_B^+=127 with 0 gap!)",
         "L5: Universal 28x28 Kramers-Hermitian Kronecker Gaussian-integer Cholesky + frustrated-triangle MET-SDP (closes C3 368/344 & all 42/42 Q-(7,2) orbits >= 315)",
-        "L6: Hybrid Complement + S_10 Symmetry + Parity-Circuit + Degree-4 SoS / LRAT (attack frontier for PRB-01 & PRB-02)"
+        "L6: Post-Hoggar Quartic-Variance & Universal Section-Square Master Cancellation + Magic-Ratio-17 Universal -3 Family + Hybrid Parity-Circuit / Degree-4 SoS / LRAT (Lean Thm 31)"
       ],
       "key_bottlenecks": [
         "BLD-01",
@@ -1013,7 +1013,7 @@
         "L4: Certified SAT/MaxSAT DRAT -> drat-trim -> LRAT -> HOL4 formally verified cake_lpr (Li-Gupta-Ganesh, KS-Lab)",
         "L5: Single-kernel Lean 4 + Mathlib (VerifyAll.lean 3,361 constants, VerifyQ7Minus42 42/42 orbits, Batteries 0-error linter)",
         "L6: Six-kernel Palomar Comparator inside bubblewrap + live tamper gates (37 PCL + 43 PDB targets; lean, paranoid, lean4lean, nanoda, con-leche, con-ron)",
-        "30 zero-Mathlib Lean 4.35.0 theorems across 19 modules (all 30/30 passing VerifyAxioms & leanchecker --fresh)"
+        "35 zero-Mathlib Lean 4.35.0 theorems across 24 library modules (all 35/35 passing VerifyAxioms & leanchecker --fresh)"
       ],
       "key_bottlenecks": [
         "GAP-01",
@@ -1037,7 +1037,7 @@
         "L3: Doily-like nonlocal games (Eloily / Bodor et al. arXiv:2612.12092) & simultaneous 2+2 ovoid Cl_9 entanglement witnesses (PDB QCB-008)",
         "L4: Spread-optimal commuting Pauli clique covers vs. covariance-aware Neyman variance for VQE/QGT spectroscopy (PDB QCB-007)",
         "L5: Pentagon (3,5) & Heptagon (4,7) quantum secret-sharing breaking via 2+3/3+4 polar-space factorizations (Levay-Saniga 2602.08410)",
-        "L6: CNC Lambda-polytope classical simulation boundary, Weyl-Heisenberg magic, Clifford-Radon & Schur Clifford ceilings (0thernes QPR/WMS/WMO/CRS/SCF/NMS)"
+        "L6: Quantum Catalytic Space (BQCL subseteq DQC1, DQC1=3 collapse, 1+1 Clifford vs 1+2 break, catalytic T-count), 3D KS minimality (Cabello 33/14, CK-31, Hoffman-Singleton SOS), Frembs 192-ovoid frame functions, & SI-C visibility 3/5->7/17 (Lean Thms 33-35)"
       ],
       "key_bottlenecks": [
         "PRB-07",
@@ -1371,6 +1371,91 @@
       "mechanism": "24 pairwise line-disjoint Mermin grids prove exact d(W(5,2)\\H_skew(2))=24 vs d(W(5,2)\\H_class(2))=0 while all three 6Q double-hexagon pairings vanish across 35,847 commuting lines (Lean Thm 28); tangent-cubic (y-r)^2(y+(k-1)r)>=0 lifts W(7,2)\\Q^- to >=1,184 (+327) and Q^+(9,2)\\Q(8,2) to >=5,075 (+1,402) (Lean Thm 29); and Steane [[7,1,3]] closes the (4,7) QSS real-solid bridge across all 35 (3+4) cuts (Lean Thm 30).",
       "status": "lean4_verified",
       "artifact": "lean/PauliContextualityAtlas/SkewHexagonDichotomyAnd6Q.lean"
+    },
+    {
+      "id": "BRG-18",
+      "name": "Post-Hoggar Quartic-Variance Identity <-> Universal Section-Square Master Cancellation & Magic-Ratio-17",
+      "connects_domains": [
+        "DOM-SPEC",
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "Proves the exact all-N commuting-sum quartic-variance identity m_4 = m^2 + 36(L-2v)^2/m + 16*sum(v_w-v_bar)^2, proves the Universal All-N Section-Square-Quartic Master Cancellation sum B_p^2 = (2^{2N-4}-1)B_tot^2 + 2^{2N-6}(Tr(A^4)/2^N - m^2) with zero constant error, proves integer-variance lifts W(7,2) 1451->1452 & W(9,2) 28786->28787, and certifies the Magic-Ratio-17 universal -3 eigenvalue family (Q^-(7,2), W(7,2), Q^+(9,2)) in Lean 4 Thm 31.",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/QuarticVarianceAndSectionSquare.lean"
+    },
+    {
+      "id": "BRG-19",
+      "name": "All-N Catalan/Mihailescu Hoggar (N=3) & Real Pauli-Flat (N=4) Uniqueness <-> GL(N,2) Hyperbolic Witness Tower",
+      "connects_domains": [
+        "DOM-SPEC",
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-JONAH",
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "Elementary all-N number theory proves 2^N+1=k^2 iff N=3,k=3 (d=8 Hoggar fiducial is UNIQUE across all N>=1) and 2^{N-1}+1=k^2 iff N=4,k=3 (d=16 real Pauli-flat psi_16 is UNIQUE across all N>=2), kernel-verifies Hoggar (63/315), psi_16 (315/1,575), and Q^-(7,2) 119-bit witness (315/1,071), derives closed-form GL(N,2) formula V(N) (21..42,197,655), and proves the 315->1,575->6,975 domino transfer in Lean 4 Thm 32.",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/HoggarPauliFlatAndGLWitness.lean"
+    },
+    {
+      "id": "BRG-20",
+      "name": "Quantum Catalytic Space (BQCL subseteq DQC1) <-> Pauli Contextuality & Catalytic T-Count/Depth",
+      "connects_domains": [
+        "DOM-QEC",
+        "DOM-PHYS",
+        "DOM-SPEC",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "Connects Buhrman et al. (arXiv:2506.16324), Kim (arXiv:2506.15147), Son et al. (PRL 136, 050202), and Agarwala-Alekseev-Vinciguerra (ITCS 2026) directly to Pauli contextuality: proves 1+1 correlated catalytic Clifford monotonicity over all 720 Sp(4,2) splits vs exact 1+2 Gaussian-integer subadditivity break (112/15 -> 113/15), uncorrelated catalytic T-count bounds (>=3 Hoggar, >=4 Q^+(7,2)) & T-depth width bounds, exact DQC1=3 collapse, and DQCk clean-qubit saturation in Lean 4 Thm 33.",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/QuantumCatalyticSpaceBridge.lean"
+    },
+    {
+      "id": "BRG-21",
+      "name": "3D Kochen-Specker Minimality Wall (Cabello 33/14, CK-31, Peres-33) <-> Integer Rank-3 PSD / Lovasz-theta SOS Oracle",
+      "connects_domains": [
+        "DOM-COHO",
+        "DOM-SAT",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-LGG",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "Kernel-verifies Cabello 2025 (PRL 135, 190203) in exact Z[omega]^3 (33 vectors, 78 edges, 14 bases) AND proves its 13-basis load-bearing Yu-Oh core (axis basis redundant, all 13 non-axis bases strictly critical!), proves Conway-Kochen 31 (Z^3, 14-node refutation tree) uncolorability via formal checkKSTree_sound, verifies Peres 33 (Z[sqrt(2)]^3), and proves an integer rank-3 PSD / Lovasz-theta SOS dimension-witness theorem ruling out C^3 orthogonal reps of girth-5 C4-free Hoffman-Singleton srg(50,7,0,1) (3*750 < 2500) in Lean 4 Thm 34.",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/KochenSpecker3DMinimality.lean"
+    },
+    {
+      "id": "BRG-22",
+      "name": "Frembs Non-Cohomological 192-Ovoid Cameron-Liebler Classification & N=3 Collapse <-> SI-C Visibility Wall Shattering",
+      "connects_domains": [
+        "DOM-COHO",
+        "DOM-SYMP",
+        "DOM-PHYS",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-LGG",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "Classifies all 6 ovoids x 32 signs = 192 non-trivial N=2 Cameron-Liebler Boolean frame functions (w=2/4 on 60 stabilizer states, golden-ratio spectrum X^2-X-I=0), collapses N=3 via all 256 Walsh multisets + Ovoid No-Go + exact 7-plane & 6-plane GF(2) affine-plane parity certificates on W(5,2)\\p^perp and W(5,2)\\Q^-(5,2), and shatters the arXiv:2610.26465 1/5 noise visibility wall (3/5 -> 7/17 drop 16/85 on Q^-(7,2)/W(7,2)/Q^+(9,2), <=6,611/19,635 on Q^-(9,2), <1/500 on Q^+(41,2)) in Lean 4 Thm 35.",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/FrembsNonCohomologicalAndVisibility.lean"
     }
   ]
 }

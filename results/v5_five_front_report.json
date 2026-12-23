@@ -1,0 +1,237 @@
+{
+  "version": "5.0.0",
+  "status": "ALL_FIVE_FRONTS_EXACTLY_VERIFIED",
+  "front1_quartic_and_section_square": {
+    "status": "VERIFIED",
+    "geometry_checks": [
+      {
+        "geometry": "W(5,2)",
+        "m": 63,
+        "L": 315,
+        "deg": 15,
+        "v": 169,
+        "m4_exact": 10781,
+        "sum_Bp2": 8399,
+        "section_square_diff": 0
+      },
+      {
+        "geometry": "Q+(5,2)",
+        "m": 35,
+        "L": 105,
+        "deg": 9,
+        "v": 78,
+        "m4_exact": 5365,
+        "sum_Bp2": 11943,
+        "section_square_diff": 0
+      },
+      {
+        "geometry": "Q-(5,2)",
+        "m": 27,
+        "L": 45,
+        "deg": 5,
+        "v": 20,
+        "m4_exact": 1317,
+        "sum_Bp2": 663,
+        "section_square_diff": 0
+      },
+      {
+        "geometry": "W(7,2)",
+        "m": 255,
+        "L": 5355,
+        "deg": 63,
+        "v": 2419,
+        "m4_exact": 249597,
+        "sum_Bp2": 4747623,
+        "section_square_diff": 0
+      },
+      {
+        "geometry": "Q+(7,2)",
+        "m": 135,
+        "L": 1575,
+        "deg": 35,
+        "v": 725,
+        "m4_exact": 60109,
+        "sum_Bp2": 401911,
+        "section_square_diff": 0
+      },
+      {
+        "geometry": "Q-(7,2)",
+        "m": 119,
+        "L": 1071,
+        "deg": 27,
+        "v": 315,
+        "m4_exact": 80269,
+        "sum_Bp2": 3181647,
+        "section_square_diff": 0
+      }
+    ],
+    "w7_variance_lift": {
+      "v_ruled_out": 1451,
+      "new_floor": 1452,
+      "residue": 18
+    },
+    "w9_variance_lift": {
+      "v_ruled_out": 28786,
+      "new_floor": 28787,
+      "residue": 426
+    },
+    "magic17_m4": {
+      "Q7minus": 80269,
+      "W7": 827325,
+      "Q9plus": 7477789
+    }
+  },
+  "front2_quantum_catalytic_space": {
+    "status": "VERIFIED",
+    "sp4_census": {
+      "total": 720,
+      "product_swap": 72,
+      "cnot_type": 648,
+      "unordered_splits": 10
+    },
+    "break_1plus2": {
+      "H_in": "112/15",
+      "H_out": "113/15",
+      "gain": "1/15"
+    },
+    "catalytic_T_lower_bounds": {
+      "hoggar_d8": 3,
+      "psi16_q7plus_d16": 4
+    },
+    "dqc1_collapse": 3,
+    "dqck_clean_qubits": {
+      "hoggar_d8": 3,
+      "psi16_q7plus_d16": 4
+    }
+  },
+  "front3_hoggar_and_gl_witness": {
+    "status": "VERIFIED",
+    "catalan_unique_N": {
+      "W_and_Qminus": [
+        3
+      ],
+      "Qplus": [
+        4
+      ]
+    },
+    "hoggar_d8": {
+      "pts": 63,
+      "flat_val": "1/3",
+      "viol": 63,
+      "lines": 315
+    },
+    "psi16_q7plus": {
+      "pts": 135,
+      "flat_val": "1/3",
+      "viol": 315,
+      "lines": 1575
+    },
+    "q7minus_witness": {
+      "pts": 119,
+      "viol": 315,
+      "lines": 1071
+    },
+    "gl_formula_V": {
+      "3": 21,
+      "4": 315,
+      "5": 6975,
+      "6": 138663,
+      "7": 2488311,
+      "8": 42197655
+    }
+  },
+  "front4_ks_3d_minimality": {
+    "status": "VERIFIED",
+    "cabello_2025": {
+      "vectors": 33,
+      "edges": 78,
+      "bases_total": 14,
+      "load_bearing_bases": 13,
+      "axis_basis_redundant": true,
+      "critical_witnesses_verified": 13
+    },
+    "conway_kochen_31": {
+      "vectors": 31,
+      "edges": 71,
+      "bases": 17,
+      "refutation_nodes": 16
+    },
+    "peres_33": {
+      "vectors": 33,
+      "edges": 72,
+      "bases": 16,
+      "refutation_nodes": 34
+    },
+    "hoffman_singleton_sos": {
+      "srg": [
+        50,
+        7,
+        0,
+        1
+      ],
+      "girth": 5,
+      "c4_free": true,
+      "k4_free": true,
+      "trS": 750,
+      "sumW_sq": 2500,
+      "theta_complement": "10/3",
+      "c3_ortho_rep_exists": false
+    }
+  },
+  "front5_frembs_and_visibility": {
+    "status": "VERIFIED",
+    "n2_cameron_liebler_ovoids": {
+      "ovoids": 6,
+      "sign_vectors_per_ovoid": 32,
+      "total_operators": 192,
+      "weight": 2
+    },
+    "n3_walsh_multisets": {
+      "1": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "2": [
+        [
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "3": [
+        [
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "n3_parity_certs": {
+      "W5_minus_p_perp_planes": 7,
+      "W5_minus_Q5minus_planes": 6
+    },
+    "visibility_wall": {
+      "plateau_1_5": "3/5",
+      "breakthrough_5_17": "7/17",
+      "drop": "16/85",
+      "Q9minus_upper": "6611/19635",
+      "Q41plus_strict_lt": "1/500"
+    }
+  },
+  "elapsed_seconds": 0.883
+}

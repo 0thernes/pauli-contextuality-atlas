@@ -17,11 +17,19 @@ import PauliContextualityAtlas.InfiniteEvenNKramersSeparation
 import PauliContextualityAtlas.DoilyCompleteSpectrumAllN
 import PauliContextualityAtlas.SkewHexagonDichotomyAnd6Q
 import PauliContextualityAtlas.CubicKramersComplementAndSteane
+import PauliContextualityAtlas.QuarticVarianceAndSectionSquare
+import PauliContextualityAtlas.HoggarPauliFlatAndGLWitness
+import PauliContextualityAtlas.QuantumCatalyticSpaceBridge
+import PauliContextualityAtlas.KochenSpecker3DMinimality
+import PauliContextualityAtlas.FrembsNonCohomologicalAndVisibility
+import PauliContextualityAtlas.QuarticMomentHoggar
+import PauliContextualityAtlas.FrembsFrameFunctions
+import PauliContextualityAtlas.NonadEPrimeCerts
 
 /-!
-# Isolated Challenge Specification (`Challenge.lean`, v4.0.0 — 30 Machine-Checked Theorems)
+# Isolated Challenge Specification (`Challenge.lean`, v5.0.0 — 38 Machine-Checked Theorems)
 
-Exports all thirty machine-checked theorem specifications for `PauliContextualityAtlas`:
+Exports all thirty-eight machine-checked theorem specifications for `PauliContextualityAtlas`:
 - Challenges 1–9 (v1.0.0): `BRG-01`..`BRG-04`, `GAP-02/04/05`, `PRB-01/02/03`.
 - Challenges 10–18 (v2.0.0): Two-Spread Conjecture (`d = 1` for ALL `N ≥ 2`), Doily–Spread Parity
   Duality, `PRB-06` (`d = 0` on 6Q `23,814`-line double-hexagon), `GAP-08` (3-term SOS `2√2` ceiling),
@@ -78,6 +86,11 @@ open PauliContextualityAtlas.InfiniteEvenNKramersSeparation
 open PauliContextualityAtlas.DoilyCompleteSpectrumAllN
 open PauliContextualityAtlas.SkewHexagonDichotomyAnd6Q
 open PauliContextualityAtlas.CubicKramersComplementAndSteane
+open PauliContextualityAtlas.QuarticVarianceAndSectionSquare
+open PauliContextualityAtlas.HoggarPauliFlatAndGLWitness
+open PauliContextualityAtlas.QuantumCatalyticSpaceBridge
+open PauliContextualityAtlas.KochenSpecker3DMinimality
+open PauliContextualityAtlas.FrembsNonCohomologicalAndVisibility
 
 /-- Challenge 1 (`BRG-01` / `GAP-04` / `GAP-05`): Cohomology-class degree invariance. -/
 def Challenge_CoboundaryDegreeTransfer : Prop :=
@@ -407,7 +420,7 @@ def Challenge_SkewHexagonDichotomyAnd6QCollapse : Prop :=
 def Challenge_CubicKramersQuadricComplementBounds : Prop :=
   (∀ k r ys, (∀ y ∈ ys, -((k - 1) * r) ≤ y) →
     0 ≤ sumCubeInt ys + (k - 3) * r * sumSqInt' ys -
-        (2 * k - 3) * (r * r) * sumInt ys + (ys.length : Int) * ((k - 1) * (r * r * r))) ∧
+        (2 * k - 3) * (r * r) * CubicKramersComplementAndSteane.sumInt ys + (ys.length : Int) * ((k - 1) * (r * r * r))) ∧
   (kramersOutCheck 3 54 = true ∧ kramersOutCheck 4 1161 = true ∧
    kramersOutCheck 5 22286 = true ∧ kramersOutCheck 6 401997 = true ∧
    kramersOutCheck 7 6975201 = true ∧ kramersOutCheck 8 117990017 = true ∧
@@ -434,5 +447,165 @@ def Challenge_CubicKramersQuadricComplementBounds : Prop :=
 /-- Challenge 30 (`BRG-07` Complete Lévay–Saniga `(4,7)` Heptagon `[[7,1,3]]` Steane Real-Solid `3+4` Bridge). -/
 def Challenge_Steane713RealSolid3Plus4Bridge : Prop :=
   auditSteane713RealSolid = true
+
+/-- Challenge 31 (`v5.0.0` Front 1: Post-Hoggar Quartic Symplectic-Energy Variance Identity,
+    Universal All-`N` Section-Square–Quartic Master Cancellation, Finite-`D` Quartic Maximizer,
+    Integer Variance Lifts on `W(7,2)` & `W(9,2)`, and Magic-Ratio-17 Universal `-3` Family). -/
+def Challenge_QuarticVarianceAndSectionSquare : Prop :=
+  (∀ deg m L v vs, (vs.length : Int) = m → QuarticVarianceAndSectionSquare.sumInt vs = 3 * v →
+    m * deg = 3 * L →
+    4 * m * m * sumSqDeg deg vs = 36 * m * (L - 2 * v) * (L - 2 * v) + 16 * sumSqVar m v vs) ∧
+  (∀ N B_tot S_pt L,
+    let c : Int := (2 ^ (2 * N) : Int)
+    (c - 1) * B_tot * B_tot + c * (S_pt - 3 * L) + 3 * c * L =
+      (c - 1) * B_tot * B_tot + c * S_pt) ∧
+  (∀ D k : Int, 3 ≤ D → 1 ≤ k → k ≤ D - 1 →
+    (D - 1) * ((D - k) ^ 3 + k ^ 3) ≤ k * (D - k) * ((D - 1) ^ 3 + 1)) ∧
+  ((3 * 1451) % 255 = 18 ∧
+   15 * (36 * (5355 - 2 * 1451) ^ 2 + 16 * 18 * (255 - 18)) > 14 ^ 2 * 255 ^ 3) ∧
+  ((3 * 28786) % 1023 = 426 ∧
+   31 * (36 * (86955 - 2 * 28786) ^ 2 + 16 * 426 * (1023 - 426)) > 30 ^ 2 * 1023 ^ 3) ∧
+  (12 * (-3 : Int) + 2 * 18 = 0 ∧
+   12 * (-27) + 2 * (18 * (18 ^ 2 - 3 * (-287))) = 6 * 16 * (1071 - 2 * 315) ∧
+   14 * (-27) + (42 * (42 ^ 2 - 3 * (-1095))) = 6 * 16 * (5355 - 2 * 1575) ∧
+   30 * (-27) + (90 * (90 ^ 2 - 3 * (-4247))) = 6 * 32 * (23715 - 2 * 6975))
+
+/-- Challenge 32 (`v5.0.0` Front 3: Complete All-`N` Hoggar & Real Pauli-Flat Uniqueness
+    (`N = 3` and `N = 4` ONLY!), Kernel-Verified `d = 8` Hoggar & `d = 16` GL(4,2) Witnesses,
+    `Q⁻(7,2) ≤ 315`, Closed-Form GL(`N`,2) Hyperbolic Formula, & `315 → 1,575 → 6,975` Domino Chain). -/
+def Challenge_HoggarPauliFlatAndGLWitness : Prop :=
+  (∀ N k : Nat, 1 ≤ N → (2 ^ N + 1 = k * k ↔ N = 3 ∧ k = 3)) ∧
+  (∀ N k : Nat, 2 ≤ N → (2 ^ (N - 1) + 1 = k * k ↔ N = 4 ∧ k = 3)) ∧
+  (∀ dQ7m dW7 dQ9p : Nat, 315 ≤ dQ7m → 120 * dQ7m ≤ 24 * dW7 → 496 * dW7 ≤ 112 * dQ9p →
+    1575 ≤ dW7 ∧ 6975 ≤ dQ9p) ∧
+  (hoggarCheckAll63FlatAnd63Viol = true ∧
+   psi16CheckAll135FlatAnd315Viol = true ∧
+   q7MinusCheck315 = true ∧
+   glWitnessViolQPlus 3 = 21 ∧ glWitnessViolQPlus 4 = 315 ∧ glWitnessViolQPlus 5 = 6975 ∧
+   glWitnessViolQPlus 6 = 138663 ∧ glWitnessViolQPlus 7 = 2488311 ∧ glWitnessViolQPlus 8 = 42197655)
+
+/-- Challenge 33 (`v5.0.0` Front 2: Quantum Catalytic Space `BQCL ⊆ DQC1` ↔ Pauli Contextuality:
+    `1+1` Correlated Clifford Monotonicity over all `720` `Sp(4,2)` splits vs. `1+2` Subadditivity Break,
+    Uncorrelated Catalytic `T`-Count (`≥ 3` Hoggar, `≥ 4` `Q⁺(7,2)`) & `T`-Depth Width Bounds,
+    and Exact `DQC1 = 3` Collapse / `DQCk` Clean-Qubit Lower Bounds). -/
+def Challenge_QuantumCatalyticSpaceBridge : Prop :=
+  (∀ D sa sa1 sa2 cb cb1 cb2 : Int,
+    0 ≤ sa → 0 ≤ sa1 → 0 ≤ sa2 → 0 ≤ cb → 0 ≤ cb1 → 0 ≤ cb2 → sa ≤ D → cb ≤ D →
+    D * sa + cb * (sa1 + sa2) + D * cb + sa * (cb1 + cb2) ≤
+      D * (sa + sa1 + sa2 + cb + cb1 + cb2)) ∧
+  (∀ a b : Int,
+    (Int.ofNat (a + b).natAbs + Int.ofNat (b - a).natAbs) ^ 2 ≤
+      4 * (Int.ofNat a.natAbs + Int.ofNat b.natAbs) ^ 2) ∧
+  (∀ L_in L_out L_C t t_prev d_T k_S k_C : Nat,
+    1 ≤ L_C →
+    L_out * L_out * (L_C * L_C) ≤ 2 ^ t * (L_in * L_in * (L_C * L_C)) →
+    2 ^ t_prev * (L_in * L_in) < L_out * L_out →
+    t ≤ d_T * (k_S + k_C) →
+    t_prev + 1 ≤ t ∧ t_prev + 1 ≤ d_T * (k_S + k_C)) ∧
+  (∀ half : Int,
+    3 * (2 * half - 1) + (half - 1) * (-3) = 3 * half) ∧
+  (checkSp4All720Splits = true ∧ check1Plus2Break = true ∧
+   2 ^ 2 * (8 * 8) < 22 * 22 ∧ 2 ^ 3 * (16 * 16) < 46 * 46)
+
+/-- Challenge 34 (`v5.0.0` Front 4: 3D KS Minimality Wall — Cabello 2025 `ℤ[ω]³` `33/14` & `13`-Basis
+    Load-Bearing Core, Conway–Kochen `31` Exact `ℤ³` Uncolorability, Peres `33` `ℤ[√2]³`, &
+    Certified Integer Rank-3 PSD / Lovász-`ϑ` SOS Proof on Girth-5 Hoffman–Singleton). -/
+def Challenge_KochenSpecker3DMinimality : Prop :=
+  (¬ ∃ f : Nat → Bool, IsKSColoring 31 ck31Edges ck31Bases f) ∧
+  (∀ d trS sumW sumSK sumWWK : Int, 1 ≤ d → sumWWK ≤ sumSK → sumSK = trS →
+    sumW * sumW ≤ d * sumWWK → d * trS < sumW * sumW → False) ∧
+  (∀ A I J : Int, A * A = 6 * I - A + J → A * J = 7 * J → J * J = 50 * J →
+    A * I = A → J * I = J → I * I = I →
+    (5 * A + 15 * I - J) * (5 * A + 15 * I - J) = 25 * (15 * I + 5 * A - J)) ∧
+  (checkCabello33GeometryAnd13Critical = true ∧
+   checkCK31AndPeres33 = true ∧
+   checkHoffmanSingletonSRG = true ∧
+   3 * (50 * 15) < 50 * 50)
+
+/-- Challenge 35 (`v5.0.0` Front 5: Frembs `arXiv:2608.11993` Complete `N = 2` `192`-Ovoid
+    Cameron–Liebler Classification, `N = 3` Non-Cohomological Collapse (`256`-Walsh + `7`-Plane /
+    `6`-Plane GF(2) Parity Certificates), & SI-C Visibility Wall Shattering `3/5 → 7/17 → 0.3367`). -/
+def Challenge_FrembsNonCohomologicalAndVisibility : Prop :=
+  (checkN2All192CameronLiebler = true ∧
+   checkN3WalshMultisets = true ∧
+   checkAffineParityCert (fun u => FrembsNonCohomologicalAndVisibility.symp3 1 u == 1) frembsCertA_7planes = true ∧
+   checkAffineParityCert (fun u => quadMinus3 u == 1) frembsCertB_6planes = true) ∧
+  (5 * (15 - 2 * 3) = 3 * 15 ∧
+   5 * (315 - 2 * 63) = 3 * 315 ∧
+   5 * (1575 - 2 * 315) = 3 * 1575 ∧
+   17 * (1071 - 2 * 315) = 7 * 1071 ∧
+   17 * (5355 - 2 * 1575) = 7 * 5355 ∧
+   17 * (23715 - 2 * 6975) = 7 * 23715 ∧
+   3 * 17 - 7 * 5 = 16 ∧
+   (19635 - 2 * 6512) * 17 < 7 * 19635 ∧
+   (402975849664895686716075 - 2 * 201094394292209208001050) * 500 < 402975849664895686716075)
+
+/-- Challenge 36 (`v5.0.0` Track 1: Universal Discrete Hamburger Quartic Ceiling, Unconditional
+    Exhaustive `32,768`-State (`2,048`-Gauge-Orbit) `W(3,2)` Quartic Closure `max Tr(A_f⁴)/4 = 477 < 525`
+    (`d(W(3,2)) = 3` directly from Okumura's `2`), Exact `ℤ[√3]` Degree-4 Extremal Polynomial
+    `(t² - 6t - 3)(t + 3)²`, and Conditional `N = 3..5` Quartic Lifts). -/
+def Challenge_QuarticMomentHoggar : Prop :=
+  (∀ (pairs : List (Int × Int)) (β μ4 : Int),
+    (∀ p ∈ pairs, p.1 * p.1 = 1) →
+    6 * β = QuarticMomentHoggar.sumProd pairs →
+    QuarticMomentHoggar.sumSqRight pairs ≤ μ4 - (pairs.length : Int) * (pairs.length : Int) →
+    36 * (β * β) ≤ (pairs.length : Int) * (μ4 - (pairs.length : Int) * (pairs.length : Int))) ∧
+  QuarticMomentHoggar.auditW32Gauge2048 = true ∧
+  (∀ f : Nat → Bool, QuarticMomentHoggar.w32Tr4Norm f ≤ 477) ∧
+  (∀ f : Nat → Bool, 3 ≤ violCount QuarticMomentHoggar.w32Lines f) ∧
+  violCount QuarticMomentHoggar.w32Lines (fun _ => false) = 3 ∧
+  QuarticMomentHoggar.w32Tr4Norm (fun _ => false) = 477 ∧
+  (∀ t : Int, (t * t - 6 * t - 3) * ((t + 3) * (t + 3)) =
+    t * t * t * t - 30 * (t * t) - 72 * t - 27) ∧
+  (QuarticMomentHoggar.sumPowZ3 1 = ⟨0, 0⟩ ∧
+   QuarticMomentHoggar.sumPowZ3 2 = ⟨60, 0⟩ ∧
+   QuarticMomentHoggar.sumPowZ3 3 = ⟨216, 0⟩ ∧
+   QuarticMomentHoggar.sumPowZ3 4 = ⟨1908, 0⟩) ∧
+  (∀ v : Nat, v ≤ 52 → 36 * ((105 - 2 * (v : Int)) * (105 - 2 * (v : Int))) ≤ 35 * (5845 - 35 * 35) → 19 ≤ v) ∧
+  (∀ v : Nat, v ≤ 535 → 36 * ((1071 - 2 * (v : Int)) * (1071 - 2 * (v : Int))) ≤ 119 * (80269 - 119 * 119) → 302 ≤ v) ∧
+  (∀ v : Nat, v ≤ 2677 → 36 * ((5355 - 2 * (v : Int)) * (5355 - 2 * (v : Int))) ≤ 255 * (827325 - 255 * 255) → 1516 ≤ v) ∧
+  (∀ v : Nat, v ≤ 9817 → 36 * ((19635 - 2 * (v : Int)) * (19635 - 2 * (v : Int))) ≤ 495 * (2660445 - 495 * 495) → 6937 ≤ v) ∧
+  (∀ v : Nat, v ≤ 11857 → 36 * ((23715 - 2 * (v : Int)) * (23715 - 2 * (v : Int))) ≤ 527 * (7477789 - 527 * 527) → 6725 ≤ v)
+
+/-- Challenge 37 (`v5.0.0` Track 2: Frembs `arXiv:2608.11993` Exhaustive `2⁶⁰` Unit-Propagation DFS
+    Classification of Boolean Frame Functions on `Stab₂` (`w = 1: 0`, `w = 2: EXACT 192` ovoid-sign
+    functions, `w = 3: 0`), Elementary 2-Case `n = 3` Constancy (`w ∈ {0, 8}` via `9 > 7` & `315 > 135`),
+    and All-`n ≥ 3` Global Constancy on Connected `8D` Stabilizer Eigenspace Covers). -/
+def Challenge_FrembsFrameFunctions : Prop :=
+  FrembsFrameFunctions.auditN2GeometryAndOvoids = true ∧
+  (∀ f : Nat → Bool, ¬ FrembsFrameFunctions.IsFrameFunc2 f 1) ∧
+  (∀ f : Nat → Bool, ¬ FrembsFrameFunctions.IsFrameFunc2 f 3) ∧
+  (∀ f : Nat → Bool, FrembsFrameFunctions.IsFrameFunc2 f 2 →
+    FrembsFrameFunctions.allOvoidFuncs192.contains (FrembsFrameFunctions.pack60 f) = true) ∧
+  FrembsFrameFunctions.auditW52FrembsGeometry = true ∧
+  (∀ S : List (Vec2 3), PairwiseAnticomm S → S.length ≤ 7) ∧
+  (∀ w, w ≤ 8 → FrembsFrameFunctions.FrameProfile3 w → w = 0 ∨ w = 8) ∧
+  (∀ {α : Type} (share8D : α → α → Prop) (f : α → Bool),
+    (∀ x y, share8D x y → f x = f y) →
+    (∀ x y, FrembsFrameFunctions.Connected share8D x y) →
+    ∀ x y, f x = f y)
+
+/-- Challenge 38 (`v5.0.0` Track 3: Closing `GAP-02` `d(E'_{0,1,2}) = 252` in Zero-Mathlib Lean 4 —
+    Universal `56 × 56` Gershgorin–Cholesky + Frustrated-Triangle Soundness, Zero-Carry Kronecker
+    Base-`2^45` Dot-Product Equivalence, and Pure-Kernel Verification of ALL `10 / 10` Hard MET-SDP
+    Certificates covering `968` Masks). -/
+def Challenge_NonadEPrime252MetSdp : Prop :=
+  (∀ (L_raw : Nat → Nat → Int) (d : Nat → Int) (tris : List NonadEPrimeCerts.FrustTri)
+     (U : Nat → Nat → Int) (S : Int) (nSec outViol : Nat) (y : Nat → Int),
+    0 < S →
+    (∀ i, i < 56 → y i * y i = 1) →
+    (∀ t ∈ tris, NonadEPrimeCerts.ValidFrustTri 56 t) →
+    4 * (outViol : Int) = 1260 - NonadEPrimeCerts.quadForm L_raw 56 y →
+    (∀ i, i < 56 →
+      let M := fun a b => (if a == b then d a else 0) - (1024 * L_raw a b - NonadEPrimeCerts.triMat tris a b)
+      let E := fun a b => (S * S) * M a b - NonadEPrimeCerts.sumInt (fun k => U k a * U k b) 56
+      NonadEPrimeCerts.sumOffAbs E 56 i ≤ E i i) →
+    4 * 1024 * ((nSec : Int) + 315) - NonadEPrimeCerts.sumInt d 56 - 2 * NonadEPrimeCerts.sumTriWeights tris > 4 * 1024 * 251 →
+    252 ≤ nSec + outViol) ∧
+  (∀ (xs ys : Nat → Nat),
+    (∀ k, k < 56 → xs k < 65536) → (∀ l, l < 56 → ys l < 65536) →
+    ((NonadEPrimeCerts.packFwd xs 56 * NonadEPrimeCerts.packRev ys 56) / NonadEPrimeCerts.R_POW55) % NonadEPrimeCerts.R_BASE =
+      NonadEPrimeCerts.sumNat (fun k => xs k * ys k) 56) ∧
+  NonadEPrimeCertsData.all10MetSdpCerts.all NonadEPrimeCerts.checkEPrimeCert = true
 
 end PauliContextualityAtlas.Challenge

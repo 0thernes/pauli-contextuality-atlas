@@ -1,6 +1,6 @@
 digraph PauliContextualityAtlas {
   rankdir=LR;
-  graph [fontname="Helvetica", fontsize=11, label="Pauli Contextuality Atlas v4.0.0 Knowledge Graph (92 Nodes, 122 Edges)"];
+  graph [fontname="Helvetica", fontsize=11, label="Pauli Contextuality Atlas v5.0.0 Knowledge Graph (104 Nodes, 144 Edges)"];
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
   edge [fontname="Helvetica", fontsize=8, color="#64748b"];
   "DOM-SYMP" [label="Symplectic Geometry & Doilies", fillcolor="#38bdf8"];
@@ -95,6 +95,18 @@ digraph PauliContextualityAtlas {
   "SOL-SKEWH2" [label="SOLVED (Lean Thm 28): PRB-06 d(W\H_skew)=24 (24 Grids) & 3x 35,847-Line 6Q=0", fillcolor="#4ade80"];
   "SOL-CUBIC-AB2" [label="SOLVED (Lean Thm 29): Tangent-Cubic Tr(AB^2) W(7,2)\Q->=1,184 & Q+(9,2)\Q8>=5,075", fillcolor="#4ade80"];
   "SOL-STEANE7" [label="SOLVED (Lean Thm 30): Steane [[7,1,3]] Real-Solid (63 pts, 651 lines, 35 cuts)", fillcolor="#4ade80"];
+  "LIT-CATALYTIC" [label="Buhrman-Kim-Son-Agarwala Catalytic Space/Magic (2025-26)", fillcolor="#c084fc"];
+  "LIT-CABELLO33" [label="Cabello (PRL 2025) 33/14 KS & Hoffman-Singleton SOS", fillcolor="#c084fc"];
+  "BRG-18" [label="BRG-18: Quartic-Variance <-> Section-Square Master Cancellation", fillcolor="#2dd4bf"];
+  "BRG-19" [label="BRG-19: All-N Hoggar (N=3) & Pauli-Flat (N=4) Uniqueness", fillcolor="#2dd4bf"];
+  "BRG-20" [label="BRG-20: Quantum Catalytic Space (BQCL <= DQC1) <-> Contextuality", fillcolor="#2dd4bf"];
+  "BRG-21" [label="BRG-21: 3D KS Minimality (Cabello/CK-31) <-> Rank-3 PSD SOS", fillcolor="#2dd4bf"];
+  "BRG-22" [label="BRG-22: Frembs 192-Ovoid Collapse <-> Visibility Wall 3/5->7/17", fillcolor="#2dd4bf"];
+  "SOL-QUARTIC" [label="SOLVED (Lean Thm 31): Quartic-Variance, Section-Square & Magic-17", fillcolor="#4ade80"];
+  "SOL-HOGGAR-UNIQ" [label="SOLVED (Lean Thm 32): All-N Hoggar/Psi16 Uniqueness & GL(N,2) V(N)", fillcolor="#4ade80"];
+  "SOL-CATALYTIC" [label="SOLVED (Lean Thm 33): 1+1 Clifford vs 1+2 Break, T-Count & DQC1=3", fillcolor="#4ade80"];
+  "SOL-KS3D" [label="SOLVED (Lean Thm 34): Cabello-13 Core, CK-31 Tree & HS Rank-3 SOS", fillcolor="#4ade80"];
+  "SOL-FREMBS-VIS" [label="SOLVED (Lean Thm 35): Frembs 192-Ovoid, N=3 Planes & Visibility 7/17", fillcolor="#4ade80"];
   "ORG-SANIGA" -> "TWR-2" [label="originated"];
   "ORG-SANIGA" -> "TWR-3" [label="originated"];
   "ORG-JONAH" -> "TWR-1" [label="spectral_floor"];
@@ -217,4 +229,26 @@ digraph PauliContextualityAtlas {
   "SOL-CUBIC-AB2" -> "PRB-12" [label="lifts_w72_elliptic_comp_to_1184"];
   "SOL-STEANE7" -> "BRG-07" [label="completes_35_and_47_qss_hierarchy"];
   "SOL-SKEWH2" -> "TWR-5" [label="verified_zero_axiom_lean4"];
+  "ORG-JONAH" -> "BRG-18" [label="section_square_unification"];
+  "TWR-4" -> "BRG-18" [label="lifts_to_quartic_moment"];
+  "BRG-18" -> "SOL-QUARTIC" [label="proves_in_lean4"];
+  "SOL-QUARTIC" -> "PRB-02" [label="lifts_w7_w9_and_magic17"];
+  "TWR-4" -> "BRG-19" [label="uniqueness_of_flat_states"];
+  "BRG-19" -> "SOL-HOGGAR-UNIQ" [label="proves_in_lean4"];
+  "SOL-HOGGAR-UNIQ" -> "PRB-05" [label="uniqueness_N3_N4_only"];
+  "SOL-HOGGAR-UNIQ" -> "TWR-1" [label="certifies_gl_formula_and_domino"];
+  "LIT-CATALYTIC" -> "BRG-20" [label="motivates_bqcl_dqc1_bridge"];
+  "TWR-6" -> "BRG-20" [label="connects_magic_to_catalysis"];
+  "BRG-20" -> "SOL-CATALYTIC" [label="proves_in_lean4"];
+  "SOL-CATALYTIC" -> "TWR-6" [label="proves_dqc1_3_and_t_bounds"];
+  "LIT-CABELLO33" -> "BRG-21" [label="sets_14_basis_3d_record"];
+  "BRG-05" -> "BRG-21" [label="refines_ray_ks_minimality"];
+  "BRG-21" -> "SOL-KS3D" [label="proves_in_lean4"];
+  "SOL-KS3D" -> "TWR-5" [label="verified_sound_tree_and_sos"];
+  "LIT-KH-FR" -> "BRG-22" [label="poses_noncohom_and_visibility"];
+  "TWR-2" -> "BRG-22" [label="connects_ovoid_nogo"];
+  "BRG-22" -> "SOL-FREMBS-VIS" [label="proves_in_lean4"];
+  "SOL-FREMBS-VIS" -> "PRB-10" [label="shatters_1_5_visibility_wall"];
+  "SOL-QUARTIC" -> "TWR-5" [label="verified_zero_mathlib_lean4"];
+  "SOL-FREMBS-VIS" -> "TWR-5" [label="verified_zero_mathlib_lean4"];
 }

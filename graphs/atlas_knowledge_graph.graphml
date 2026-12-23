@@ -3,7 +3,7 @@
   <key id="d0" for="node" attr.name="type" attr.type="string"/>
   <key id="d1" for="node" attr.name="label" attr.type="string"/>
   <key id="d2" for="edge" attr.name="relation" attr.type="string"/>
-  <graph id="PauliContextualityAtlasV4" edgedefault="directed">
+  <graph id="PauliContextualityAtlasV5" edgedefault="directed">
     <node id="DOM-SYMP"><data key="d0">domain</data><data key="d1">Symplectic Geometry &amp; Doilies</data></node>
     <node id="DOM-SPEC"><data key="d0">domain</data><data key="d1">Spectral &amp; Hoggar Bounds</data></node>
     <node id="DOM-COHO"><data key="d0">domain</data><data key="d1">Cohomology, Hypergrams &amp; Parity Circuits</data></node>
@@ -24,7 +24,7 @@
     <node id="TWR-5"><data key="d0">tower</data><data key="d1">Tower V: 7-Level Formal Assurance Hierarchy</data></node>
     <node id="TWR-6"><data key="d0">tower</data><data key="d1">Tower VI: Physical &amp; QEC/QSS Resources</data></node>
     <node id="BRG-01"><data key="d0">bridge</data><data key="d1">Bridge 1: Hypergrams &lt;-&gt; H^1 &lt;-&gt; Parity Circuits</data></node>
-    <node id="BRG-02"><data key="d0">bridge</data><data key="d1">Bridge 2: Kramers-28 &lt;-&gt; E'=252 &lt;-&gt; Q-(9,2)</data></node>
+    <node id="BRG-02"><data key="d0">bridge</data><data key="d1">Bridge 2: Kramers-28 &lt;-&gt; E&#x27;=252 &lt;-&gt; Q-(9,2)</data></node>
     <node id="BRG-03"><data key="d0">bridge</data><data key="d1">Bridge 3: Complement V(L_9Q) = V(W) - V(M)</data></node>
     <node id="BRG-04"><data key="d0">bridge</data><data key="d1">Bridge 4: D_4 Triality Ovoids &lt;-&gt; 960 Spreads</data></node>
     <node id="BRG-05"><data key="d0">bridge</data><data key="d1">Bridge 5: Pauli Degree &lt;-&gt; Ray-KS Pools</data></node>
@@ -45,7 +45,7 @@
     <node id="SOL-THM24"><data key="d0">solved</data><data key="d1">SOLVED: PG(N-1,2) Rigidity No-Go (4.75M gap)</data></node>
     <node id="SOL-THM26A"><data key="d0">solved</data><data key="d1">SOLVED: Octad of 8 Troilies Exact 308</data></node>
     <node id="SOL-THM27"><data key="d0">solved</data><data key="d1">SOLVED: 960-Ovoid AG(2,3) &amp; Zero-Two Gap</data></node>
-    <node id="SOL-THM28"><data key="d0">solved</data><data key="d1">SOLVED: d(E')=252 &amp; 130,560-Nonad 1365 Barrier</data></node>
+    <node id="SOL-THM28"><data key="d0">solved</data><data key="d1">SOLVED: d(E&#x27;)=252 &amp; 130,560-Nonad 1365 Barrier</data></node>
     <node id="SOL-THM29"><data key="d0">solved</data><data key="d1">SOLVED: Quasi-Quadrics Exact 55,107,123,127</data></node>
     <node id="SOL-THM30"><data key="d0">solved</data><data key="d1">SOLVED: Kramers-28 &amp; 42/42 Q-(7,2) Orbits</data></node>
     <node id="SOL-QCB06"><data key="d0">solved</data><data key="d1">SOLVED: All-N Doily Cohomology &amp; {10,12} Gap</data></node>
@@ -96,6 +96,18 @@
     <node id="SOL-SKEWH2"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 28): PRB-06 d(W\H_skew)=24 (24 Grids) &amp; 3x 35,847-Line 6Q=0</data></node>
     <node id="SOL-CUBIC-AB2"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 29): Tangent-Cubic Tr(AB^2) W(7,2)\Q-&gt;=1,184 &amp; Q+(9,2)\Q8&gt;=5,075</data></node>
     <node id="SOL-STEANE7"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 30): Steane [[7,1,3]] Real-Solid (63 pts, 651 lines, 35 cuts)</data></node>
+    <node id="LIT-CATALYTIC"><data key="d0">origin</data><data key="d1">Buhrman-Kim-Son-Agarwala Catalytic Space/Magic (2025-26)</data></node>
+    <node id="LIT-CABELLO33"><data key="d0">origin</data><data key="d1">Cabello (PRL 2025) 33/14 KS &amp; Hoffman-Singleton SOS</data></node>
+    <node id="BRG-18"><data key="d0">bridge</data><data key="d1">BRG-18: Quartic-Variance &lt;-&gt; Section-Square Master Cancellation</data></node>
+    <node id="BRG-19"><data key="d0">bridge</data><data key="d1">BRG-19: All-N Hoggar (N=3) &amp; Pauli-Flat (N=4) Uniqueness</data></node>
+    <node id="BRG-20"><data key="d0">bridge</data><data key="d1">BRG-20: Quantum Catalytic Space (BQCL &lt;= DQC1) &lt;-&gt; Contextuality</data></node>
+    <node id="BRG-21"><data key="d0">bridge</data><data key="d1">BRG-21: 3D KS Minimality (Cabello/CK-31) &lt;-&gt; Rank-3 PSD SOS</data></node>
+    <node id="BRG-22"><data key="d0">bridge</data><data key="d1">BRG-22: Frembs 192-Ovoid Collapse &lt;-&gt; Visibility Wall 3/5-&gt;7/17</data></node>
+    <node id="SOL-QUARTIC"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 31): Quartic-Variance, Section-Square &amp; Magic-17</data></node>
+    <node id="SOL-HOGGAR-UNIQ"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 32): All-N Hoggar/Psi16 Uniqueness &amp; GL(N,2) V(N)</data></node>
+    <node id="SOL-CATALYTIC"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 33): 1+1 Clifford vs 1+2 Break, T-Count &amp; DQC1=3</data></node>
+    <node id="SOL-KS3D"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 34): Cabello-13 Core, CK-31 Tree &amp; HS Rank-3 SOS</data></node>
+    <node id="SOL-FREMBS-VIS"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 35): Frembs 192-Ovoid, N=3 Planes &amp; Visibility 7/17</data></node>
     <edge id="e0" source="ORG-SANIGA" target="TWR-2"><data key="d2">originated</data></edge>
     <edge id="e1" source="ORG-SANIGA" target="TWR-3"><data key="d2">originated</data></edge>
     <edge id="e2" source="ORG-JONAH" target="TWR-1"><data key="d2">spectral_floor</data></edge>
@@ -218,5 +230,27 @@
     <edge id="e119" source="SOL-CUBIC-AB2" target="PRB-12"><data key="d2">lifts_w72_elliptic_comp_to_1184</data></edge>
     <edge id="e120" source="SOL-STEANE7" target="BRG-07"><data key="d2">completes_35_and_47_qss_hierarchy</data></edge>
     <edge id="e121" source="SOL-SKEWH2" target="TWR-5"><data key="d2">verified_zero_axiom_lean4</data></edge>
+    <edge id="e122" source="ORG-JONAH" target="BRG-18"><data key="d2">section_square_unification</data></edge>
+    <edge id="e123" source="TWR-4" target="BRG-18"><data key="d2">lifts_to_quartic_moment</data></edge>
+    <edge id="e124" source="BRG-18" target="SOL-QUARTIC"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e125" source="SOL-QUARTIC" target="PRB-02"><data key="d2">lifts_w7_w9_and_magic17</data></edge>
+    <edge id="e126" source="TWR-4" target="BRG-19"><data key="d2">uniqueness_of_flat_states</data></edge>
+    <edge id="e127" source="BRG-19" target="SOL-HOGGAR-UNIQ"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e128" source="SOL-HOGGAR-UNIQ" target="PRB-05"><data key="d2">uniqueness_N3_N4_only</data></edge>
+    <edge id="e129" source="SOL-HOGGAR-UNIQ" target="TWR-1"><data key="d2">certifies_gl_formula_and_domino</data></edge>
+    <edge id="e130" source="LIT-CATALYTIC" target="BRG-20"><data key="d2">motivates_bqcl_dqc1_bridge</data></edge>
+    <edge id="e131" source="TWR-6" target="BRG-20"><data key="d2">connects_magic_to_catalysis</data></edge>
+    <edge id="e132" source="BRG-20" target="SOL-CATALYTIC"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e133" source="SOL-CATALYTIC" target="TWR-6"><data key="d2">proves_dqc1_3_and_t_bounds</data></edge>
+    <edge id="e134" source="LIT-CABELLO33" target="BRG-21"><data key="d2">sets_14_basis_3d_record</data></edge>
+    <edge id="e135" source="BRG-05" target="BRG-21"><data key="d2">refines_ray_ks_minimality</data></edge>
+    <edge id="e136" source="BRG-21" target="SOL-KS3D"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e137" source="SOL-KS3D" target="TWR-5"><data key="d2">verified_sound_tree_and_sos</data></edge>
+    <edge id="e138" source="LIT-KH-FR" target="BRG-22"><data key="d2">poses_noncohom_and_visibility</data></edge>
+    <edge id="e139" source="TWR-2" target="BRG-22"><data key="d2">connects_ovoid_nogo</data></edge>
+    <edge id="e140" source="BRG-22" target="SOL-FREMBS-VIS"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e141" source="SOL-FREMBS-VIS" target="PRB-10"><data key="d2">shatters_1_5_visibility_wall</data></edge>
+    <edge id="e142" source="SOL-QUARTIC" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
+    <edge id="e143" source="SOL-FREMBS-VIS" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
   </graph>
 </graphml>

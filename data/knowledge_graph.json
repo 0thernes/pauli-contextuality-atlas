@@ -1,7 +1,7 @@
 {
-  "schema_version": "4.0.0",
-  "title": "Pauli Contextuality Atlas \u2014 Interconnected Knowledge Graph (v2.0.0: 74 Nodes, 86 Edges)",
-  "generated_utc": "2026-12-23T02:00:00Z",
+  "schema_version": "5.0.0",
+  "title": "Pauli Contextuality Atlas \u2014 Interconnected Knowledge Graph (v5.0.0: 104 Nodes, 144 Edges)",
+  "generated_utc": "2026-12-23T16:45:00Z",
   "nodes": [
     {
       "id": "DOM-SYMP",
@@ -462,6 +462,66 @@
       "id": "SOL-STEANE7",
       "type": "solved",
       "label": "SOLVED (Lean Thm 30): Steane [[7,1,3]] Real-Solid (63 pts, 651 lines, 35 cuts)"
+    },
+    {
+      "id": "LIT-CATALYTIC",
+      "type": "origin",
+      "label": "Buhrman-Kim-Son-Agarwala Catalytic Space/Magic (2025-26)"
+    },
+    {
+      "id": "LIT-CABELLO33",
+      "type": "origin",
+      "label": "Cabello (PRL 2025) 33/14 KS & Hoffman-Singleton SOS"
+    },
+    {
+      "id": "BRG-18",
+      "type": "bridge",
+      "label": "BRG-18: Quartic-Variance <-> Section-Square Master Cancellation"
+    },
+    {
+      "id": "BRG-19",
+      "type": "bridge",
+      "label": "BRG-19: All-N Hoggar (N=3) & Pauli-Flat (N=4) Uniqueness"
+    },
+    {
+      "id": "BRG-20",
+      "type": "bridge",
+      "label": "BRG-20: Quantum Catalytic Space (BQCL <= DQC1) <-> Contextuality"
+    },
+    {
+      "id": "BRG-21",
+      "type": "bridge",
+      "label": "BRG-21: 3D KS Minimality (Cabello/CK-31) <-> Rank-3 PSD SOS"
+    },
+    {
+      "id": "BRG-22",
+      "type": "bridge",
+      "label": "BRG-22: Frembs 192-Ovoid Collapse <-> Visibility Wall 3/5->7/17"
+    },
+    {
+      "id": "SOL-QUARTIC",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 31): Quartic-Variance, Section-Square & Magic-17"
+    },
+    {
+      "id": "SOL-HOGGAR-UNIQ",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 32): All-N Hoggar/Psi16 Uniqueness & GL(N,2) V(N)"
+    },
+    {
+      "id": "SOL-CATALYTIC",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 33): 1+1 Clifford vs 1+2 Break, T-Count & DQC1=3"
+    },
+    {
+      "id": "SOL-KS3D",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 34): Cabello-13 Core, CK-31 Tree & HS Rank-3 SOS"
+    },
+    {
+      "id": "SOL-FREMBS-VIS",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 35): Frembs 192-Ovoid, N=3 Planes & Visibility 7/17"
     }
   ],
   "edges": [
@@ -1074,6 +1134,116 @@
       "source": "SOL-SKEWH2",
       "target": "TWR-5",
       "relation": "verified_zero_axiom_lean4"
+    },
+    {
+      "source": "ORG-JONAH",
+      "target": "BRG-18",
+      "relation": "section_square_unification"
+    },
+    {
+      "source": "TWR-4",
+      "target": "BRG-18",
+      "relation": "lifts_to_quartic_moment"
+    },
+    {
+      "source": "BRG-18",
+      "target": "SOL-QUARTIC",
+      "relation": "proves_in_lean4"
+    },
+    {
+      "source": "SOL-QUARTIC",
+      "target": "PRB-02",
+      "relation": "lifts_w7_w9_and_magic17"
+    },
+    {
+      "source": "TWR-4",
+      "target": "BRG-19",
+      "relation": "uniqueness_of_flat_states"
+    },
+    {
+      "source": "BRG-19",
+      "target": "SOL-HOGGAR-UNIQ",
+      "relation": "proves_in_lean4"
+    },
+    {
+      "source": "SOL-HOGGAR-UNIQ",
+      "target": "PRB-05",
+      "relation": "uniqueness_N3_N4_only"
+    },
+    {
+      "source": "SOL-HOGGAR-UNIQ",
+      "target": "TWR-1",
+      "relation": "certifies_gl_formula_and_domino"
+    },
+    {
+      "source": "LIT-CATALYTIC",
+      "target": "BRG-20",
+      "relation": "motivates_bqcl_dqc1_bridge"
+    },
+    {
+      "source": "TWR-6",
+      "target": "BRG-20",
+      "relation": "connects_magic_to_catalysis"
+    },
+    {
+      "source": "BRG-20",
+      "target": "SOL-CATALYTIC",
+      "relation": "proves_in_lean4"
+    },
+    {
+      "source": "SOL-CATALYTIC",
+      "target": "TWR-6",
+      "relation": "proves_dqc1_3_and_t_bounds"
+    },
+    {
+      "source": "LIT-CABELLO33",
+      "target": "BRG-21",
+      "relation": "sets_14_basis_3d_record"
+    },
+    {
+      "source": "BRG-05",
+      "target": "BRG-21",
+      "relation": "refines_ray_ks_minimality"
+    },
+    {
+      "source": "BRG-21",
+      "target": "SOL-KS3D",
+      "relation": "proves_in_lean4"
+    },
+    {
+      "source": "SOL-KS3D",
+      "target": "TWR-5",
+      "relation": "verified_sound_tree_and_sos"
+    },
+    {
+      "source": "LIT-KH-FR",
+      "target": "BRG-22",
+      "relation": "poses_noncohom_and_visibility"
+    },
+    {
+      "source": "TWR-2",
+      "target": "BRG-22",
+      "relation": "connects_ovoid_nogo"
+    },
+    {
+      "source": "BRG-22",
+      "target": "SOL-FREMBS-VIS",
+      "relation": "proves_in_lean4"
+    },
+    {
+      "source": "SOL-FREMBS-VIS",
+      "target": "PRB-10",
+      "relation": "shatters_1_5_visibility_wall"
+    },
+    {
+      "source": "SOL-QUARTIC",
+      "target": "TWR-5",
+      "relation": "verified_zero_mathlib_lean4"
+    },
+    {
+      "source": "SOL-FREMBS-VIS",
+      "target": "TWR-5",
+      "relation": "verified_zero_mathlib_lean4"
     }
   ]
 }

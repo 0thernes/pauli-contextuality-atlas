@@ -4,9 +4,9 @@
 import Solution
 
 /-!
-# Axiom Audit (`VerifyAxioms.lean`, v4.0.0 — 30 Machine-Checked Theorems)
+# Axiom Audit (`VerifyAxioms.lean`, v5.0.0 — 38 Machine-Checked Theorems)
 
-Prints exact kernel axioms for all thirty exported theorems in `Solution.lean`.
+Prints exact kernel axioms for all thirty-eight exported theorems in `Solution.lean`.
 Expected output: strictly within Lean's standard axioms `[propext, Classical.choice, Quot.sound]`
 (ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`).
 -/
@@ -41,3 +41,11 @@ Expected output: strictly within Lean's standard axioms `[propext, Classical.cho
 #print axioms PauliContextualityAtlas.Solution.solve_skew_hexagon_dichotomy_and_6q_collapse
 #print axioms PauliContextualityAtlas.Solution.solve_cubic_kramers_quadric_complement_bounds
 #print axioms PauliContextualityAtlas.Solution.solve_steane_713_real_solid_3plus4_bridge
+#print axioms PauliContextualityAtlas.Solution.solve_quartic_variance_and_section_square
+#print axioms PauliContextualityAtlas.Solution.solve_hoggar_pauli_flat_and_gl_witness
+#print axioms PauliContextualityAtlas.Solution.solve_quantum_catalytic_space_bridge
+#print axioms PauliContextualityAtlas.Solution.solve_kochen_specker_3d_minimality
+#print axioms PauliContextualityAtlas.Solution.solve_frembs_noncohomological_and_visibility
+#print axioms PauliContextualityAtlas.Solution.solve_quartic_moment_hoggar
+#print axioms PauliContextualityAtlas.Solution.solve_frembs_frame_functions
+#print axioms PauliContextualityAtlas.Solution.solve_ePrime_252_met_sdp

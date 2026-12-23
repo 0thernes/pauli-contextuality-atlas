@@ -601,6 +601,56 @@
       "venue": "Sci. Rep. / arXiv",
       "identifier": "arXiv:1905.08863",
       "peer_reviewed": true
+    },
+    {
+      "id": "LIT-51",
+      "origin": "ORG-FOUNDATIONS",
+      "year": 2025,
+      "authors": "H. Buhrman, M. Folkertsma, I. Mertz, F. Speelman, S. Strelchuk, S. Subramanian, Q. Tupker",
+      "title": "Quantum Catalytic Space",
+      "venue": "arXiv / TQC 2025",
+      "identifier": "arXiv:2506.16324",
+      "peer_reviewed": false
+    },
+    {
+      "id": "LIT-52",
+      "origin": "ORG-FOUNDATIONS",
+      "year": 2025,
+      "authors": "A. Cabello",
+      "title": "The Simplest Kochen-Specker Set",
+      "venue": "Phys. Rev. Lett. 135, 190203",
+      "identifier": "arXiv:2508.07335",
+      "peer_reviewed": true
+    },
+    {
+      "id": "LIT-53",
+      "origin": "ORG-FOUNDATIONS",
+      "year": 2026,
+      "authors": "I. H. Kim",
+      "title": "Catalytic z-rotations in constant T-depth",
+      "venue": "Quantum / arXiv",
+      "identifier": "arXiv:2506.15147",
+      "peer_reviewed": true
+    },
+    {
+      "id": "LIT-54",
+      "origin": "ORG-FOUNDATIONS",
+      "year": 2026,
+      "authors": "J. Son, R. Ganardi, S. Minagawa, F. Buscemi, S. H. Lie, N. H. Y. Ng",
+      "title": "Catalytic Channels Are the Only Noise-Robust Catalytic Processes",
+      "venue": "Phys. Rev. Lett. 136, 050202",
+      "identifier": "doi:10.1103/PhysRevLett.136.050202",
+      "peer_reviewed": true
+    },
+    {
+      "id": "LIT-55",
+      "origin": "ORG-FOUNDATIONS",
+      "year": 2026,
+      "authors": "A. Agarwala, Y. Alekseev, A. Vinciguerra",
+      "title": "Linear Matroid Intersection is in Catalytic Logspace",
+      "venue": "ITCS 2026",
+      "identifier": "ITCS 2026 (LIPIcs)",
+      "peer_reviewed": true
     }
   ],
   "othernes_repositories": [

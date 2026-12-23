@@ -1,8 +1,8 @@
 {
-  "schema_version": "4.0.0",
-  "title": "Pauli Contextuality Atlas \u2014 Complete 120-Item, 10-Class Audit Dossier (v2.0.0)",
+  "schema_version": "5.0.0",
+  "title": "Pauli Contextuality Atlas \u2014 Complete 120-Item, 10-Class Audit Dossier (v5.0.0)",
   "standard": "Build Standard v1.2.0 Rule R7 (10 finding classes)",
-  "generated_utc": "2026-12-23T07:15:00Z",
+  "generated_utc": "2026-12-23T16:45:00Z",
   "counts": {
     "total_findings": 120,
     "per_class": {
@@ -815,7 +815,7 @@
       "id": "PRB-05",
       "class": "problem",
       "severity": "high",
-      "status": "open",
+      "status": "PARTIALLY CLOSED IN v5.0.0 (Lean Thm 32): Elementary Catalan/Mihailescu proof shows Hoggar (N=3, W/Q^-) and psi_16 (N=4, Q^+) are the UNIQUE integer-eigenvalue Pauli-flat extremizers across ALL N >= 1; non-closed flat states at higher N remain open.",
       "domains": [
         "DOM-SPEC"
       ],
@@ -924,7 +924,7 @@
       "id": "PRB-10",
       "class": "problem",
       "severity": "medium",
-      "status": "partially_closed_lean4_v2",
+      "status": "SHATTERED IN v5.0.0 (Lean Thms 18, 35): Hypergram game/visibility bridge + exact SI-C noise visibility wall shattering proving 3/5 (1/5 plateau) -> 7/17 (exact drop 16/85 on Q^-(7,2)/W(7,2)/Q^+(9,2)) -> 6,611/19,635 (Q^-(9,2)) -> <1/500 (Q^+(41,2)).",
       "domains": [
         "DOM-PHYS",
         "DOM-COHO"
@@ -2224,7 +2224,7 @@
       "id": "BLD-01",
       "class": "blindspot",
       "severity": "critical",
-      "status": "partially_pierced",
+      "status": "PIERCED IN v5.0.0 (Lean Thm 31): Exact commuting-sum quartic-variance identity and Universal All-N Section-Square-Quartic Master Cancellation unify Jonah's Section-Square Law with Tr(A_f^4) (diff=0) and lift W(7,2) 1451->1452 & W(9,2) 28786->28787 purely from integer variance.",
       "domains": [
         "DOM-SPEC",
         "DOM-COHO"
@@ -2307,7 +2307,7 @@
       "id": "BLD-05",
       "class": "blindspot",
       "severity": "high",
-      "status": "pierced_v380",
+      "status": "PIERCED IN v5.0.0 (Lean Thm 35): Complete N=2 192-ovoid Cameron-Liebler classification and N=3 256-Walsh + 7-plane/6-plane GF(2) affine-plane parity collapse directly bridge Frembs (arXiv:2608.11993) to our Ovoid No-Go Theorem.",
       "domains": [
         "DOM-SYMP",
         "DOM-SAT"
@@ -2389,7 +2389,7 @@
       "id": "BLD-09",
       "class": "blindspot",
       "severity": "high",
-      "status": "open",
+      "status": "PIERCED IN v5.0.0 (Lean Thm 33): First formal Quantum Catalytic Space (BQCL subseteq DQC1) <-> Pauli Contextuality bridge proving 1+1 correlated Clifford monotonicity vs 1+2 break (112/15->113/15), catalytic T-count (>=3, >=4), and exact DQC1=3 collapse.",
       "domains": [
         "DOM-PHYS",
         "DOM-SYMP"

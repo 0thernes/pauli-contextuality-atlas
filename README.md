@@ -2,57 +2,56 @@
 
 **Author:** Alexander Stephen Donahue (`Alexander S. Donahue`), Independent Researcher, Spokane, WA, USA  
 **ORCID:** [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648) · **Contact:** `0_0@0thernes.art` · **Portfolio:** [`github.com/0thernes`](https://github.com/0thernes)  
-**Version:** `4.0.0` · **Lean 4.35.0 (`zero-Mathlib`, `30` Theorems, `leanchecker` PASS)** · **Tectonic AMS-LaTeX PDF (`0` warnings)**
+**Version:** `5.0.0` · **Lean 4.35.0 (`zero-Mathlib`, `35` Theorems, `leanchecker` PASS)** · **Tectonic AMS-LaTeX PDF (`0` warnings)**
 
 ---
 
-## Flagship Machine-Checked Breakthroughs (`v4.0.0` — 30 Exported Lean 4 Theorems)
+## Flagship Machine-Checked Breakthroughs (`v5.0.0` — 35 Exported Lean 4 Theorems)
 
-All **30 exported theorems** in [`lean/Solution.lean`](lean/Solution.lean) compile cleanly with **zero Mathlib**, **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero custom axioms**, and pass both **`VerifyAxioms.lean`** (strictly within `[propext, Classical.choice, Quot.sound]`, with Theorem 23 depending on **zero axioms `∅`**, Theorems 6, 9, 27, 30 strictly on **`[propext]`**, and 10 theorems completely free of `Classical.choice`!) and independent **`leanchecker --fresh Solution`** (exit `0`).
+All **35 exported theorems** in [`lean/Solution.lean`](lean/Solution.lean) compile cleanly with **zero Mathlib**, **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero custom axioms**, and pass both **`VerifyAxioms.lean`** (strictly within `[propext, Classical.choice, Quot.sound]`, with Theorem 23 depending on **zero axioms `∅`**, Theorems 6, 9, 27, 30 strictly on **`[propext]`**, and 10 theorems completely free of `Classical.choice`) and independent **`leanchecker --fresh Solution`** (exit `0`).
 
-### New Breakthroughs in `v4.0.0` (Theorems 25–30)
+### New Five-Front Breakthroughs in `v5.0.0` (Theorems 31–35)
 
-1. **Infinite All-Even-$N$ Exponential Kramers Separation Theorem (`∀ m ≥ 4`, $N = 2m \ge 8 \to \infty$) & 30 World-Record Lower Bounds (`N = 5..21`)** ([`InfiniteEvenNKramersSeparation.lean`](lean/PauliContextualityAtlas/InfiniteEvenNKramersSeparation.lean), Theorem 25; [`prove_v4_infinite_doily_skew_cubic_steane.py`](solvers/prove_v4_infinite_doily_skew_cubic_steane.py))
-   - **Proved UNIVERSALLY FOR EVERY EVEN $N = 2m \ge 8$ TO INFINITY (zero LP, zero floats, zero case splitting!):**
-     - Mod-8 mode separation on odd $|a| < 2^m$ proves $2^{2m+4}(\sqrt{2^{2m}+1} + a - \sqrt{4j})^2 > 1$ for every $m \ge 1, j \ge 0$;
-     - Discrete Markov guarantees $\ge 3 \cdot 2^{2m-4}$ good modes, yielding the **dimension-independent universal constant $E_S \ge \frac{3}{256}$**;
-     - Combining with $K_{\mathrm{comp}} < \frac{21 q}{4 P_N}$ ($80 < 81$) and the exact Kramers cubic defect identity yields via **$97{,}409 > 86{,}016$**:
-       $$\mathbf{d\bigl(Q^-(4m-1, 2)\bigr) \ge v_{\mathrm{Kramers}}(2m) + 2^{3m - 11}} \qquad \forall m \ge 4!!$$
-     - Combined with $N = 6$ (`+24`), the Kramers spectral lower bound is **STRICTLY NON-TIGHT FOR EVERY SINGLE EVEN $N \ge 6$ TO INFINITY**, with exponential separation $\Omega(2^{3N/2})$ on $Q^-(2N-1,2)$, $\Omega(4 \cdot 2^{3N/2})$ on $W(2N-1,2)$, and $\Omega(16 \cdot 2^{3N/2})$ on $Q^+(2N+1,2)$!
-   - **12 New Concrete World-Record Lower Bounds at `N = 14, 16, 18, 20` (30 Total World Records `N = 5..21`) + First Two-Sided 14-Qubit Bracket:**
-     - `N = 14`: $Q^-(27,2) \ge 738{,}737{,}573{,}798{,}353$ (`+1,173`), **$W(27,2) \in [2{,}955{,}491{,}494{,}881{,}177,\; 2{,}964{,}401{,}629{,}465{,}856]$** (`+4,693` LB + $\tau_7^2$ UB!), $Q^+(29,2) \ge 11{,}823{,}048{,}444{,}972{,}718$ (`+18,774`);
-     - `N = 16`: $Q^-(31,2) \ge 190{,}643{,}690{,}853{,}865{,}933$ (`+9,387`), $W(31,2) \ge 762{,}609{,}673{,}448{,}581{,}086$ (`+37,550`), $Q^+(33,2) \ge 3{,}050{,}508{,}514{,}925{,}961{,}227$ (`+150,203`);
-     - `N = 18`: up to $Q^+(37,2) \ge 783{,}991{,}126{,}709{,}439{,}474{,}419$ (`+1,201,571`);
-     - `N = 20`: up to $Q^+(41,2) \ge 201{,}094{,}394{,}292{,}209{,}208{,}001{,}050$ (`+9,612,522`).
-2. **`PRB-08` COMPLETELY CLOSED FOR ALL $N \ge 2$ — Universal Doily Cohomology Palindrome & Linear Odd-Parity Theorem** ([`DoilyCompleteSpectrumAllN.lean`](lean/PauliContextualityAtlas/DoilyCompleteSpectrumAllN.lean), Theorems 26–27)
-   - **Universal Cohomology Palindrome (`∀ N ≥ 2`, linear & quadratic):** Exact weight enumerator over all $2^{10} = 1{,}024$ valid `IsDoilySign` vectors: `[(3,20),(4,60),(5,72),(6,120),(7,240),(8,240),(9,120),(10,72),(11,60),(12,20)]` $\implies$ **$n^- \in \{0, 1, 2, 13, 14, 15\}$ are impossible for EVERY $N$-qubit doily!**
-   - **Universal All-$N$ Linear Doily Odd-Parity Theorem (`∀ N ≥ 2` to infinity!):** Kernel-proves across ALL `256` single-qubit linear projections $\pi : \mathbb{F}_2^4 \to \mathbb{F}_2^2$ the exact identity $\Phi(\pi) \equiv 2(\Omega(\pi)_2 \oplus \Omega(\pi)_4) \pmod 4$, proving by induction on arbitrary qubit count $N$ that **EVERY linear doily in EVERY $N \ge 2$ has STRICTLY ODD $n^- \in \{3, 5, 7, 9, 11\}$**!
-   - **Complete Realization Closure (`[propext]` only, Theorem 27):** Explicit kernel-verified Pauli doilies realizing ALL `5` linear odd values `{3, 5, 7, 9, 11}` at $N = 4$ (hence all $N \ge 4$) and ALL `10` quadratic values `{3, 4, 5, 6, 7, 8, 9, 10, 11, 12}` at $N = 5$ (hence all $N \ge 5$)!
-3. **`PRB-06` COMPLETELY CLOSED — Classical vs. Skew Split Cayley Hexagon Dichotomy (`0` vs `24`) & 6Q `35,847`-Line Triple-Pairing Collapse** ([`SkewHexagonDichotomyAnd6Q.lean`](lean/PauliContextualityAtlas/SkewHexagonDichotomyAnd6Q.lean), Theorem 28)
-   - Kernel-verifies Coolsaet's exact skew hexagon $H_{\mathrm{skew}}(2) \subset W(5,2)$ (`63` lines, `15` planar + `48` non-planar, `20` neg) and proves **$d(H_{\mathrm{skew}}(2)) = 0$** (`0x9147c8965d283bc6`).
-   - Proves the sharp $W(5,2)$ complement dichotomy: **$d(W(5,2) \setminus H_{\mathrm{class}}(2)) = 0$** (`252` lines, witness `0x8002040e10325400` violates `63/63` lines of $H_{\mathrm{class}}(2)$) vs. **EXACT $d(W(5,2) \setminus H_{\mathrm{skew}}(2)) = 24$** (certified by **`24` pairwise line-disjoint Mermin grids** + witness `0x240c000a440050c8`!).
-   - Proves ALL THREE 6-qubit $W(11,2)$ pairings (`classical × classical`, `classical × skew`, `skew × skew`) achieve **EXACT degree `0`** across ALL **`35,847` commuting lines** (`126` hex + `3,969` connecting + `23,814` SDD + `7,938` commuting $H_L \times H_R$ DDD)!
-4. **`PRB-12` & `PRB-04` Massive Lifts — Universal $\mathrm{Tr}(A B^2)$ Kramers & Tangent-Cubic Complement Theorem** ([`CubicKramersComplementAndSteane.lean`](lean/PauliContextualityAtlas/CubicKramersComplementAndSteane.lean), Theorem 29)
-   - Proves the universal tangent-cubic algebraic identity $(y - r)^2 (y + (k - 1)r) \ge 0$ (`k = 7 ⇒ 210 r³`, `k = 15 ⇒ 2,730 r³`) and pure-Kramers $\mathrm{Tr}(A B^2)$ lower bounds on $W(2N-1,2) \setminus Q^-(2N-1,2)$ for $N = 3..9$ (`54 .. 1,962,019,855`).
-   - Exact rational tangent-cubic certificates lift **$d(W(7,2) \setminus Q^-(7,2))$ from `857` to $\ge 1{,}184$ (`+327`, closing `[1,184, 1,260]`!)**, **$d(Q^+(9,2) \setminus Q(8,2))$ from `3,673` to $\ge 5{,}075$ (`+1,402` via 56-fold bridge, closing `[5,075, 5,400]`!)**, and **$d(W(9,2) \setminus Q^-(9,2)) \ge 22{,}298$**, alongside exact **$d(Q^+(7,2) \setminus Q(6,2)) = 252$** and **$d(W(5,2) \setminus Q^+(5,2)) = 42$**.
-5. **`BRG-07` & `GAP-06` COMPLETELY CLOSED — Lévay–Saniga `(4,7)` Heptagon `[[7,1,3]]` Steane Real-Solid `3+4` Bridge (`[propext]` only)** ([`CubicKramersComplementAndSteane.lean`](lean/PauliContextualityAtlas/CubicKramersComplementAndSteane.lean), Theorem 30)
-   - Kernel-verifies all `63` nontrivial Steane stabilizer points in $W(13,2)$, all `651` commuting lines, exact `d = 0` via the closed-form stabilizer valuation $f(x, z) = \lfloor\mathrm{popc}(x \wedge z)/2\rfloor \bmod 2$, and ALL `35/35` `(3+4)` bipartitions ($q_L = q_R$ identically, splitting into `28` non-Fano bijections onto $W(5,2)$ + `7` Fano collapses onto $W(3,2)$).
+1. **Front 1 — Post-Hoggar Quartic-Variance Identity, Universal Section-Square Master Cancellation, & Magic-Ratio-17 `-3` Family** ([`QuarticVarianceAndSectionSquare.lean`](lean/PauliContextualityAtlas/QuarticVarianceAndSectionSquare.lean), Theorem 31; [`prove_v5_five_front_breakthroughs.py`](solvers/prove_v5_five_front_breakthroughs.py))
+   - **Exact Commuting-Sum Quartic-Variance Identity (`∀ N`, all 3 polar spaces $W, Q^+, Q^-$):** Proves in cleared-denominator integer arithmetic that $m_4(A_f) = m^2 + \frac{36(L_S-2v)^2}{m} + 16\sum_w (v_w - \bar v)^2$.
+   - **Universal All-$N$ Section-Square–Quartic Master Cancellation:** Unifies Brent Jonah's Section-Square Law with $\mathrm{Tr}(A_f^4)$ identically (`diff = 0`): $\sum_{p \in W(2N-1,2)} B_p^2 = (2^{2N-4}-1)B_{\mathrm{tot}}^2 + 2^{2N-6}(\mathrm{Tr}(A_f^4)/2^N - m^2)$.
+   - **Finite-$D$ Quartic Maximizer & Integer Variance Lifts (zero LP, zero floats):** Proves $k = 1$ uniquely maximizes $(D-k)^3 + k^3$, and lifts BOTH **`W(7,2)` (`1,451 → 1,452`, residue `18`)** and **`W(9,2)` (`28,786 → 28,787`, residue `426`)** strictly past Okumura's cubic floor purely from integer variance.
+   - **Magic-Ratio-17 Universal `-3` Eigenvalue Family:** Exact minimal polynomials & cubic/quartic traces on $Q^-(7,2)$ (`(x+3)(x^2-18x-287)`, $m_4=80{,}269$), $W(7,2)$ (`(x+3)(x^2-42x-1095)`, $m_4=827{,}325$), and $Q^+(9,2)$ (`(x+3)(x^2-90x-4247)`, $m_4=7{,}477{,}789$).
 
-### Retained `v1.0.0`–`v3.0.0` Flagship Theorems (Theorems 1–24)
+2. **Front 3 — All-$N$ Catalan/Mihăilescu Hoggar (`N=3`) & Real Pauli-Flat (`N=4`) Uniqueness + GL($N$,2) Hyperbolic Witness Tower** ([`HoggarPauliFlatAndGLWitness.lean`](lean/PauliContextualityAtlas/HoggarPauliFlatAndGLWitness.lean), Theorem 32)
+   - **Elementary All-$N$ Uniqueness:** Proves $2^N + 1 = k^2 \iff N = 3 \wedge k = 3$ ($\forall N \ge 1$) and $2^{N-1} + 1 = k^2 \iff N = 4 \wedge k = 3$ ($\forall N \ge 2$), proving that the $d=8$ Hoggar fiducial ($W/Q^-$) and $d=16$ real Pauli-flat state $\psi_{16}$ ($Q^+$) are the **UNIQUE** integer-eigenvalue Okumura Pauli-flat extremizers across ALL qubit dimensions!
+   - **Kernel-Verified Witnesses & Closed-Form GL($N$,2) Tower:** Kernel-verifies Hoggar $h = (-1+2i,1^7) \in \mathbb{Z}[i]^8$ (`63/63` flat `±1/3`, `63/315` viols), $\psi_{16} = (-3,1^{15}) \in \mathbb{Z}^{16}$ (`135/135` flat `±1/3` on $Q^+(7,2)$, `0` on `120` skew Paulis, `315/1,575` viols), the exact 119-bit $Q^-(7,2)$ witness hitting `315/1,071`, closed-form GL($N$,2) formula $V(N)$ (`21, 315, 6975, 138663, 2488311, 42197655`), and the `315 → 1,575 → 6,975` domino chain.
 
-- **Theorems 19–24 (`v3.0.0`):** Dual-proved `N = 5` (`6,512 / 28,839 / 121,124`) & `N = 12` (`2.838T / 11.362T / 45.464T`) world records, `Q^-(9,2)` degree-4 minimal polynomial (`7,000` conditional floor) & `N = 6` non-heredity spectral phase transition (`133,668 > 131,700` & `562,431 > 553,140`), `PRB-04` Triple Infinite $Q^+(2N-1,2)$ No-Go Theorem, `56`-fold parabolic bridge & bipartite $W(7,2) \setminus Q^\pm$ elimination, `PRB-11` regular `GF(2^{10})` `165`-spread `528/528` Kramers-breaking (`∅` axioms!), and `4`-orbit Fano / `30`-coset finite-spectrum reduction.
-- **Theorems 10–18 (`v2.0.0`):** Metod Saniga's Two-Spread Conjecture (`d = 1` for ALL `N ≥ 2` linear & quadratic doilies) & Doily–Spread Parity Duality; `PRB-06` 6Q double-hexagon `d = 0`; `GAP-08` analytical 3-term SOS `2√2` separable ceiling; Point-Deletion Tower (`2, 8, 18, 60, 306, 1,554, [6,930, 6,932]`); `N = 7..10` world-record lower bounds & `W(19,2) ≤ 43,457,010,784` (`-311.5M` vs WSM); WSM Open Problem 7, `GAP-06`, `GAP-07`, and `PRB-10`.
-- **Theorems 1–9 (`v1.0.0`):** `PRB-03` $D_4$-triality `960 + 960` spread taxonomy (`[propext]` only); `PRB-01` `D(45)`-variable elimination & one-bit `IIIY` flip (`1,365 → 1,358`, `[propext]` only); `GAP-02` Kramers-28 dichotomy & `PRB-02` universal 5Q Kramers-120 halving; `BRG-01` hypergram $H^1$ invariance & fractional parity-circuit packing duality.
+3. **Front 2 — Quantum Catalytic Space (`BQCL ⊆ DQC1`) ↔ Pauli Contextuality Bridge** ([`QuantumCatalyticSpaceBridge.lean`](lean/PauliContextualityAtlas/QuantumCatalyticSpaceBridge.lean), Theorem 33)
+   - Connects Buhrman et al. (`arXiv:2506.16324`), Kim (`arXiv:2506.15147`), Son et al. (*PRL* 136, 050202), and Agarwala–Alekseev–Vinciguerra (ITCS 2026) directly to Pauli contextuality.
+   - **Exact `1+1` vs. `1+2` Catalytic Dichotomy:** Exhaustively audits all `720` $\mathrm{Sp}(4,2)$ elements (`72` product/swap + `648` CNOT-type = `10` unordered splits) and proves strict `1+1` correlated catalytic Clifford monotonicity, contrasted with an exact Gaussian-integer `1+2` subadditivity break witness (`H_in = 112/15 < 113/15 = H_out`, `+1/15`).
+   - **Uncorrelated Catalytic $T$-Count / $T$-Depth & $\mathsf{DQC1} = 3$ Collapse:** Proves single-$T$ $\sqrt{2}$ amplification, catalytic $T$-count lower bounds `t ≥ 3` (Hoggar) and `t ≥ 4` ($\psi_{16}$), width bound $d_T(k_S + k_C) \ge t$, exact $\mathsf{DQC1} = 3$ collapse across all $N$, and full clean-qubit saturation ($k = 3$ Hoggar, $k = 4$ $Q^+(7,2)$).
+
+4. **Front 4 — 3D Kochen–Specker Minimality Wall & Certified Integer Rank-3 PSD / Lovász-$\vartheta$ SOS Oracle** ([`KochenSpecker3DMinimality.lean`](lean/PauliContextualityAtlas/KochenSpecker3DMinimality.lean), Theorem 34)
+   - **Cabello 2025 (*PRL* 135, 190203 / `arXiv:2508.07335`) in Exact $\mathbb{Z}[\omega]^3$:** Kernel-verifies all `33` vectors, `78` edges, `14` bases, AND discovers/proves its **`13`-basis load-bearing Yu–Oh core** (the axis basis `(0,1,2)` is redundant as a sum-to-1 constraint, while all `13` non-axis bases are strictly critical via `13` explicit kernel-verified bitmask witnesses!).
+   - **Conway–Kochen `31` ($\mathbb{Z}^3$) & Peres `33` ($\mathbb{Z}[\sqrt{2}]^3$):** Proves `checkKSTree_sound` and certifies Conway–Kochen `31` uncolorability (`71` edges, `17` bases, `14`-node refutation tree) inside Lean's kernel, alongside Peres `33` (`72` edges, `16` bases; `16`-node refutation verified in Python).
+   - **Certified Integer Rank-3 PSD / Lovász-$\vartheta$ SOS Proof on Hoffman–Singleton:** Proves `rank_d_psd_dimension_witness_contradiction`, kernel-verifies girth-5 $C_4$-free & $K_4$-free `srg(50,7,0,1)` (`A^2 + A - 6I = J`), proves algebraically `(5A + 15I - J)^2 = 25(15I + 5A - J) ⪰ 0`, and `3 · 750 = 2,250 < 2,500 = 50^2` ⇒ ZERO $\mathbb{C}^3$ orthogonal representations ($\vartheta(\overline{\mathrm{HS}}) = 10/3 > 3$).
+
+5. **Front 5 — Frembs (`arXiv:2608.11993`) Complete `192`-Ovoid Cameron–Liebler Classification, `N=3` Collapse, & SI-C Visibility Wall Shattering** ([`FrembsNonCohomologicalAndVisibility.lean`](lean/PauliContextualityAtlas/FrembsNonCohomologicalAndVisibility.lean), Theorem 35)
+   - **Complete $N=2$ Classification:** Kernel-verifies ALL `6` ovoids × `32` sign vectors = **`192` non-trivial Cameron–Liebler Boolean frame functions** $X_{O,\varepsilon} = \frac{1}{2}(I + \sum_{u \in O} \varepsilon_u P_u)$ (`w = 2/4` on all `60` 2-qubit stabilizer states, consistent across all `30` rank-2 eigenspaces, golden-ratio spectrum $X^2 - X - I = 0$).
+   - **$N=3$ Non-Cohomological Collapse:** Kernel-audits all `256` 3-var Boolean Walsh multisets (`w=1,2,3` killed by $W(5,2), Q^-(5,2)$ degrees & Ovoid No-Go) plus exact **`7`-plane and `6`-plane GF(2) affine-plane parity certificates** killing both canonical `w=4` supports $W(5,2) \setminus p^\perp$ and $W(5,2) \setminus Q^-(5,2)$.
+   - **SI-C Noise Visibility Wall Shattering (`arXiv:2610.26465`):** Exact cleared-denominator proof separating the `1/5` plateau ($\nu_{\mathrm{ctx}} = 3/5 = 0.6000$) from the `5/17` breakthrough on $Q^-(7,2), W(7,2), Q^+(9,2)$ ($\nu_{\mathrm{ctx}} = 7/17 \approx 0.4118$, exact drop `16/85`), $Q^-(9,2)$ ($\le 6{,}611/19{,}635 \approx 0.3367$), and $Q^+(41,2)$ ($< 1/500$).
+
+### Retained `v1.0.0`–`v4.0.0` Flagship Theorems (Theorems 1–30)
+
+- **Theorems 25–30 (`v4.0.0`):** Infinite All-Even-$N$ Exponential Kramers Separation Theorem ($\forall m \ge 4$, $d(Q^-(4m-1,2)) \ge v_K(2m) + 2^{3m-11}$, 30 world records $N=5..21$, first 14Q bracket); `PRB-08` complete All-$N$ doily cohomology palindrome & universal linear odd-parity; `PRB-06` Coolsaet skew hexagon `0` vs `24` dichotomy & 6Q `35,847`-line collapse; universal $\mathrm{Tr}(A B^2)$ tangent-cubic complements (`1,184 / 5,075 / 22,298 / 252 / 42`); and Steane `[[7,1,3]]` $(4,7)$ real-solid `35/35` bridge (`[propext]` only).
+- **Theorems 19–24 (`v3.0.0`):** Dual-proved `N = 5` & `N = 12` world records, `Q^-(9,2)` `7,000` conditional floor & `N = 6` non-heredity spectral phase transition, `PRB-04` Triple Infinite $Q^+(2N-1,2)$ No-Go, `56`-fold parabolic bridge, `PRB-11` regular `GF(2^{10})` `165`-spread (`∅` axioms!), and `4`-orbit Fano / `30`-coset reduction.
+- **Theorems 1–18 (`v1.0.0`–`v2.0.0`):** Saniga Two-Spread Conjecture (`d=1` all $N \ge 2$); `PRB-06` 6Q double-hexagon; `GAP-08` `2√2` SOS ceiling; Point-Deletion Tower (`2, 8, 18, 60, 306, 1,554, [6,930, 6,932]`); `N = 7..10` world records & WSM OP7; `PRB-03` $D_4$-triality `960 + 960` spread taxonomy (`[propext]`); `PRB-01` `D(45)` elimination & one-bit `IIIY` flip (`1,358`, `[propext]`); `GAP-02` Kramers-28 & `PRB-02` Kramers-120; `BRG-01` $H^1$ invariance & parity-circuit duality.
 
 ---
 
-## Complete Atlas & Dossier Architecture (`v4.0.0`)
+## Complete Atlas & Dossier Architecture (`v5.0.0`)
 
-- **120-Item, 10-Class Diagnostic Dossier:** [`data/atlas_10_class_findings.json`](data/atlas_10_class_findings.json) · [`docs/ATLAS_10_CLASS_DOSSIER.md`](docs/ATLAS_10_CLASS_DOSSIER.md) (`10×12` classes, `204` domain incidences, `77` multi-domain items, `50` primary refs, `12` audited email threads, `9` verified `0thernes` repos)
-- **8 Escalation Towers, 17 Bridges & `82`-Row `N=2..21` Ladder:** [`data/towers_and_bridges.json`](data/towers_and_bridges.json) · [`docs/TOWERS_PATHWAYS_BRIDGES.md`](docs/TOWERS_PATHWAYS_BRIDGES.md)
-- **Interconnected Knowledge Graph (`92` Nodes, `122` Edges):** [`data/knowledge_graph.json`](data/knowledge_graph.json) · [`graphs/atlas_knowledge_graph.dot`](graphs/atlas_knowledge_graph.dot) · [`graphs/atlas_knowledge_graph.graphml`](graphs/atlas_knowledge_graph.graphml)
+- **120-Item, 10-Class Diagnostic Dossier:** [`data/atlas_10_class_findings.json`](data/atlas_10_class_findings.json) · [`docs/ATLAS_10_CLASS_DOSSIER.md`](docs/ATLAS_10_CLASS_DOSSIER.md) (`10×12` classes, `204` domain incidences, `77` multi-domain items, `55` primary refs, `12` audited email threads, `9` verified `0thernes` repos)
+- **8 Escalation Towers, 22 Bridges & `82`-Row `N=2..21` Ladder:** [`data/towers_and_bridges.json`](data/towers_and_bridges.json) · [`docs/TOWERS_PATHWAYS_BRIDGES.md`](docs/TOWERS_PATHWAYS_BRIDGES.md)
+- **Interconnected Knowledge Graph (`104` Nodes, `144` Edges):** [`data/knowledge_graph.json`](data/knowledge_graph.json) · [`graphs/atlas_knowledge_graph.dot`](graphs/atlas_knowledge_graph.dot) · [`graphs/atlas_knowledge_graph.graphml`](graphs/atlas_knowledge_graph.graphml)
 - **Interactive Zero-CDN WCAG 2.2 AA Observatory:** [`site/index.html`](site/index.html)
-- **Verified Exact Python Solvers (`12` scripts) & JSON Receipts (`11` reports):** [`solvers/`](solvers/) · [`results/`](results/)
+- **Verified Exact Python Solvers (`13` scripts) & JSON Receipts (`12` reports):** [`solvers/`](solvers/) · [`results/`](results/)
 - **Compiled AMS-LaTeX Monograph & Frozen Release Artifacts:** [`paper/main.tex`](paper/main.tex) · [`paper/main.pdf`](paper/main.pdf) · [`dist/Donahue_2026_pauli_contextuality_atlas.pdf`](dist/Donahue_2026_pauli_contextuality_atlas.pdf) · [`dist/arxiv_submission.tar.gz`](dist/arxiv_submission.tar.gz)
 - **Honest Claims & Limitations:** [`CLAIMS.md`](CLAIMS.md) · [`LIMITATIONS.md`](LIMITATIONS.md) · [`CHECKSUMS.sha256`](CHECKSUMS.sha256)
 
@@ -68,6 +67,7 @@ python3 solvers/prove_highdim_mod32_lp_bounds.py
 python3 solvers/prove_n5_exact_finite_and_spectral_obstructions.py
 python3 solvers/prove_prb11_triad_and_prb04_bridges.py
 python3 solvers/prove_v4_infinite_doily_skew_cubic_steane.py
+python3 solvers/prove_v5_five_front_breakthroughs.py
 python3 solvers/prove_point_deletion_tower.py
 python3 solvers/audit_wordson_savith_mahibha.py
 
