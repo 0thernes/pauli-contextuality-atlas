@@ -34,9 +34,13 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build all Lean 4 targets (zero Mathlib, low-RAM sequential workers)
+      - name: Build all Lean 4 targets (zero Mathlib, sequential low-RAM stages)
         working-directory: lean
-        run: lake build -j 1
+        run: |
+          lake build PauliContextualityAtlas.SpreadSplitsBase
+          lake build PauliContextualityAtlas.SpreadSplitsLatin
+          lake build PauliContextualityAtlas.SpreadSplitsGreek
+          lake build
       - name: Audit #print axioms (strictly standard Lean axioms, zero sorry/native_decide)
         working-directory: lean
         run: |
