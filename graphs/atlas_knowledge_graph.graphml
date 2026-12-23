@@ -3,7 +3,7 @@
   <key id="d0" for="node" attr.name="type" attr.type="string"/>
   <key id="d1" for="node" attr.name="label" attr.type="string"/>
   <key id="d2" for="edge" attr.name="relation" attr.type="string"/>
-  <graph id="PauliContextualityAtlasV5" edgedefault="directed">
+  <graph id="PauliContextualityAtlas" edgedefault="directed">
     <node id="DOM-SYMP"><data key="d0">domain</data><data key="d1">Symplectic Geometry &amp; Doilies</data></node>
     <node id="DOM-SPEC"><data key="d0">domain</data><data key="d1">Spectral &amp; Hoggar Bounds</data></node>
     <node id="DOM-COHO"><data key="d0">domain</data><data key="d1">Cohomology, Hypergrams &amp; Parity Circuits</data></node>
@@ -24,7 +24,7 @@
     <node id="TWR-5"><data key="d0">tower</data><data key="d1">Tower V: 7-Level Formal Assurance Hierarchy</data></node>
     <node id="TWR-6"><data key="d0">tower</data><data key="d1">Tower VI: Physical &amp; QEC/QSS Resources</data></node>
     <node id="BRG-01"><data key="d0">bridge</data><data key="d1">Bridge 1: Hypergrams &lt;-&gt; H^1 &lt;-&gt; Parity Circuits</data></node>
-    <node id="BRG-02"><data key="d0">bridge</data><data key="d1">Bridge 2: Kramers-28 &lt;-&gt; E&#x27;=252 &lt;-&gt; Q-(9,2)</data></node>
+    <node id="BRG-02"><data key="d0">bridge</data><data key="d1">Bridge 2: Kramers-28 &lt;-&gt; E'=252 &lt;-&gt; Q-(9,2)</data></node>
     <node id="BRG-03"><data key="d0">bridge</data><data key="d1">Bridge 3: Complement V(L_9Q) = V(W) - V(M)</data></node>
     <node id="BRG-04"><data key="d0">bridge</data><data key="d1">Bridge 4: D_4 Triality Ovoids &lt;-&gt; 960 Spreads</data></node>
     <node id="BRG-05"><data key="d0">bridge</data><data key="d1">Bridge 5: Pauli Degree &lt;-&gt; Ray-KS Pools</data></node>
@@ -45,7 +45,7 @@
     <node id="SOL-THM24"><data key="d0">solved</data><data key="d1">SOLVED: PG(N-1,2) Rigidity No-Go (4.75M gap)</data></node>
     <node id="SOL-THM26A"><data key="d0">solved</data><data key="d1">SOLVED: Octad of 8 Troilies Exact 308</data></node>
     <node id="SOL-THM27"><data key="d0">solved</data><data key="d1">SOLVED: 960-Ovoid AG(2,3) &amp; Zero-Two Gap</data></node>
-    <node id="SOL-THM28"><data key="d0">solved</data><data key="d1">SOLVED: d(E&#x27;)=252 &amp; 130,560-Nonad 1365 Barrier</data></node>
+    <node id="SOL-THM28"><data key="d0">solved</data><data key="d1">SOLVED: d(E')=252 &amp; 130,560-Nonad 1365 Barrier</data></node>
     <node id="SOL-THM29"><data key="d0">solved</data><data key="d1">SOLVED: Quasi-Quadrics Exact 55,107,123,127</data></node>
     <node id="SOL-THM30"><data key="d0">solved</data><data key="d1">SOLVED: Kramers-28 &amp; 42/42 Q-(7,2) Orbits</data></node>
     <node id="SOL-QCB06"><data key="d0">solved</data><data key="d1">SOLVED: All-N Doily Cohomology &amp; {10,12} Gap</data></node>
@@ -108,149 +108,170 @@
     <node id="SOL-CATALYTIC"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 33): 1+1 Clifford vs 1+2 Break, T-Count &amp; DQC1=3</data></node>
     <node id="SOL-KS3D"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 34): Cabello-13 Core, CK-31 Tree &amp; HS Rank-3 SOS</data></node>
     <node id="SOL-FREMBS-VIS"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 35): Frembs 192-Ovoid, N=3 Planes &amp; Visibility 7/17</data></node>
-    <edge id="e0" source="ORG-SANIGA" target="TWR-2"><data key="d2">originated</data></edge>
-    <edge id="e1" source="ORG-SANIGA" target="TWR-3"><data key="d2">originated</data></edge>
-    <edge id="e2" source="ORG-JONAH" target="TWR-1"><data key="d2">spectral_floor</data></edge>
-    <edge id="e3" source="ORG-JONAH" target="TWR-4"><data key="d2">kramers_completion</data></edge>
-    <edge id="e4" source="ORG-LGG" target="TWR-1"><data key="d2">certified_Q7plus_315</data></edge>
-    <edge id="e5" source="ORG-LGG" target="TWR-5"><data key="d2">drat_cake_lpr</data></edge>
-    <edge id="e6" source="ORG-FOUNDATIONS" target="TWR-6"><data key="d2">cohomology_magic_games</data></edge>
-    <edge id="e7" source="ORG-AI-ATP" target="TWR-5"><data key="d2">six_kernel_palomar</data></edge>
-    <edge id="e8" source="ORG-0THERNES" target="TWR-5"><data key="d2">formalized_all_layers</data></edge>
-    <edge id="e9" source="SOL-THM29" target="BRG-01"><data key="d2">instantiates</data></edge>
-    <edge id="e10" source="BRG-01" target="PRB-01"><data key="d2">attacks</data></edge>
-    <edge id="e11" source="BRG-01" target="PRB-08"><data key="d2">attacks</data></edge>
-    <edge id="e12" source="BRG-01" target="PRB-10"><data key="d2">informs</data></edge>
-    <edge id="e13" source="SOL-THM30" target="BRG-02"><data key="d2">enables</data></edge>
-    <edge id="e14" source="SOL-THM28" target="BRG-02"><data key="d2">reduces_via</data></edge>
-    <edge id="e15" source="BRG-02" target="PRB-02"><data key="d2">attacks</data></edge>
-    <edge id="e16" source="SOL-THM28" target="BRG-03"><data key="d2">combines_with</data></edge>
-    <edge id="e17" source="SOL-THM30" target="BRG-03"><data key="d2">supplies_W72_1575</data></edge>
-    <edge id="e18" source="BRG-03" target="PRB-01"><data key="d2">attacks</data></edge>
-    <edge id="e19" source="SOL-THM23" target="BRG-04"><data key="d2">motivates_triality_split</data></edge>
-    <edge id="e20" source="SOL-THM27" target="BRG-04"><data key="d2">dualizes_to</data></edge>
-    <edge id="e21" source="BRG-04" target="PRB-03"><data key="d2">attacks</data></edge>
-    <edge id="e22" source="REPO-PCL" target="BRG-05"><data key="d2">observable_side</data></edge>
-    <edge id="e23" source="REPO-PDB" target="BRG-05"><data key="d2">doily_side</data></edge>
-    <edge id="e24" source="REPO-KS" target="BRG-05"><data key="d2">ray_side</data></edge>
-    <edge id="e25" source="REPO-PCL" target="BRG-06"><data key="d2">contextuality_degree</data></edge>
-    <edge id="e26" source="REPO-QPR" target="BRG-06"><data key="d2">cnc_polytopes</data></edge>
-    <edge id="e27" source="REPO-WMS" target="BRG-06"><data key="d2">mana_sic</data></edge>
-    <edge id="e28" source="REPO-WMO" target="BRG-06"><data key="d2">bent_obstruction</data></edge>
-    <edge id="e29" source="REPO-NMS" target="BRG-06"><data key="d2">nonlocal_sre</data></edge>
-    <edge id="e30" source="BRG-06" target="PRB-07"><data key="d2">attacks</data></edge>
-    <edge id="e31" source="SOL-QCB07" target="BRG-07"><data key="d2">factorization_law</data></edge>
-    <edge id="e32" source="REPO-CRS" target="BRG-07"><data key="d2">stabilizer_cohomology</data></edge>
-    <edge id="e33" source="REPO-SCF" target="BRG-07"><data key="d2">clifford_hierarchy</data></edge>
-    <edge id="e34" source="BRG-07" target="PRB-04"><data key="d2">attacks</data></edge>
-    <edge id="e35" source="ORG-AI-ATP" target="BRG-08"><data key="d2">discovery_engine</data></edge>
-    <edge id="e36" source="TWR-5" target="BRG-08"><data key="d2">verification_gate</data></edge>
-    <edge id="e37" source="BRG-08" target="PRB-05"><data key="d2">hunts_flat_states</data></edge>
-    <edge id="e38" source="BRG-08" target="PRB-06"><data key="d2">hunts_N6_N8_witnesses</data></edge>
-    <edge id="e39" source="SOL-THM24" target="PRB-06"><data key="d2">eliminates_PG_basin</data></edge>
-    <edge id="e40" source="SOL-THM26A" target="TWR-2"><data key="d2">closes_L3</data></edge>
-    <edge id="e41" source="SOL-QCB06" target="TWR-3"><data key="d2">closes_L2_L3</data></edge>
-    <edge id="e42" source="SOL-CONJE" target="TWR-4"><data key="d2">exposes_carrier_blindspot</data></edge>
-    <edge id="e43" source="TWR-1" target="PRB-09"><data key="d2">asymptotic_limit</data></edge>
-    <edge id="e44" source="TWR-6" target="PRB-10"><data key="d2">noise_robustness</data></edge>
-    <edge id="e45" source="REPO-PCL" target="SOL-THM23"><data key="d2">verifies</data></edge>
-    <edge id="e46" source="REPO-PCL" target="SOL-THM24"><data key="d2">verifies</data></edge>
-    <edge id="e47" source="REPO-PCL" target="SOL-THM26A"><data key="d2">verifies</data></edge>
-    <edge id="e48" source="REPO-PCL" target="SOL-THM27"><data key="d2">verifies</data></edge>
-    <edge id="e49" source="REPO-PCL" target="SOL-THM28"><data key="d2">verifies</data></edge>
-    <edge id="e50" source="REPO-PCL" target="SOL-THM29"><data key="d2">verifies</data></edge>
-    <edge id="e51" source="REPO-PCL" target="SOL-THM30"><data key="d2">verifies</data></edge>
-    <edge id="e52" source="REPO-PCL" target="SOL-CONJE"><data key="d2">verifies</data></edge>
-    <edge id="e53" source="REPO-PDB" target="SOL-THM27"><data key="d2">verifies_choice_free</data></edge>
-    <edge id="e54" source="REPO-PDB" target="SOL-THM28"><data key="d2">verifies_decad_1365</data></edge>
-    <edge id="e55" source="REPO-PDB" target="SOL-THM29"><data key="d2">verifies_choice_free</data></edge>
-    <edge id="e56" source="REPO-PDB" target="SOL-QCB06"><data key="d2">verifies_choice_free</data></edge>
-    <edge id="e57" source="REPO-PDB" target="SOL-QCB07"><data key="d2">verifies_choice_free</data></edge>
-    <edge id="e58" source="ORG-SANIGA" target="BRG-09"><data key="d2">posed_conjecture</data></edge>
-    <edge id="e59" source="BRG-09" target="SOL-TWOSPREAD"><data key="d2">proves_in_lean4</data></edge>
-    <edge id="e60" source="SOL-TWOSPREAD" target="TWR-3"><data key="d2">extends_cohomology</data></edge>
-    <edge id="e61" source="ORG-SANIGA" target="BRG-10"><data key="d2">posed_6q_geometry</data></edge>
-    <edge id="e62" source="BRG-10" target="SOL-6QHEX"><data key="d2">resolves_prb06_core</data></edge>
-    <edge id="e63" source="SOL-6QHEX" target="PRB-06"><data key="d2">partially_closes</data></edge>
-    <edge id="e64" source="TWR-2" target="BRG-11"><data key="d2">spawns_ovoid_witness</data></edge>
-    <edge id="e65" source="BRG-11" target="SOL-GAP08"><data key="d2">proves_in_lean4</data></edge>
-    <edge id="e66" source="TWR-1" target="TWR-7"><data key="d2">punctures_into</data></edge>
-    <edge id="e67" source="TWR-7" target="SOL-PTDEL"><data key="d2">proves_exact_tower</data></edge>
-    <edge id="e68" source="TWR-7" target="PRB-12"><data key="d2">leaves_gap_2</data></edge>
-    <edge id="e69" source="TWR-1" target="TWR-8"><data key="d2">escalates_to_n12</data></edge>
-    <edge id="e70" source="TWR-4" target="TWR-8"><data key="d2">powers_mod32_mod4_lp</data></edge>
-    <edge id="e71" source="TWR-8" target="SOL-N7N10"><data key="d2">certifies_12_records</data></edge>
-    <edge id="e72" source="SOL-N7N10" target="PRB-06"><data key="d2">dominates_n10_ub</data></edge>
-    <edge id="e73" source="LIT-WSM" target="SOL-WSMOP7"><data key="d2">audited_and_closed</data></edge>
-    <edge id="e74" source="LIT-WSM" target="SOL-N7N10"><data key="d2">ub_beaten_by_311M</data></edge>
-    <edge id="e75" source="LIT-WSM" target="TWR-5"><data key="d2">contrasts_native_decide</data></edge>
-    <edge id="e76" source="LIT-KH-FR" target="TWR-6"><data key="d2">expands_nisq_and_magic</data></edge>
-    <edge id="e77" source="BRG-07" target="SOL-GAP0607"><data key="d2">proves_pentagon_solid</data></edge>
-    <edge id="e78" source="TWR-3" target="SOL-GAP0607"><data key="d2">proves_2k_doily_stack</data></edge>
-    <edge id="e79" source="TWR-6" target="SOL-PRB10"><data key="d2">formalizes_visibility</data></edge>
-    <edge id="e80" source="SOL-PRB10" target="PRB-10"><data key="d2">partially_closes</data></edge>
-    <edge id="e81" source="ORG-SANIGA" target="PRB-11"><data key="d2">posed_dec2026_mail</data></edge>
-    <edge id="e82" source="TWR-7" target="PRB-11"><data key="d2">informs_deletions</data></edge>
-    <edge id="e83" source="ORG-0THERNES" target="SOL-BUGS"><data key="d2">patched_pushed_main</data></edge>
-    <edge id="e84" source="SOL-BUGS" target="TWR-5"><data key="d2">hardens_repo_hygiene</data></edge>
-    <edge id="e85" source="SOL-N7N10" target="TWR-5"><data key="d2">verified_zero_float_lean4</data></edge>
-    <edge id="e86" source="TWR-8" target="BRG-12"><data key="d2">powers_even_n_mod8</data></edge>
-    <edge id="e87" source="BRG-12" target="SOL-N5N12"><data key="d2">certifies_n5_n12_records</data></edge>
-    <edge id="e88" source="BRG-12" target="SOL-FANO30"><data key="d2">anchors_exhaustive_n5</data></edge>
-    <edge id="e89" source="SOL-FANO30" target="SOL-N5N12"><data key="d2">independently_verifies_6512</data></edge>
-    <edge id="e90" source="SOL-N5N12" target="PRB-02"><data key="d2">breaks_all_3_5q_6q_records</data></edge>
-    <edge id="e91" source="SOL-N5N12" target="PRB-11"><data key="d2">lifts_all_3_triad_lbs</data></edge>
-    <edge id="e92" source="TWR-4" target="BRG-13"><data key="d2">lifts_spectral_engine</data></edge>
-    <edge id="e93" source="BRG-13" target="SOL-SPEC56"><data key="d2">proves_minpoly_and_phase_transition</data></edge>
-    <edge id="e94" source="SOL-SPEC56" target="PRB-02"><data key="d2">rules_out_n6_heredity</data></edge>
-    <edge id="e95" source="TWR-7" target="BRG-14"><data key="d2">connects_deletions_to_nogo</data></edge>
-    <edge id="e96" source="BRG-14" target="SOL-NOGO-QP"><data key="d2">proves_triple_infinite_nogo</data></edge>
-    <edge id="e97" source="BRG-14" target="SOL-PARAB56"><data key="d2">proves_56fold_and_bipartite</data></edge>
-    <edge id="e98" source="BRG-14" target="SOL-GF1024"><data key="d2">proves_528pole_kramers_break</data></edge>
-    <edge id="e99" source="SOL-NOGO-QP" target="PRB-04"><data key="d2">closes_infinite_nogo_structure</data></edge>
-    <edge id="e100" source="SOL-PARAB56" target="PRB-04"><data key="d2">bridges_parabolic_complement</data></edge>
-    <edge id="e101" source="SOL-PARAB56" target="PRB-12"><data key="d2">eliminates_w72_quadric_vars</data></edge>
-    <edge id="e102" source="SOL-GF1024" target="PRB-11"><data key="d2">resolves_regular_spread_anatomy</data></edge>
-    <edge id="e103" source="SOL-N5N12" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
-    <edge id="e104" source="TWR-8" target="BRG-15"><data key="d2">generalizes_to_all_even_N</data></edge>
-    <edge id="e105" source="BRG-15" target="SOL-INFEVEN"><data key="d2">proves_exponential_separation</data></edge>
-    <edge id="e106" source="SOL-INFEVEN" target="PRB-02"><data key="d2">proves_non_tight_all_even_N</data></edge>
-    <edge id="e107" source="SOL-INFEVEN" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
-    <edge id="e108" source="TWR-2" target="BRG-16"><data key="d2">powers_doily_cohomology</data></edge>
-    <edge id="e109" source="BRG-16" target="SOL-DOILY-ALLN"><data key="d2">proves_palindrome_and_odd_parity</data></edge>
-    <edge id="e110" source="BRG-16" target="SOL-DOILY-REAL"><data key="d2">realizes_complete_spectrum</data></edge>
-    <edge id="e111" source="SOL-DOILY-ALLN" target="PRB-08"><data key="d2">forbids_0_1_2_13_14_15_and_even_lin</data></edge>
-    <edge id="e112" source="SOL-DOILY-REAL" target="PRB-08"><data key="d2">closes_all_N_doily_spectrum</data></edge>
-    <edge id="e113" source="TWR-6" target="BRG-17"><data key="d2">unifies_skew_cubic_steane</data></edge>
-    <edge id="e114" source="BRG-17" target="SOL-SKEWH2"><data key="d2">proves_24_disjoint_grids_and_6q</data></edge>
-    <edge id="e115" source="BRG-17" target="SOL-CUBIC-AB2"><data key="d2">proves_tangent_cubic_complement_lifts</data></edge>
-    <edge id="e116" source="BRG-17" target="SOL-STEANE7"><data key="d2">closes_47_qss_real_solid</data></edge>
-    <edge id="e117" source="SOL-SKEWH2" target="PRB-06"><data key="d2">closes_classical_and_skew_dichotomy</data></edge>
-    <edge id="e118" source="SOL-CUBIC-AB2" target="PRB-04"><data key="d2">lifts_parabolic_complement_to_5075</data></edge>
-    <edge id="e119" source="SOL-CUBIC-AB2" target="PRB-12"><data key="d2">lifts_w72_elliptic_comp_to_1184</data></edge>
-    <edge id="e120" source="SOL-STEANE7" target="BRG-07"><data key="d2">completes_35_and_47_qss_hierarchy</data></edge>
-    <edge id="e121" source="SOL-SKEWH2" target="TWR-5"><data key="d2">verified_zero_axiom_lean4</data></edge>
-    <edge id="e122" source="ORG-JONAH" target="BRG-18"><data key="d2">section_square_unification</data></edge>
-    <edge id="e123" source="TWR-4" target="BRG-18"><data key="d2">lifts_to_quartic_moment</data></edge>
-    <edge id="e124" source="BRG-18" target="SOL-QUARTIC"><data key="d2">proves_in_lean4</data></edge>
-    <edge id="e125" source="SOL-QUARTIC" target="PRB-02"><data key="d2">lifts_w7_w9_and_magic17</data></edge>
-    <edge id="e126" source="TWR-4" target="BRG-19"><data key="d2">uniqueness_of_flat_states</data></edge>
-    <edge id="e127" source="BRG-19" target="SOL-HOGGAR-UNIQ"><data key="d2">proves_in_lean4</data></edge>
-    <edge id="e128" source="SOL-HOGGAR-UNIQ" target="PRB-05"><data key="d2">uniqueness_N3_N4_only</data></edge>
-    <edge id="e129" source="SOL-HOGGAR-UNIQ" target="TWR-1"><data key="d2">certifies_gl_formula_and_domino</data></edge>
-    <edge id="e130" source="LIT-CATALYTIC" target="BRG-20"><data key="d2">motivates_bqcl_dqc1_bridge</data></edge>
-    <edge id="e131" source="TWR-6" target="BRG-20"><data key="d2">connects_magic_to_catalysis</data></edge>
-    <edge id="e132" source="BRG-20" target="SOL-CATALYTIC"><data key="d2">proves_in_lean4</data></edge>
-    <edge id="e133" source="SOL-CATALYTIC" target="TWR-6"><data key="d2">proves_dqc1_3_and_t_bounds</data></edge>
-    <edge id="e134" source="LIT-CABELLO33" target="BRG-21"><data key="d2">sets_14_basis_3d_record</data></edge>
-    <edge id="e135" source="BRG-05" target="BRG-21"><data key="d2">refines_ray_ks_minimality</data></edge>
-    <edge id="e136" source="BRG-21" target="SOL-KS3D"><data key="d2">proves_in_lean4</data></edge>
-    <edge id="e137" source="SOL-KS3D" target="TWR-5"><data key="d2">verified_sound_tree_and_sos</data></edge>
-    <edge id="e138" source="LIT-KH-FR" target="BRG-22"><data key="d2">poses_noncohom_and_visibility</data></edge>
-    <edge id="e139" source="TWR-2" target="BRG-22"><data key="d2">connects_ovoid_nogo</data></edge>
-    <edge id="e140" source="BRG-22" target="SOL-FREMBS-VIS"><data key="d2">proves_in_lean4</data></edge>
-    <edge id="e141" source="SOL-FREMBS-VIS" target="PRB-10"><data key="d2">shatters_1_5_visibility_wall</data></edge>
-    <edge id="e142" source="SOL-QUARTIC" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
-    <edge id="e143" source="SOL-FREMBS-VIS" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
+    <node id="BRG-23"><data key="d0">bridge</data><data key="d1">BRG-23: W(3,2) Quartic 477&lt;525 &amp; Hamburger Ceiling</data></node>
+    <node id="BRG-24"><data key="d0">bridge</data><data key="d1">BRG-24: Exhaustive 2^60 Frembs DFS &amp; All-n&gt;=3 Constancy</data></node>
+    <node id="BRG-25"><data key="d0">bridge</data><data key="d1">BRG-25: GAP-02 E'_{0,1,2}=252 Kronecker-Cholesky 10/10 MET-SDP</data></node>
+    <node id="SOL-QUARTIC-W32"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 36): W(3,2) Tr(A^4)/4&lt;=477&lt;525, Hamburger &amp; Z[sqrt(3)]</data></node>
+    <node id="SOL-FREMBS-DFS"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 37): 2^60 Stab_2 DFS (0/192/0) &amp; All-n&gt;=3 Constancy</data></node>
+    <node id="SOL-GAP02-252"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 38): GAP-02 E'=252 10/10 Kernel MET-SDP &amp; 18,240 Exact</data></node>
+    <edge id="e1" source="ORG-SANIGA" target="TWR-2"><data key="d2">originated</data></edge>
+    <edge id="e2" source="ORG-SANIGA" target="TWR-3"><data key="d2">originated</data></edge>
+    <edge id="e3" source="ORG-JONAH" target="TWR-1"><data key="d2">spectral_floor</data></edge>
+    <edge id="e4" source="ORG-JONAH" target="TWR-4"><data key="d2">kramers_completion</data></edge>
+    <edge id="e5" source="ORG-LGG" target="TWR-1"><data key="d2">certified_Q7plus_315</data></edge>
+    <edge id="e6" source="ORG-LGG" target="TWR-5"><data key="d2">drat_cake_lpr</data></edge>
+    <edge id="e7" source="ORG-FOUNDATIONS" target="TWR-6"><data key="d2">cohomology_magic_games</data></edge>
+    <edge id="e8" source="ORG-AI-ATP" target="TWR-5"><data key="d2">six_kernel_palomar</data></edge>
+    <edge id="e9" source="ORG-0THERNES" target="TWR-5"><data key="d2">formalized_all_layers</data></edge>
+    <edge id="e10" source="SOL-THM29" target="BRG-01"><data key="d2">instantiates</data></edge>
+    <edge id="e11" source="BRG-01" target="PRB-01"><data key="d2">attacks</data></edge>
+    <edge id="e12" source="BRG-01" target="PRB-08"><data key="d2">attacks</data></edge>
+    <edge id="e13" source="BRG-01" target="PRB-10"><data key="d2">informs</data></edge>
+    <edge id="e14" source="SOL-THM30" target="BRG-02"><data key="d2">enables</data></edge>
+    <edge id="e15" source="SOL-THM28" target="BRG-02"><data key="d2">reduces_via</data></edge>
+    <edge id="e16" source="BRG-02" target="PRB-02"><data key="d2">attacks</data></edge>
+    <edge id="e17" source="SOL-THM28" target="BRG-03"><data key="d2">combines_with</data></edge>
+    <edge id="e18" source="SOL-THM30" target="BRG-03"><data key="d2">supplies_W72_1575</data></edge>
+    <edge id="e19" source="BRG-03" target="PRB-01"><data key="d2">attacks</data></edge>
+    <edge id="e20" source="SOL-THM23" target="BRG-04"><data key="d2">motivates_triality_split</data></edge>
+    <edge id="e21" source="SOL-THM27" target="BRG-04"><data key="d2">dualizes_to</data></edge>
+    <edge id="e22" source="BRG-04" target="PRB-03"><data key="d2">attacks</data></edge>
+    <edge id="e23" source="REPO-PCL" target="BRG-05"><data key="d2">observable_side</data></edge>
+    <edge id="e24" source="REPO-PDB" target="BRG-05"><data key="d2">doily_side</data></edge>
+    <edge id="e25" source="REPO-KS" target="BRG-05"><data key="d2">ray_side</data></edge>
+    <edge id="e26" source="REPO-PCL" target="BRG-06"><data key="d2">contextuality_degree</data></edge>
+    <edge id="e27" source="REPO-QPR" target="BRG-06"><data key="d2">cnc_polytopes</data></edge>
+    <edge id="e28" source="REPO-WMS" target="BRG-06"><data key="d2">mana_sic</data></edge>
+    <edge id="e29" source="REPO-WMO" target="BRG-06"><data key="d2">bent_obstruction</data></edge>
+    <edge id="e30" source="REPO-NMS" target="BRG-06"><data key="d2">nonlocal_sre</data></edge>
+    <edge id="e31" source="BRG-06" target="PRB-07"><data key="d2">attacks</data></edge>
+    <edge id="e32" source="SOL-QCB07" target="BRG-07"><data key="d2">factorization_law</data></edge>
+    <edge id="e33" source="REPO-CRS" target="BRG-07"><data key="d2">stabilizer_cohomology</data></edge>
+    <edge id="e34" source="REPO-SCF" target="BRG-07"><data key="d2">clifford_hierarchy</data></edge>
+    <edge id="e35" source="BRG-07" target="PRB-04"><data key="d2">attacks</data></edge>
+    <edge id="e36" source="ORG-AI-ATP" target="BRG-08"><data key="d2">discovery_engine</data></edge>
+    <edge id="e37" source="TWR-5" target="BRG-08"><data key="d2">verification_gate</data></edge>
+    <edge id="e38" source="BRG-08" target="PRB-05"><data key="d2">hunts_flat_states</data></edge>
+    <edge id="e39" source="BRG-08" target="PRB-06"><data key="d2">hunts_N6_N8_witnesses</data></edge>
+    <edge id="e40" source="SOL-THM24" target="PRB-06"><data key="d2">eliminates_PG_basin</data></edge>
+    <edge id="e41" source="SOL-THM26A" target="TWR-2"><data key="d2">closes_L3</data></edge>
+    <edge id="e42" source="SOL-QCB06" target="TWR-3"><data key="d2">closes_L2_L3</data></edge>
+    <edge id="e43" source="SOL-CONJE" target="TWR-4"><data key="d2">exposes_carrier_blindspot</data></edge>
+    <edge id="e44" source="TWR-1" target="PRB-09"><data key="d2">asymptotic_limit</data></edge>
+    <edge id="e45" source="TWR-6" target="PRB-10"><data key="d2">noise_robustness</data></edge>
+    <edge id="e46" source="REPO-PCL" target="SOL-THM23"><data key="d2">verifies</data></edge>
+    <edge id="e47" source="REPO-PCL" target="SOL-THM24"><data key="d2">verifies</data></edge>
+    <edge id="e48" source="REPO-PCL" target="SOL-THM26A"><data key="d2">verifies</data></edge>
+    <edge id="e49" source="REPO-PCL" target="SOL-THM27"><data key="d2">verifies</data></edge>
+    <edge id="e50" source="REPO-PCL" target="SOL-THM28"><data key="d2">verifies</data></edge>
+    <edge id="e51" source="REPO-PCL" target="SOL-THM29"><data key="d2">verifies</data></edge>
+    <edge id="e52" source="REPO-PCL" target="SOL-THM30"><data key="d2">verifies</data></edge>
+    <edge id="e53" source="REPO-PCL" target="SOL-CONJE"><data key="d2">verifies</data></edge>
+    <edge id="e54" source="REPO-PDB" target="SOL-THM27"><data key="d2">verifies_choice_free</data></edge>
+    <edge id="e55" source="REPO-PDB" target="SOL-THM28"><data key="d2">verifies_decad_1365</data></edge>
+    <edge id="e56" source="REPO-PDB" target="SOL-THM29"><data key="d2">verifies_choice_free</data></edge>
+    <edge id="e57" source="REPO-PDB" target="SOL-QCB06"><data key="d2">verifies_choice_free</data></edge>
+    <edge id="e58" source="REPO-PDB" target="SOL-QCB07"><data key="d2">verifies_choice_free</data></edge>
+    <edge id="e59" source="ORG-SANIGA" target="BRG-09"><data key="d2">posed_conjecture</data></edge>
+    <edge id="e60" source="BRG-09" target="SOL-TWOSPREAD"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e61" source="SOL-TWOSPREAD" target="TWR-3"><data key="d2">extends_cohomology</data></edge>
+    <edge id="e62" source="ORG-SANIGA" target="BRG-10"><data key="d2">posed_6q_geometry</data></edge>
+    <edge id="e63" source="BRG-10" target="SOL-6QHEX"><data key="d2">resolves_prb06_core</data></edge>
+    <edge id="e64" source="SOL-6QHEX" target="PRB-06"><data key="d2">partially_closes</data></edge>
+    <edge id="e65" source="TWR-2" target="BRG-11"><data key="d2">spawns_ovoid_witness</data></edge>
+    <edge id="e66" source="BRG-11" target="SOL-GAP08"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e67" source="TWR-1" target="TWR-7"><data key="d2">punctures_into</data></edge>
+    <edge id="e68" source="TWR-7" target="SOL-PTDEL"><data key="d2">proves_exact_tower</data></edge>
+    <edge id="e69" source="TWR-7" target="PRB-12"><data key="d2">leaves_gap_2</data></edge>
+    <edge id="e70" source="TWR-1" target="TWR-8"><data key="d2">escalates_to_n12</data></edge>
+    <edge id="e71" source="TWR-4" target="TWR-8"><data key="d2">powers_mod32_mod4_lp</data></edge>
+    <edge id="e72" source="TWR-8" target="SOL-N7N10"><data key="d2">certifies_12_records</data></edge>
+    <edge id="e73" source="SOL-N7N10" target="PRB-06"><data key="d2">dominates_n10_ub</data></edge>
+    <edge id="e74" source="LIT-WSM" target="SOL-WSMOP7"><data key="d2">audited_and_closed</data></edge>
+    <edge id="e75" source="LIT-WSM" target="SOL-N7N10"><data key="d2">ub_beaten_by_311M</data></edge>
+    <edge id="e76" source="LIT-WSM" target="TWR-5"><data key="d2">contrasts_native_decide</data></edge>
+    <edge id="e77" source="LIT-KH-FR" target="TWR-6"><data key="d2">expands_nisq_and_magic</data></edge>
+    <edge id="e78" source="BRG-07" target="SOL-GAP0607"><data key="d2">proves_pentagon_solid</data></edge>
+    <edge id="e79" source="TWR-3" target="SOL-GAP0607"><data key="d2">proves_2k_doily_stack</data></edge>
+    <edge id="e80" source="TWR-6" target="SOL-PRB10"><data key="d2">formalizes_visibility</data></edge>
+    <edge id="e81" source="SOL-PRB10" target="PRB-10"><data key="d2">partially_closes</data></edge>
+    <edge id="e82" source="ORG-SANIGA" target="PRB-11"><data key="d2">posed_dec2026_mail</data></edge>
+    <edge id="e83" source="TWR-7" target="PRB-11"><data key="d2">informs_deletions</data></edge>
+    <edge id="e84" source="ORG-0THERNES" target="SOL-BUGS"><data key="d2">patched_pushed_main</data></edge>
+    <edge id="e85" source="SOL-BUGS" target="TWR-5"><data key="d2">hardens_repo_hygiene</data></edge>
+    <edge id="e86" source="SOL-N7N10" target="TWR-5"><data key="d2">verified_zero_float_lean4</data></edge>
+    <edge id="e87" source="TWR-8" target="BRG-12"><data key="d2">powers_even_n_mod8</data></edge>
+    <edge id="e88" source="BRG-12" target="SOL-N5N12"><data key="d2">certifies_n5_n12_records</data></edge>
+    <edge id="e89" source="BRG-12" target="SOL-FANO30"><data key="d2">anchors_exhaustive_n5</data></edge>
+    <edge id="e90" source="SOL-FANO30" target="SOL-N5N12"><data key="d2">independently_verifies_6512</data></edge>
+    <edge id="e91" source="SOL-N5N12" target="PRB-02"><data key="d2">breaks_all_3_5q_6q_records</data></edge>
+    <edge id="e92" source="SOL-N5N12" target="PRB-11"><data key="d2">lifts_all_3_triad_lbs</data></edge>
+    <edge id="e93" source="TWR-4" target="BRG-13"><data key="d2">lifts_spectral_engine</data></edge>
+    <edge id="e94" source="BRG-13" target="SOL-SPEC56"><data key="d2">proves_minpoly_and_phase_transition</data></edge>
+    <edge id="e95" source="SOL-SPEC56" target="PRB-02"><data key="d2">rules_out_n6_heredity</data></edge>
+    <edge id="e96" source="TWR-7" target="BRG-14"><data key="d2">connects_deletions_to_nogo</data></edge>
+    <edge id="e97" source="BRG-14" target="SOL-NOGO-QP"><data key="d2">proves_triple_infinite_nogo</data></edge>
+    <edge id="e98" source="BRG-14" target="SOL-PARAB56"><data key="d2">proves_56fold_and_bipartite</data></edge>
+    <edge id="e99" source="BRG-14" target="SOL-GF1024"><data key="d2">proves_528pole_kramers_break</data></edge>
+    <edge id="e100" source="SOL-NOGO-QP" target="PRB-04"><data key="d2">closes_infinite_nogo_structure</data></edge>
+    <edge id="e101" source="SOL-PARAB56" target="PRB-04"><data key="d2">bridges_parabolic_complement</data></edge>
+    <edge id="e102" source="SOL-PARAB56" target="PRB-12"><data key="d2">eliminates_w72_quadric_vars</data></edge>
+    <edge id="e103" source="SOL-GF1024" target="PRB-11"><data key="d2">resolves_regular_spread_anatomy</data></edge>
+    <edge id="e104" source="SOL-N5N12" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
+    <edge id="e105" source="TWR-8" target="BRG-15"><data key="d2">generalizes_to_all_even_N</data></edge>
+    <edge id="e106" source="BRG-15" target="SOL-INFEVEN"><data key="d2">proves_exponential_separation</data></edge>
+    <edge id="e107" source="SOL-INFEVEN" target="PRB-02"><data key="d2">proves_non_tight_all_even_N</data></edge>
+    <edge id="e108" source="SOL-INFEVEN" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
+    <edge id="e109" source="TWR-2" target="BRG-16"><data key="d2">powers_doily_cohomology</data></edge>
+    <edge id="e110" source="BRG-16" target="SOL-DOILY-ALLN"><data key="d2">proves_palindrome_and_odd_parity</data></edge>
+    <edge id="e111" source="BRG-16" target="SOL-DOILY-REAL"><data key="d2">realizes_complete_spectrum</data></edge>
+    <edge id="e112" source="SOL-DOILY-ALLN" target="PRB-08"><data key="d2">forbids_0_1_2_13_14_15_and_even_lin</data></edge>
+    <edge id="e113" source="SOL-DOILY-REAL" target="PRB-08"><data key="d2">closes_all_N_doily_spectrum</data></edge>
+    <edge id="e114" source="TWR-6" target="BRG-17"><data key="d2">unifies_skew_cubic_steane</data></edge>
+    <edge id="e115" source="BRG-17" target="SOL-SKEWH2"><data key="d2">proves_24_disjoint_grids_and_6q</data></edge>
+    <edge id="e116" source="BRG-17" target="SOL-CUBIC-AB2"><data key="d2">proves_tangent_cubic_complement_lifts</data></edge>
+    <edge id="e117" source="BRG-17" target="SOL-STEANE7"><data key="d2">closes_47_qss_real_solid</data></edge>
+    <edge id="e118" source="SOL-SKEWH2" target="PRB-06"><data key="d2">closes_classical_and_skew_dichotomy</data></edge>
+    <edge id="e119" source="SOL-CUBIC-AB2" target="PRB-04"><data key="d2">lifts_parabolic_complement_to_5075</data></edge>
+    <edge id="e120" source="SOL-CUBIC-AB2" target="PRB-12"><data key="d2">lifts_w72_elliptic_comp_to_1184</data></edge>
+    <edge id="e121" source="SOL-STEANE7" target="BRG-07"><data key="d2">completes_35_and_47_qss_hierarchy</data></edge>
+    <edge id="e122" source="SOL-SKEWH2" target="TWR-5"><data key="d2">verified_zero_axiom_lean4</data></edge>
+    <edge id="e123" source="ORG-JONAH" target="BRG-18"><data key="d2">section_square_unification</data></edge>
+    <edge id="e124" source="TWR-4" target="BRG-18"><data key="d2">lifts_to_quartic_moment</data></edge>
+    <edge id="e125" source="BRG-18" target="SOL-QUARTIC"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e126" source="SOL-QUARTIC" target="PRB-02"><data key="d2">lifts_w7_w9_and_magic17</data></edge>
+    <edge id="e127" source="TWR-4" target="BRG-19"><data key="d2">uniqueness_of_flat_states</data></edge>
+    <edge id="e128" source="BRG-19" target="SOL-HOGGAR-UNIQ"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e129" source="SOL-HOGGAR-UNIQ" target="PRB-05"><data key="d2">uniqueness_N3_N4_only</data></edge>
+    <edge id="e130" source="SOL-HOGGAR-UNIQ" target="TWR-1"><data key="d2">certifies_gl_formula_and_domino</data></edge>
+    <edge id="e131" source="LIT-CATALYTIC" target="BRG-20"><data key="d2">motivates_bqcl_dqc1_bridge</data></edge>
+    <edge id="e132" source="TWR-6" target="BRG-20"><data key="d2">connects_magic_to_catalysis</data></edge>
+    <edge id="e133" source="BRG-20" target="SOL-CATALYTIC"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e134" source="SOL-CATALYTIC" target="TWR-6"><data key="d2">proves_dqc1_3_and_t_bounds</data></edge>
+    <edge id="e135" source="LIT-CABELLO33" target="BRG-21"><data key="d2">sets_14_basis_3d_record</data></edge>
+    <edge id="e136" source="BRG-05" target="BRG-21"><data key="d2">refines_ray_ks_minimality</data></edge>
+    <edge id="e137" source="BRG-21" target="SOL-KS3D"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e138" source="SOL-KS3D" target="TWR-5"><data key="d2">verified_sound_tree_and_sos</data></edge>
+    <edge id="e139" source="LIT-KH-FR" target="BRG-22"><data key="d2">poses_noncohom_and_visibility</data></edge>
+    <edge id="e140" source="TWR-2" target="BRG-22"><data key="d2">connects_ovoid_nogo</data></edge>
+    <edge id="e141" source="BRG-22" target="SOL-FREMBS-VIS"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e142" source="SOL-FREMBS-VIS" target="PRB-10"><data key="d2">shatters_1_5_visibility_wall</data></edge>
+    <edge id="e143" source="SOL-QUARTIC" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
+    <edge id="e144" source="SOL-FREMBS-VIS" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
+    <edge id="e145" source="TWR-4" target="BRG-23"><data key="d2">quartic_hamburger_ceiling</data></edge>
+    <edge id="e146" source="BRG-18" target="BRG-23"><data key="d2">completes_exhaustive_w32</data></edge>
+    <edge id="e147" source="BRG-23" target="SOL-QUARTIC-W32"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e148" source="SOL-QUARTIC-W32" target="TWR-1"><data key="d2">closes_w32_from_2_to_3</data></edge>
+    <edge id="e149" source="SOL-QUARTIC-W32" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
+    <edge id="e150" source="BRG-22" target="BRG-24"><data key="d2">upgrades_to_2_60_dfs_and_all_n</data></edge>
+    <edge id="e151" source="TWR-2" target="BRG-24"><data key="d2">supplies_pairwise_anticomm_7</data></edge>
+    <edge id="e152" source="BRG-24" target="SOL-FREMBS-DFS"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e153" source="SOL-FREMBS-DFS" target="TWR-3"><data key="d2">classifies_all_n_frame_funcs</data></edge>
+    <edge id="e154" source="SOL-FREMBS-DFS" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
+    <edge id="e155" source="BRG-02" target="BRG-25"><data key="d2">internalizes_eprime_metsdp</data></edge>
+    <edge id="e156" source="TWR-4" target="BRG-25"><data key="d2">kronecker_cholesky_2_45</data></edge>
+    <edge id="e157" source="BRG-25" target="SOL-GAP02-252"><data key="d2">proves_in_lean4</data></edge>
+    <edge id="e158" source="SOL-GAP02-252" target="SOL-THM28"><data key="d2">closes_gap02_in_lean4</data></edge>
+    <edge id="e159" source="SOL-GAP02-252" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
   </graph>
 </graphml>

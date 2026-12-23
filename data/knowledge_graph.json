@@ -1,5 +1,5 @@
 {
-  "schema_version": "5.0.0",
+  "schema_version": "6.0.0",
   "title": "Pauli Contextuality Atlas \u2014 Interconnected Knowledge Graph (v5.0.0: 104 Nodes, 144 Edges)",
   "generated_utc": "2026-12-23T16:45:00Z",
   "nodes": [
@@ -522,6 +522,36 @@
       "id": "SOL-FREMBS-VIS",
       "type": "solved",
       "label": "SOLVED (Lean Thm 35): Frembs 192-Ovoid, N=3 Planes & Visibility 7/17"
+    },
+    {
+      "id": "BRG-23",
+      "type": "bridge",
+      "label": "BRG-23: W(3,2) Quartic 477<525 & Hamburger Ceiling"
+    },
+    {
+      "id": "BRG-24",
+      "type": "bridge",
+      "label": "BRG-24: Exhaustive 2^60 Frembs DFS & All-n>=3 Constancy"
+    },
+    {
+      "id": "BRG-25",
+      "type": "bridge",
+      "label": "BRG-25: GAP-02 E'_{0,1,2}=252 Kronecker-Cholesky 10/10 MET-SDP"
+    },
+    {
+      "id": "SOL-QUARTIC-W32",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 36): W(3,2) Tr(A^4)/4<=477<525, Hamburger & Z[sqrt(3)]"
+    },
+    {
+      "id": "SOL-FREMBS-DFS",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 37): 2^60 Stab_2 DFS (0/192/0) & All-n>=3 Constancy"
+    },
+    {
+      "id": "SOL-GAP02-252",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 38): GAP-02 E'=252 10/10 Kernel MET-SDP & 18,240 Exact"
     }
   ],
   "edges": [
@@ -1242,6 +1272,81 @@
     },
     {
       "source": "SOL-FREMBS-VIS",
+      "target": "TWR-5",
+      "relation": "verified_zero_mathlib_lean4"
+    },
+    {
+      "source": "TWR-4",
+      "target": "BRG-23",
+      "relation": "quartic_hamburger_ceiling"
+    },
+    {
+      "source": "BRG-18",
+      "target": "BRG-23",
+      "relation": "completes_exhaustive_w32"
+    },
+    {
+      "source": "BRG-23",
+      "target": "SOL-QUARTIC-W32",
+      "relation": "proves_in_lean4"
+    },
+    {
+      "source": "SOL-QUARTIC-W32",
+      "target": "TWR-1",
+      "relation": "closes_w32_from_2_to_3"
+    },
+    {
+      "source": "SOL-QUARTIC-W32",
+      "target": "TWR-5",
+      "relation": "verified_zero_mathlib_lean4"
+    },
+    {
+      "source": "BRG-22",
+      "target": "BRG-24",
+      "relation": "upgrades_to_2_60_dfs_and_all_n"
+    },
+    {
+      "source": "TWR-2",
+      "target": "BRG-24",
+      "relation": "supplies_pairwise_anticomm_7"
+    },
+    {
+      "source": "BRG-24",
+      "target": "SOL-FREMBS-DFS",
+      "relation": "proves_in_lean4"
+    },
+    {
+      "source": "SOL-FREMBS-DFS",
+      "target": "TWR-3",
+      "relation": "classifies_all_n_frame_funcs"
+    },
+    {
+      "source": "SOL-FREMBS-DFS",
+      "target": "TWR-5",
+      "relation": "verified_zero_mathlib_lean4"
+    },
+    {
+      "source": "BRG-02",
+      "target": "BRG-25",
+      "relation": "internalizes_eprime_metsdp"
+    },
+    {
+      "source": "TWR-4",
+      "target": "BRG-25",
+      "relation": "kronecker_cholesky_2_45"
+    },
+    {
+      "source": "BRG-25",
+      "target": "SOL-GAP02-252",
+      "relation": "proves_in_lean4"
+    },
+    {
+      "source": "SOL-GAP02-252",
+      "target": "SOL-THM28",
+      "relation": "closes_gap02_in_lean4"
+    },
+    {
+      "source": "SOL-GAP02-252",
       "target": "TWR-5",
       "relation": "verified_zero_mathlib_lean4"
     }

@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """
-Zero-dependency repository integrity & cross-file consistency verifier for pauli-contextuality-atlas (v5.0.0).
+Zero-dependency repository integrity & cross-file consistency verifier for pauli-contextuality-atlas (v6.0.0).
 STATUS: VERIFIED (zero-dependency local & CI integrity gate).
 
 Checks:
-1. All JSON registries parse cleanly and satisfy exact v5.0.0 counts:
+1. All JSON registries parse cleanly and satisfy exact v6.0.0 counts:
    - 120 findings = 10x12 across 10 diagnostic classes
    - 204 domain-tag incidences, 77 multi-domain findings
    - Severity distribution: 13 critical / 47 high / 47 medium / 13 low
-   - 82 degree-ladder rows (N=2..21), 8 escalation towers, 22 bridges
+   - 82 degree-ladder rows (N=2..21), 8 escalation towers, 25 bridges
    - 55 literature refs, 12 audited email threads, 9 0thernes repos
-   - 104 KG nodes, 144 directed KG edges
+   - 110 KG nodes, 159 directed KG edges
 2. Zero dangling edges or duplicate IDs in knowledge_graph.json, and exact node/edge parity with
    graphs/atlas_knowledge_graph.dot and graphs/atlas_knowledge_graph.graphml.
 3. Zero unformed "0thernes LLC" strings anywhere in repository files.
 4. Zero `sorry`, `admit`, or `native_decide` in any `.lean` file.
-5. Every referenced v5.0.0 repository deliverable exists on disk (including all 24 Lean library modules,
-   13 solver scripts, 12 JSON result reports, arXiv license notice, and frozen PDF/tarball).
+5. Every referenced v6.0.0 repository deliverable exists on disk (including all 28 Lean library modules,
+   17 solver scripts, 15 JSON result reports, data/eprime_252_certs.json, arXiv license notice, and frozen PDF/tarball).
 """
 from __future__ import annotations
 
@@ -43,6 +43,7 @@ REQUIRED_FILES = [
     "data/atlas_10_class_findings.json",
     "data/towers_and_bridges.json",
     "data/knowledge_graph.json",
+    "data/eprime_252_certs.json",
     "docs/ATLAS_10_CLASS_DOSSIER.md",
     "docs/TOWERS_PATHWAYS_BRIDGES.md",
     "graphs/atlas_knowledge_graph.dot",
@@ -59,6 +60,10 @@ REQUIRED_FILES = [
     "solvers/prove_prb11_triad_and_prb04_bridges.py",
     "solvers/prove_v4_infinite_doily_skew_cubic_steane.py",
     "solvers/prove_v5_five_front_breakthroughs.py",
+    "solvers/test_quartic_moment_hoggar.py",
+    "solvers/verify_frembs_frame_functions.py",
+    "solvers/export_eprime_lean_certs.py",
+    "solvers/verify_eprime_18240_exact.py",
     "solvers/verify_atlas_integrity.py",
     "lean/lean-toolchain",
     "lean/lakefile.toml",
@@ -87,6 +92,10 @@ REQUIRED_FILES = [
     "lean/PauliContextualityAtlas/QuantumCatalyticSpaceBridge.lean",
     "lean/PauliContextualityAtlas/KochenSpecker3DMinimality.lean",
     "lean/PauliContextualityAtlas/FrembsNonCohomologicalAndVisibility.lean",
+    "lean/PauliContextualityAtlas/QuarticMomentHoggar.lean",
+    "lean/PauliContextualityAtlas/FrembsFrameFunctions.lean",
+    "lean/PauliContextualityAtlas/NonadEPrimeCertsData.lean",
+    "lean/PauliContextualityAtlas/NonadEPrimeCerts.lean",
     "lean/Challenge.lean",
     "lean/Solution.lean",
     "lean/VerifyAxioms.lean",
@@ -102,6 +111,9 @@ REQUIRED_FILES = [
     "results/prb11_triad_and_prb04_bridges.json",
     "results/v4_breakthroughs_report.json",
     "results/v5_five_front_report.json",
+    "results/quartic_moment_hoggar_report.json",
+    "results/frembs_frame_functions_report.json",
+    "results/eprime_18240_exact_report.json",
     ".github/workflows/verify.yml",
     "site/index.html",
     "paper/main.tex",
@@ -120,8 +132,8 @@ def main() -> int:
             errors.append(f"MISSING FILE: {rel}")
 
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    if version != "5.0.0":
-        errors.append(f"Expected VERSION == 5.0.0, found {version!r}")
+    if version != "6.0.0":
+        errors.append(f"Expected VERSION == 6.0.0, found {version!r}")
 
     # Load JSON files
     corpus = json.loads((ROOT / "data/literature_and_repo_corpus.json").read_text(encoding="utf-8"))
@@ -153,8 +165,8 @@ def main() -> int:
         errors.append(f"Expected 82 ladder rows, found {len(tb_doc['degree_ladder'])}")
     if len(tb_doc["towers"]) != 8:
         errors.append(f"Expected 8 towers, found {len(tb_doc['towers'])}")
-    if len(tb_doc["bridges"]) != 22:
-        errors.append(f"Expected 22 bridges, found {len(tb_doc['bridges'])}")
+    if len(tb_doc["bridges"]) != 25:
+        errors.append(f"Expected 25 bridges, found {len(tb_doc['bridges'])}")
     if len(corpus["literature_corpus"]) != 55:
         errors.append(f"Expected 55 literature entries, found {len(corpus['literature_corpus'])}")
     if len(corpus["email_correspondence_threads"]) != 12:
@@ -164,12 +176,12 @@ def main() -> int:
 
     # 3. Knowledge graph integrity + DOT/GraphML parity
     node_ids = [n["id"] for n in kg_doc["nodes"]]
-    if len(node_ids) != len(set(node_ids)) or len(node_ids) != 104:
-        errors.append(f"Expected 104 unique KG nodes, found {len(node_ids)} ({len(set(node_ids))} unique)")
+    if len(node_ids) != len(set(node_ids)) or len(node_ids) != 110:
+        errors.append(f"Expected 110 unique KG nodes, found {len(node_ids)} ({len(set(node_ids))} unique)")
     node_set = set(node_ids)
     edges = kg_doc["edges"]
-    if len(edges) != 144:
-        errors.append(f"Expected 144 KG edges, found {len(edges)}")
+    if len(edges) != 159:
+        errors.append(f"Expected 159 KG edges, found {len(edges)}")
     for e in edges:
         if e["source"] not in node_set or e["target"] not in node_set:
             errors.append(f"Dangling KG edge: {e}")
@@ -212,9 +224,9 @@ def main() -> int:
         return 1
 
     print(
-        "ALL ATLAS v5.0.0 INTEGRITY CHECKS PASSED: "
+        "ALL ATLAS v6.0.0 INTEGRITY CHECKS PASSED: "
         f"120 findings (10x12), 204 domain incidences (77 multi-domain), 55 literature refs, "
-        f"12 email threads, 9 repos, 82 ladder rows (N=2..21), 8 towers, 22 bridges, "
+        f"12 email threads, 9 repos, 82 ladder rows (N=2..21), 8 towers, 25 bridges, "
         f"{len(node_ids)} KG nodes, {len(edges)} KG edges, 0 sorry/admit/native_decide."
     )
     return 0

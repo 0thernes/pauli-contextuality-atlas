@@ -44,7 +44,7 @@
       "lower_bound": 3,
       "upper_bound": 3,
       "exact": true,
-      "status": "Lean 4 zero-choice (PDB QCB-004, 640 optima)"
+      "status": "Lean 4 zero-choice (PDB QCB-004, 640 optima) + UNCONDITIONAL quartic closure max Tr(A^4)/4 = 477 < 525 => d=3 (Lean Thm 36)"
     },
     {
       "N": 3,
@@ -209,7 +209,7 @@
       "lower_bound": 252,
       "upper_bound": 252,
       "exact": true,
-      "status": "Lean 4 bridge + dual int-SDP 18,240 mats (PCL Thm 28)"
+      "status": "EXACT 252 (Lean Thm 38: 56x56 Kronecker-Cholesky soundness + 10/10 pure-kernel MET-SDP certs [968 masks] + 18,240/18,240 exact-int verifier; closes GAP-02)"
     },
     {
       "N": 4,
@@ -1456,6 +1456,54 @@
       "mechanism": "Classifies all 6 ovoids x 32 signs = 192 non-trivial N=2 Cameron-Liebler Boolean frame functions (w=2/4 on 60 stabilizer states, golden-ratio spectrum X^2-X-I=0), collapses N=3 via all 256 Walsh multisets + Ovoid No-Go + exact 7-plane & 6-plane GF(2) affine-plane parity certificates on W(5,2)\\p^perp and W(5,2)\\Q^-(5,2), and shatters the arXiv:2610.26465 1/5 noise visibility wall (3/5 -> 7/17 drop 16/85 on Q^-(7,2)/W(7,2)/Q^+(9,2), <=6,611/19,635 on Q^-(9,2), <1/500 on Q^+(41,2)) in Lean 4 Thm 35.",
       "status": "lean4_verified",
       "artifact": "lean/PauliContextualityAtlas/FrembsNonCohomologicalAndVisibility.lean"
+    },
+    {
+      "id": "BRG-23",
+      "name": "Exhaustive W(3,2) Quartic Closure (max Tr(A^4)/4 = 477 < 525) <-> Discrete Hamburger Ceiling & Z[sqrt(3)] Extremal Poly",
+      "connects_domains": [
+        "DOM-SPEC",
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "Proves the universal discrete Cauchy-Schwarz / Hamburger quartic ceiling 36*beta^2 <= m*(mu_4 - m^2), exhaustively verifies all 32,768 valuations (2,048 gauge orbits) of W(3,2) inside Lean 4's kernel proving max Tr(A_f^4)/4 = 477 < 525 (closing d(W(3,2)) = 3 directly from Okumura's 2 via 4,356 > 3,780!), certifies the exact Z[sqrt(3)] degree-4 extremal polynomial (t^2-6t-3)(t+3)^2, and lifts conditional N=3..5 quartic floors (19, 302, 1516, 6937, 6725) in Lean 4 Thm 36.",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/QuarticMomentHoggar.lean"
+    },
+    {
+      "id": "BRG-24",
+      "name": "Exhaustive 2^60 Unit-Propagation DFS Frembs Stab_2 Classification (0/192/0) <-> Unconditional All-n>=3 Constancy",
+      "connects_domains": [
+        "DOM-COHO",
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "Upgrades Frembs (arXiv:2608.11993) to full necessity and all-n generality inside Lean 4's kernel: proves soundness of a 6-sharded unit-propagation DFS over ALL 2^60 Boolean functions on Stab_2 (60 states, 105 bases) establishing exact counts w=1: 0, w=2: EXACT 192 ovoid-sign functions with (5,20,5) pair-sum signature, w=3: 0; proves elementary 2-case n=3 constancy w in {0,8} via pairwise-anticommuting bound 9 > 7 and Fano packing 315 > 135 (eliminating ALL w=4 supports, canonical or non-canonical!); and proves global constancy for all n>=3 on connected 8D eigenspace covers in Lean 4 Thm 37.",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/FrembsFrameFunctions.lean"
+    },
+    {
+      "id": "BRG-25",
+      "name": "GAP-02 E'_{0,1,2} (d = 252) Zero-Carry Kronecker-Cholesky 10/10 Pure-Kernel MET-SDP <-> 18,240-Matrix Exact Verifier",
+      "connects_domains": [
+        "DOM-SAT",
+        "DOM-SPEC",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "Closes GAP-02 (Theorem 28 d(E'_{0,1,2}) = 252) in zero-Mathlib Lean 4: proves universal exact-integer 56x56 Gershgorin-Cholesky + frustrated-triangle soundness (ePrime_met_sdp_sound), zero-carry Kronecker base-2^45 dot-product equivalence (kronecker_dot_eq_56), and pure-kernel verification of ALL 10/10 hard MET-SDP certificates covering all 968 non-degree-shift masks (288 Type-A orb 41 + 672 Type-B orb 41 + 8 Type-A orb 24, SCALE=256) in Lean 4 Thm 38, paired with standalone zero-float verification of all 18,240/18,240 matrices across all 19 W(5,2) orbits (n<=89).",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/NonadEPrimeCerts.lean"
     }
   ]
 }

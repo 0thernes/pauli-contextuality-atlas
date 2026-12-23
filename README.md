@@ -2,15 +2,29 @@
 
 **Author:** Alexander Stephen Donahue (`Alexander S. Donahue`), Independent Researcher, Spokane, WA, USA  
 **ORCID:** [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648) · **Contact:** `0_0@0thernes.art` · **Portfolio:** [`github.com/0thernes`](https://github.com/0thernes)  
-**Version:** `5.0.0` · **Lean 4.35.0 (`zero-Mathlib`, `35` Theorems, `leanchecker` PASS)** · **Tectonic AMS-LaTeX PDF (`0` warnings)**
+**Version:** `6.0.0` · **Lean 4.35.0 (`zero-Mathlib`, `38` Theorems, `leanchecker` PASS)** · **Tectonic AMS-LaTeX PDF (`0` warnings)**
 
 ---
 
-## Flagship Machine-Checked Breakthroughs (`v5.0.0` — 35 Exported Lean 4 Theorems)
+## Flagship Machine-Checked Breakthroughs (`v6.0.0` — 38 Exported Lean 4 Theorems)
 
-All **35 exported theorems** in [`lean/Solution.lean`](lean/Solution.lean) compile cleanly with **zero Mathlib**, **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero custom axioms**, and pass both **`VerifyAxioms.lean`** (strictly within `[propext, Classical.choice, Quot.sound]`, with Theorem 23 depending on **zero axioms `∅`**, Theorems 6, 9, 27, 30 strictly on **`[propext]`**, and 10 theorems completely free of `Classical.choice`) and independent **`leanchecker --fresh Solution`** (exit `0`).
+All **38 exported theorems** in [`lean/Solution.lean`](lean/Solution.lean) compile cleanly with **zero Mathlib**, **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero custom axioms**, and pass both **`VerifyAxioms.lean`** (strictly within `[propext, Classical.choice, Quot.sound]`, with Theorem 23 depending on **zero axioms `∅`**, Theorems 6, 9, 27, 30 strictly on **`[propext]`**, and 10 theorems completely free of `Classical.choice`) and independent **`leanchecker --fresh Solution`** (exit `0`).
 
-### New Five-Front Breakthroughs in `v5.0.0` (Theorems 31–35)
+### New Exhaustive Closures & `GAP-02` Certification in `v6.0.0` (Theorems 36–38)
+
+1. **Theorem 36 — Unconditional Exhaustive `W(3,2)` Quartic Moment Closure (`max Tr(A_f⁴)/4 = 477 < 525`) & Discrete Hamburger Ceiling** ([`QuarticMomentHoggar.lean`](lean/PauliContextualityAtlas/QuarticMomentHoggar.lean); [`test_quartic_moment_hoggar.py`](solvers/test_quartic_moment_hoggar.py))
+   - Proves the universal discrete Cauchy–Schwarz / Hamburger ceiling $36\beta^2 \le m(\mu_4 - m^2)$ directly in Lean 4.
+   - Exhaustively audits ALL $2^{15} = 32{,}768$ Boolean valuations (`2,048` gauge-fixed orbits) of $W(3,2)$ inside Lean's kernel, proving **$\max_f \mathrm{Tr}(A_f^4)/4 = 477 < 525$** and closing **$d(W(3,2)) = 3$ directly from Okumura's cubic floor `2`** via $4{,}356 > 3{,}780$, alongside the exact $\mathbb{Z}[\sqrt{3}]$ degree-4 extremal polynomial $(t^2 - 6t - 3)(t + 3)^2$ and conditional $N = 3..5$ CSS quartic lifts (`19, 302, 1,516, 6,937, 6,725`).
+
+2. **Theorem 37 — Frembs (`arXiv:2608.11993`) Exhaustive `2⁶⁰` Unit-Propagation DFS Necessity & Unconditional All-$n \ge 3$ Constancy** ([`FrembsFrameFunctions.lean`](lean/PauliContextualityAtlas/FrembsFrameFunctions.lean); [`verify_frembs_frame_functions.py`](solvers/verify_frembs_frame_functions.py))
+   - Closes BOTH remaining holes from Theorem 35: proves soundness of a 6-sharded unit-propagation DFS over **ALL $2^{60}$ arbitrary Boolean functions on $\mathrm{Stab}_2$** (`60` states, `105` bases), establishing exact cardinality `w = 1: 0`, `w = 2: EXACT 192` (`6` ovoids × `32` signs with `(5, 20, 5)` pair-sum signature), `w = 3: 0`.
+   - Proves **unconditional $n = 3$ constancy** (`w ∈ {0, 8}` — eliminating ALL `w = 4` supports, canonical or non-canonical!) via an elementary 2-case refutation (`9 > 7` pairwise-anticommuting bound + `315 > 135` Fano packing) and **all-$n \ge 3$ global constancy** on connected 8D stabilizer eigenspace covers.
+
+3. **Theorem 38 — `GAP-02` CLOSED: Pure-Kernel `E'_{0,1,2}` (`d = 252`) Kronecker-Cholesky Soundness & `10/10` MET-SDP Certificates + `18,240/18,240` Exact Verifier** ([`NonadEPrimeCerts.lean`](lean/PauliContextualityAtlas/NonadEPrimeCerts.lean); [`NonadEPrimeCertsData.lean`](lean/PauliContextualityAtlas/NonadEPrimeCertsData.lean); [`verify_eprime_18240_exact.py`](solvers/verify_eprime_18240_exact.py))
+   - Proves universal exact-integer `56 × 56` Gershgorin–Cholesky + frustrated-triangle soundness (`ePrime_met_sdp_sound`) and zero-carry Kronecker base-$2^{45}$ dot-product equivalence (`kronecker_dot_eq_56`).
+   - Independently verifies inside Lean 4's kernel **ALL `10 / 10` hard MET-SDP certificates** (`cert0..cert9`, covering all `968` non-degree-shift masks: `288` Type-A orb 41 + `672` Type-B orb 41 + `8` Type-A orb 24 at `SCALE = 256`), paired with a standalone zero-float exact-integer verifier certifying **all `18,240 / 18,240` matrices** (`10` MET-SDP + `17,272` degree-shift) across all `19` $W(5,2)$ orbits ($n \le 89$).
+
+### Five-Front Breakthroughs in `v5.0.0` (Theorems 31–35)
 
 1. **Front 1 — Post-Hoggar Quartic-Variance Identity, Universal Section-Square Master Cancellation, & Magic-Ratio-17 `-3` Family** ([`QuarticVarianceAndSectionSquare.lean`](lean/PauliContextualityAtlas/QuarticVarianceAndSectionSquare.lean), Theorem 31; [`prove_v5_five_front_breakthroughs.py`](solvers/prove_v5_five_front_breakthroughs.py))
    - **Exact Commuting-Sum Quartic-Variance Identity (`∀ N`, all 3 polar spaces $W, Q^+, Q^-$):** Proves in cleared-denominator integer arithmetic that $m_4(A_f) = m^2 + \frac{36(L_S-2v)^2}{m} + 16\sum_w (v_w - \bar v)^2$.
@@ -45,13 +59,13 @@ All **35 exported theorems** in [`lean/Solution.lean`](lean/Solution.lean) compi
 
 ---
 
-## Complete Atlas & Dossier Architecture (`v5.0.0`)
+## Complete Atlas & Dossier Architecture (`v6.0.0`)
 
 - **120-Item, 10-Class Diagnostic Dossier:** [`data/atlas_10_class_findings.json`](data/atlas_10_class_findings.json) · [`docs/ATLAS_10_CLASS_DOSSIER.md`](docs/ATLAS_10_CLASS_DOSSIER.md) (`10×12` classes, `204` domain incidences, `77` multi-domain items, `55` primary refs, `12` audited email threads, `9` verified `0thernes` repos)
-- **8 Escalation Towers, 22 Bridges & `82`-Row `N=2..21` Ladder:** [`data/towers_and_bridges.json`](data/towers_and_bridges.json) · [`docs/TOWERS_PATHWAYS_BRIDGES.md`](docs/TOWERS_PATHWAYS_BRIDGES.md)
-- **Interconnected Knowledge Graph (`104` Nodes, `144` Edges):** [`data/knowledge_graph.json`](data/knowledge_graph.json) · [`graphs/atlas_knowledge_graph.dot`](graphs/atlas_knowledge_graph.dot) · [`graphs/atlas_knowledge_graph.graphml`](graphs/atlas_knowledge_graph.graphml)
+- **8 Escalation Towers, 25 Bridges & `82`-Row `N=2..21` Ladder:** [`data/towers_and_bridges.json`](data/towers_and_bridges.json) · [`docs/TOWERS_PATHWAYS_BRIDGES.md`](docs/TOWERS_PATHWAYS_BRIDGES.md)
+- **Interconnected Knowledge Graph (`110` Nodes, `159` Edges):** [`data/knowledge_graph.json`](data/knowledge_graph.json) · [`graphs/atlas_knowledge_graph.dot`](graphs/atlas_knowledge_graph.dot) · [`graphs/atlas_knowledge_graph.graphml`](graphs/atlas_knowledge_graph.graphml)
 - **Interactive Zero-CDN WCAG 2.2 AA Observatory:** [`site/index.html`](site/index.html)
-- **Verified Exact Python Solvers (`13` scripts) & JSON Receipts (`12` reports):** [`solvers/`](solvers/) · [`results/`](results/)
+- **Verified Exact Python Solvers (`17` scripts) & JSON Receipts (`15` reports + `eprime_252_certs.json`):** [`solvers/`](solvers/) · [`results/`](results/)
 - **Compiled AMS-LaTeX Monograph & Frozen Release Artifacts:** [`paper/main.tex`](paper/main.tex) · [`paper/main.pdf`](paper/main.pdf) · [`dist/Donahue_2026_pauli_contextuality_atlas.pdf`](dist/Donahue_2026_pauli_contextuality_atlas.pdf) · [`dist/arxiv_submission.tar.gz`](dist/arxiv_submission.tar.gz)
 - **Honest Claims & Limitations:** [`CLAIMS.md`](CLAIMS.md) · [`LIMITATIONS.md`](LIMITATIONS.md) · [`CHECKSUMS.sha256`](CHECKSUMS.sha256)
 
@@ -68,6 +82,9 @@ python3 solvers/prove_n5_exact_finite_and_spectral_obstructions.py
 python3 solvers/prove_prb11_triad_and_prb04_bridges.py
 python3 solvers/prove_v4_infinite_doily_skew_cubic_steane.py
 python3 solvers/prove_v5_five_front_breakthroughs.py
+python3 solvers/test_quartic_moment_hoggar.py
+python3 solvers/verify_frembs_frame_functions.py
+python3 solvers/verify_eprime_18240_exact.py
 python3 solvers/prove_point_deletion_tower.py
 python3 solvers/audit_wordson_savith_mahibha.py
 

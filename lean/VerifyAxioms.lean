@@ -4,7 +4,7 @@
 import Solution
 
 /-!
-# Axiom Audit (`VerifyAxioms.lean`, v5.0.0 — 38 Machine-Checked Theorems)
+# Axiom Audit (`VerifyAxioms.lean`, v6.0.0 — 38 Machine-Checked Theorems)
 
 Prints exact kernel axioms for all thirty-eight exported theorems in `Solution.lean`.
 Expected output: strictly within Lean's standard axioms `[propext, Classical.choice, Quot.sound]`

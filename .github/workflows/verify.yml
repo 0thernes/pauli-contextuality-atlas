@@ -1,4 +1,4 @@
-name: Verify Atlas v5.0.0, Solvers & 35 Lean 4 Proofs
+name: Verify Atlas v6.0.0, Solvers & 38 Lean 4 Proofs
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
         run: python3 -m pip install --quiet numpy scipy
       - name: Verify SHA-256 release artifact manifest
         run: sha256sum --strict -c CHECKSUMS.sha256
-      - name: Run Atlas v5.0.0 integrity gate
+      - name: Run Atlas v6.0.0 integrity gate
         run: python3 solvers/verify_atlas_integrity.py
       - name: Run PRB-03 960+960 spreads split classifier
         run: python3 solvers/attack_q7plus_960_spreads_splits.py
@@ -38,6 +38,12 @@ jobs:
         run: python3 solvers/prove_v4_infinite_doily_skew_cubic_steane.py
       - name: Run v5.0.0 Five-Front Breakthroughs exact verifier (Quartic, Catalytic, Hoggar, 3D KS, Frembs)
         run: python3 solvers/prove_v5_five_front_breakthroughs.py
+      - name: Run v6.0.0 Track 1 W(3,2) Quartic Moment & Hamburger exact verifier
+        run: python3 solvers/test_quartic_moment_hoggar.py
+      - name: Run v6.0.0 Track 2 Frembs 2^60 Frame-Function DFS & n>=3 Constancy verifier
+        run: python3 solvers/verify_frembs_frame_functions.py
+      - name: Run v6.0.0 Track 3 GAP-02 E'_{0,1,2} 18,240/18,240 zero-float exact verifier
+        run: python3 solvers/verify_eprime_18240_exact.py
       - name: Run Point-Deletion Tower N=2..5 verifier
         run: python3 solvers/prove_point_deletion_tower.py
       - name: Run Wordson-Savith-Mahibha audit verifier
@@ -45,7 +51,7 @@ jobs:
 
   lean4-verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 85
     steps:
       - uses: actions/checkout@v4
       - name: Install elan & Lean 4.35.0
@@ -58,15 +64,19 @@ jobs:
           lake build PauliContextualityAtlas.SpreadSplitsBase
           lake build PauliContextualityAtlas.SpreadSplitsLatin
           lake build PauliContextualityAtlas.SpreadSplitsGreek
+          lake build PauliContextualityAtlas.QuarticMomentHoggar
+          lake build PauliContextualityAtlas.FrembsFrameFunctions
+          lake build PauliContextualityAtlas.NonadEPrimeCertsData
+          lake build PauliContextualityAtlas.NonadEPrimeCerts
           lake build
-      - name: Audit #print axioms on all 35 exported theorems (zero sorry/native_decide)
+      - name: Audit #print axioms on all 38 exported theorems (zero sorry/native_decide)
         working-directory: lean
         run: |
           out=$(lake env lean VerifyAxioms.lean)
           echo "$out"
           cnt=$(echo "$out" | grep -Ec "' (depends on axioms:|does not depend on any axioms)")
           echo "Exported audited theorems: $cnt"
-          test "$cnt" -eq 35
+          test "$cnt" -eq 38
           echo "$out" | grep -q "solve_spreads_960_triality_taxonomy' depends on axioms: \[propext\]"
           echo "$out" | grep -q "solve_one_bit_iiiy_flip_1358' depends on axioms: \[propext\]"
           echo "$out" | grep -q "solve_regular_gf1024_spread_theorem' does not depend on any axioms"
@@ -84,6 +94,9 @@ jobs:
           echo "$out" | grep -q "solve_quantum_catalytic_space_bridge' depends on axioms:"
           echo "$out" | grep -q "solve_kochen_specker_3d_minimality' depends on axioms:"
           echo "$out" | grep -q "solve_frembs_noncohomological_and_visibility' depends on axioms:"
+          echo "$out" | grep -q "solve_quartic_moment_hoggar' depends on axioms:"
+          echo "$out" | grep -q "solve_frembs_frame_functions' depends on axioms:"
+          echo "$out" | grep -q "solve_ePrime_252_met_sdp' depends on axioms:"
           ! echo "$out" | grep -E "sorryAx|ofReduceBool|trustCompiler"
       - name: Independent kernel verification via leanchecker --fresh
         working-directory: lean

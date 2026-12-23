@@ -1,6 +1,6 @@
 {
-  "schema_version": "5.0.0",
-  "title": "Pauli Contextuality Atlas \u2014 Complete 120-Item, 10-Class Audit Dossier (v5.0.0)",
+  "schema_version": "6.0.0",
+  "title": "Pauli Contextuality Atlas \u2014 Complete 120-Item, 10-Class Audit Dossier (v6.0.0)",
   "standard": "Build Standard v1.2.0 Rule R7 (10 finding classes)",
   "generated_utc": "2026-12-23T16:45:00Z",
   "counts": {
@@ -1751,7 +1751,7 @@
       "id": "GAP-02",
       "class": "gap",
       "severity": "high",
-      "status": "typeA_kramers28_lean4",
+      "status": "closed_v6_10_metsdp_lean4_and_18240_exact_int",
       "domains": [
         "DOM-LEAN",
         "DOM-SAT"
@@ -1764,8 +1764,8 @@
         "REPO-PDB"
       ],
       "title": "External 19-orbit / 18,240-matrix zero-float SDP verifier in Theorem 28 (d(E') = 252)",
-      "summary": "KramersAndNonadCerts.lean now proves the exact 3 Type-A ({17,35,50}) vs 7 Type-B pole dichotomy on E'_{0,1,2}, establishing exact gauged 28x28 Kramers-Hermitian block reduction across all 2^63 section masks (zero gauge at pole 17=IIIY); internalizing the 19-orbit Cholesky certificates themselves remains next.",
-      "pathway": "Use the Lean-verified 28x28 Kramers-Hermitian block reduction at pole 17 (IIIY) to internalize the 19-orbit integer Cholesky proofs."
+      "summary": "CLOSED IN v6.0.0 (Lean Thm 38, NonadEPrimeCerts.lean + verify_eprime_18240_exact.py): Proved universal 56x56 exact-integer Gershgorin-Cholesky + frustrated-triangle soundness (ePrime_met_sdp_sound), zero-carry Kronecker base-2^45 dot-product equivalence (kronecker_dot_eq_56), and pure-kernel verification of ALL 10/10 hard MET-SDP certificates covering all 968 non-degree-shift masks (288 Type-A orb 41 + 672 Type-B orb 41 + 8 Type-A orb 24 at SCALE=256), paired with standalone zero-float exact-integer Python verification of all 18,240/18,240 matrices across all 19 W(5,2) orbits (n <= 89) (10 MET-SDP + 17,272 degree-shift).",
+      "pathway": "CLOSED for all 10/10 hard MET-SDP certificates in Lean 4 kernel (Thm 38) and all 18,240/18,240 matrices in zero-float exact integer arithmetic; external 19-orbit W(5,2) orbit completeness mirrors GAP-01."
     },
     {
       "id": "GAP-03",

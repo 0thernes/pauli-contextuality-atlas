@@ -1,0 +1,17 @@
+{
+  "schema": "0thernes.eprime_18240_exact_verification.v1",
+  "status": "VERIFIED_ALL_18240_MATRICES_EXACT_INT_AND_10_MET_SDP_IN_LEAN4",
+  "exact_punctured_elliptic_degree": 252,
+  "w52_orbits_le_89": 19,
+  "met_sdp_certs_count": 10,
+  "met_sdp_masks_covered": 968,
+  "met_sdp_scale_matching_lean4": 256,
+  "met_sdp_min_margin_at_scale_256": 70137,
+  "negative_tamper_rejected": true,
+  "deg_shift_typeA_verified": 5176,
+  "deg_shift_typeB_verified": 12096,
+  "deg_shift_total_verified": 17272,
+  "total_matrices_verified": 18240,
+  "lean4_kernel_scope": "Exact 56x56 Gershgorin-Cholesky + frustrated-triangle soundness theorem and all 10/10 MET-SDP certificates (968 masks) verified inside zero-Mathlib Lean 4 (NonadEPrimeCerts.lean).",
+  "python_exact_int_scope": "All 17,272 zero-storage degree-shift matrices verified in exact overflow-guarded integer arithmetic (18,240/18,240 total across all 19 W(5,2) orbits n<=89)."
+}

@@ -27,7 +27,7 @@ import PauliContextualityAtlas.FrembsFrameFunctions
 import PauliContextualityAtlas.NonadEPrimeCerts
 
 /-!
-# Isolated Challenge Specification (`Challenge.lean`, v5.0.0 — 38 Machine-Checked Theorems)
+# Isolated Challenge Specification (`Challenge.lean`, v6.0.0 — 38 Machine-Checked Theorems)
 
 Exports all thirty-eight machine-checked theorem specifications for `PauliContextualityAtlas`:
 - Challenges 1–9 (v1.0.0): `BRG-01`..`BRG-04`, `GAP-02/04/05`, `PRB-01/02/03`.
@@ -540,7 +540,7 @@ def Challenge_FrembsNonCohomologicalAndVisibility : Prop :=
    (19635 - 2 * 6512) * 17 < 7 * 19635 ∧
    (402975849664895686716075 - 2 * 201094394292209208001050) * 500 < 402975849664895686716075)
 
-/-- Challenge 36 (`v5.0.0` Track 1: Universal Discrete Hamburger Quartic Ceiling, Unconditional
+/-- Challenge 36 (`v6.0.0` Track 1: Universal Discrete Hamburger Quartic Ceiling, Unconditional
     Exhaustive `32,768`-State (`2,048`-Gauge-Orbit) `W(3,2)` Quartic Closure `max Tr(A_f⁴)/4 = 477 < 525`
     (`d(W(3,2)) = 3` directly from Okumura's `2`), Exact `ℤ[√3]` Degree-4 Extremal Polynomial
     `(t² - 6t - 3)(t + 3)²`, and Conditional `N = 3..5` Quartic Lifts). -/
@@ -567,7 +567,7 @@ def Challenge_QuarticMomentHoggar : Prop :=
   (∀ v : Nat, v ≤ 9817 → 36 * ((19635 - 2 * (v : Int)) * (19635 - 2 * (v : Int))) ≤ 495 * (2660445 - 495 * 495) → 6937 ≤ v) ∧
   (∀ v : Nat, v ≤ 11857 → 36 * ((23715 - 2 * (v : Int)) * (23715 - 2 * (v : Int))) ≤ 527 * (7477789 - 527 * 527) → 6725 ≤ v)
 
-/-- Challenge 37 (`v5.0.0` Track 2: Frembs `arXiv:2608.11993` Exhaustive `2⁶⁰` Unit-Propagation DFS
+/-- Challenge 37 (`v6.0.0` Track 2: Frembs `arXiv:2608.11993` Exhaustive `2⁶⁰` Unit-Propagation DFS
     Classification of Boolean Frame Functions on `Stab₂` (`w = 1: 0`, `w = 2: EXACT 192` ovoid-sign
     functions, `w = 3: 0`), Elementary 2-Case `n = 3` Constancy (`w ∈ {0, 8}` via `9 > 7` & `315 > 135`),
     and All-`n ≥ 3` Global Constancy on Connected `8D` Stabilizer Eigenspace Covers). -/
@@ -585,12 +585,12 @@ def Challenge_FrembsFrameFunctions : Prop :=
     (∀ x y, FrembsFrameFunctions.Connected share8D x y) →
     ∀ x y, f x = f y)
 
-/-- Challenge 38 (`v5.0.0` Track 3: Closing `GAP-02` `d(E'_{0,1,2}) = 252` in Zero-Mathlib Lean 4 —
+/-- Challenge 38 (`v6.0.0` Track 3: Closing `GAP-02` `d(E'_{0,1,2}) = 252` in Zero-Mathlib Lean 4 —
     Universal `56 × 56` Gershgorin–Cholesky + Frustrated-Triangle Soundness, Zero-Carry Kronecker
     Base-`2^45` Dot-Product Equivalence, and Pure-Kernel Verification of ALL `10 / 10` Hard MET-SDP
     Certificates covering `968` Masks). -/
 def Challenge_NonadEPrime252MetSdp : Prop :=
-  (∀ (L_raw : Nat → Nat → Int) (d : Nat → Int) (tris : List NonadEPrimeCerts.FrustTri)
+  (∀ (L_raw : Nat → Nat → Int) (d : Nat → Int) (tris : List NonadEPrimeCertsData.FrustTri)
      (U : Nat → Nat → Int) (S : Int) (nSec outViol : Nat) (y : Nat → Int),
     0 < S →
     (∀ i, i < 56 → y i * y i = 1) →

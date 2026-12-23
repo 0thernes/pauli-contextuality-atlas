@@ -4,7 +4,7 @@
 import Challenge
 
 /-!
-# Constructive Solutions (`Solution.lean`, v5.0.0 — 38 Machine-Checked Theorems)
+# Constructive Solutions (`Solution.lean`, v6.0.0 — 38 Machine-Checked Theorems)
 
 Discharges all thirty-eight `Challenge.lean` theorems strictly within Lean's standard axioms
 `[propext, Classical.choice, Quot.sound]` (zero `sorry`, zero `admit`, zero `native_decide`,
