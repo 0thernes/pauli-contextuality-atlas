@@ -4,9 +4,9 @@
 import Solution
 
 /-!
-# Axiom Audit (`VerifyAxioms.lean`, v2.0.0 — 18 Machine-Checked Theorems)
+# Axiom Audit (`VerifyAxioms.lean`, v3.0.0 — 24 Machine-Checked Theorems)
 
-Prints exact kernel axioms for all eighteen exported theorems in `Solution.lean`.
+Prints exact kernel axioms for all twenty-four exported theorems in `Solution.lean`.
 Expected output: strictly within Lean's standard axioms `[propext, Classical.choice, Quot.sound]`
 (ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`).
 -/
@@ -29,3 +29,9 @@ Expected output: strictly within Lean's standard axioms `[propext, Classical.cho
 #print axioms PauliContextualityAtlas.Solution.solve_highdim_world_records_and_wsm_op7
 #print axioms PauliContextualityAtlas.Solution.solve_pentagon_real_solid_and_doily_stack
 #print axioms PauliContextualityAtlas.Solution.solve_hypergram_game_and_visibility
+#print axioms PauliContextualityAtlas.Solution.solve_five_qubit_n12_records_and_even_n_obstruction
+#print axioms PauliContextualityAtlas.Solution.solve_five_qubit_7000_floor_and_six_qubit_phase_transition
+#print axioms PauliContextualityAtlas.Solution.solve_hyperbolic_triple_infinite_nogo
+#print axioms PauliContextualityAtlas.Solution.solve_parabolic_bridge_and_w72_elimination
+#print axioms PauliContextualityAtlas.Solution.solve_regular_gf1024_spread_theorem
+#print axioms PauliContextualityAtlas.Solution.solve_five_qubit_fano_and_coset_reduction

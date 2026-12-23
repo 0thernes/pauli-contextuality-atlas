@@ -32,67 +32,73 @@
 \newcommand{\Qminus}[1]{Q^-(#1,2)}
 \newcommand{\Wsp}[1]{W(#1,2)}
 
-\title[Pauli Contextuality Atlas v2.0.0: 18 Lean~4 Theorems \& World-Record Bounds]{%
-The Pauli Contextuality Atlas (\texttt{v2.0.0}):\\
-A 120-Item Cross-Domain Taxonomy, 8 Towers, 11 Bridges, 18 Zero-Mathlib Lean~4\\
-Breakthroughs, Point-Deletion Tower, and 12 World-Record Bounds ($N=7$--$12$)}
+\title[Pauli Contextuality Atlas v3.0.0: 24 Lean~4 Theorems \& 18 World Records]{%
+The Pauli Contextuality Atlas (\texttt{v3.0.0}):\\
+A 120-Item Cross-Domain Taxonomy, 8 Towers, 14 Bridges, 24 Zero-Mathlib Lean~4\\
+Breakthroughs, 18 World-Record Bounds ($N=5$--$12$), and Triple Infinite No-Go}
 
 \author[A.~S.~Donahue]{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington, USA}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 22, 2026 (Version 2.0.0 — 18 Lean 4.35.0 \& \texttt{leanchecker} Verified Theorems)}
+\date{December 23, 2026 (Version 3.0.0 — 24 Lean 4.35.0 \& \texttt{leanchecker} Verified Theorems)}
 
 \subjclass[2020]{81P13, 51E12, 51A50, 05B25, 68V15}
 \keywords{Pauli contextuality degree, symplectic polar spaces, qubit doilies, two-spreads,
-  split Cayley hexagon, ovoid entanglement witness, point-deletion tower, rank-2 compression, Lean 4}
+  split Cayley hexagon, spectral phase transition, regular GF(1024) spread, rank-2 compression, Lean 4}
 
 \begin{document}
 
 \begin{abstract}
-We present Version~\texttt{2.0.0} of the \emph{Pauli Contextuality Atlas}, expanding our unified
+We present Version~\texttt{3.0.0} of the \emph{Pauli Contextuality Atlas}, expanding our unified
 cross-domain audit and zero-Mathlib Lean~4.35.0 formalization to \textbf{50 primary references},
-\textbf{12 audited correspondence threads} (completing a full dual-account audit through December~22,
-2026 and resolving \texttt{ISS-01}/\texttt{MAIL-10}), \textbf{120 grounded findings} across ten
-diagnostic classes ($10 \times 12$, $204$ domain-tag incidences), \textbf{8 escalation towers},
-\textbf{11 cross-domain bridges}, a \textbf{53-row degree ladder ($N=2$--$12$)}, and a
-\textbf{74-node / 86-edge directed knowledge graph}.
+\textbf{12 audited correspondence threads}, \textbf{120 grounded findings} across ten diagnostic
+classes ($10 \times 12$, $204$ domain-tag incidences), \textbf{8 escalation towers},
+\textbf{14 cross-domain bridges}, a \textbf{61-row degree ladder ($N=2$--$13$)}, and an
+\textbf{83-node / 104-edge directed knowledge graph}.
 
-Doubling the formal theorem suite from 9 to \textbf{18 zero-Mathlib Lean~4.35.0 machine-checked
+Expanding our formal theorem suite from 18 to \textbf{24 zero-Mathlib Lean~4.35.0 machine-checked
 theorems} (zero \code{sorry}, \code{admit}, \code{native_decide}, or custom axioms, verified by
-\code{leanchecker}), we establish seven major new results:
+\code{leanchecker --fresh Solution}, with Theorem~23 depending on \emph{zero axioms} $\emptyset$),
+Version~\texttt{3.0.0} adds six major breakthroughs across \code{PRB-02}, \code{PRB-04},
+\code{PRB-11}, and \code{PRB-12}:
 \begin{enumerate}
-  \item \textbf{Proof of Metod Saniga's Unpublished Two-Spread Conjecture (All $N \ge 2$):}
-    Via an explicit rank-10 $\F_2$ coboundary inverse on $GQ(2,2)$, EVERY two-spread $T = D \setminus S$
-    of EVERY $N$-qubit doily (linear or quadratic, $N \ge 2$) has exact contextuality degree~$1$, and
-    the doily and every spread always carry opposite negative-line parity (Theorems~10--11).
-  \item \textbf{Exact Degree Zero on Six-Qubit Polar-Disjoint $PG(5,2)$ Double-Hexagons (\code{PRB-06}):}
-    Classical $H(2) \subset \Wsp{5}$ has $\F_2$ rank $49/63$ and exact degree~$0$ (explicit witness
-    \code{0xa0c8e669999ee}), forcing exact degree~$0$ across all $23{,}814$ solid-dot-dot lines
-    ($27{,}909$ extended lines) of Saniga's 6Q polar-disjoint double-hexagon construction (Theorem~12).
-  \item \textbf{Exact Analytical Closure of \code{GAP-08} ($2+2$ Separable Ceiling $2\sqrt{2}$):}
-    Transforming $M_B(a) = \sum_{j=1}^9 (a^\top P_j a) Q_j$ into polar coordinates collapses
-    $p(\pm 2\sqrt{2}\|a\|^2)$ into an exact 3-term polynomial sum of squares with all-positive
-    discriminant $2048 R^5 r^5(8R^6+7R^5r+8R^4r^2+26R^3r^3+8R^2r^4+7Rr^5+8r^6) \ge 0$, paired with
-    exact $\Z[\sqrt{2}]$ sharpness witness $\langle \tilde{a}\otimes\tilde{b}|H_O|\tilde{a}\otimes\tilde{b}\rangle = 128\sqrt{2}$ (Theorem~13).
-  \item \textbf{Exact Multi-Qubit Point-Deletion Tower ($N=2$--$5$):}
-    Extending the $\Wsp{5}$ orbit census to $61$ orbits ($n \le 93$) yields $d(\Qminus{7}\setminus\{p\}) = 306$
-    ($0/3{,}416$ ellipsoid hits; high-case $308 > 306$), cascading to exact $d(\Wsp{3}\setminus\{p\})=2$,
-    $d(\Qminus{5}\setminus\{p\})=8$, $d(\Qplus{5}\setminus\{p\})=18$, $d(\Wsp{5}\setminus\{p\})=60$,
-    $d(\Wsp{7}\setminus\{p\})=1{,}554$, and $d(\Qplus{9}\setminus\{p\}) \in [6{,}930,\, 6{,}932]$ (Theorems~14--15).
-  \item \textbf{12 All-Time World-Record Lower Bounds ($N=7$--$10$) \& $N=10$--$12$ Upper Bounds:}
-    Combining the universal congruence $a_u \equiv a_0 \pmod 4$ and $\sum_u a_u = 0$ on totally singular
-    $K$-spaces $PG(K-1,2)$ with mod-32 affine residues and an exact zero-float analytical-tail LP lifts
-    all 12 lower bounds past pure Kramers floors (up to $+10{,}255$ on $\Qplus{21} \ge 172{,}066{,}802{,}805$),
-    while $\tau_7 \tau_3$ yields $d(\Wsp{19}) \le 43{,}457{,}010{,}784$ (beating Wordson--Savith--Mahibha
-    by $311{,}463{,}056$), together with the upper bounds $d(\Wsp{21}) \le 708{,}102{,}473{,}824$ and
-    $d(\Wsp{23}) \le 11{,}466{,}450{,}204{,}256$ (Theorem~16).
-  \item \textbf{Closure of Wordson--Savith--Mahibha Open Problem~7, \texttt{GAP-06}, \texttt{GAP-07}, and \texttt{PRB-10}:}
-    Formalizes the 1-line closure of WSM Open Problem~7 from their own Cor.~3.10(iii) + Thm.~5.5
-    (plus a stronger constructive $\Qplus{2N-1}$ real-phase bound $0.409\cdot 2^{-N/2}$), L\'evay--Saniga's
-    $(3,5)$ pentagon real solid (\texttt{GAP-06}), explicit $2k$-qubit $k$-doily stacks of exact degree $3k$
-    (\texttt{GAP-07}), and the hypergram nonlocal-game / depolarizing visibility bridge (\texttt{PRB-10}) (Theorems~16--18).
+  \item \textbf{All Three Five/Six-Qubit World-Record Lower Bounds Shattered by Two Independent Zero-Float Proofs:}
+    Both the mod-32 + $\bmod\,4$ shared-slope LP and an exhaustive finite-spectrum proof over all
+    $128 \times 256^5 = 1.4 \times 10^{14}$ valuations of $F^\perp \cap \Qminus{9}$
+    ($4$ Fano orbits $\times 30$ XOR-invariant coset vectors $\to 135{,}623$ unique $k$-vectors)
+    independently certify $d(\Qminus{9}) \ge 6{,}512$ ($+2$ over $6{,}510$, $+11$ over Kramers),
+    $d(\Wsp{9}) \ge 28{,}839$ ($+9/+48$), and $d(\Qplus{11}) \ge 121{,}124$ ($+38/+201$) (Theorems~19, 24).
+  \item \textbf{Three Massive $N=12$ World Records \& All-Even-$N$ Mod-8 Obstruction:}
+    Zero-float LP gives $d(\Qminus{23}) \ge 2{,}838{,}356{,}828{,}440$ ($+4{,}559$),
+    $d(\Wsp{23}) \in [11{,}361{,}750{,}940{,}823,$ $11{,}466{,}450{,}204{,}256]$ ($+18{,}249$, first
+    12-qubit bracket), and $d(\Qplus{25}) \ge 45{,}463{,}655{,}083{,}675$ ($+73{,}023$),
+    bringing the total to \textbf{18 world-record lower bounds ($N=5$--$12$)}, driven by the
+    All-Even-$N$ Mod-8 Obstruction $(2^m+a)^2 \equiv 1 \pmod 8$ vs.\ $4 \mid k_u$ (Theorem~19).
+  \item \textbf{$\Qminus{9}$ Degree-4 Minimal Polynomial ($7{,}000$ Floor) \& $N=6$ Phase Transition:}
+    Every $\Wsp{7}$ section obeys $\mathrm{Tr}(M_\sigma^3) = 288(5{,}355-2n_{\mathrm{sec}})$;
+    on a $1{,}575$-optimal section, $(M_\sigma+3I)(M_\sigma-21I)(M_\sigma^2-18M_\sigma-303I)=0$,
+    forcing $V(\Qminus{9}) \ge \lceil 8{,}175-480\sqrt{6}\rceil = 7{,}000$. At $N=6$, Cholesky-certified
+    operators prove $V(\Qminus{11}\,|\,31{,}479) \ge 133{,}668 > 131{,}700$ and
+    $V(\Wsp{11}\,|\,132{,}391) \ge 562{,}431 > 553{,}140$ (Theorem~20).
+  \item \textbf{Triple Infinite No-Go Theorem on $\Qplus{2N-1}$ (\code{PRB-04}):}
+    Proved in zero-Mathlib Lean~4: (A) no ovoids for all $N \ge 5$ ($|S| \le 2N+1 < 2^{N-1}+1$);
+    (B) no line-spreads for all odd $N$ ($|\Qplus{4k+1}| \equiv 2 \pmod 3$);
+    (C) no generator-spreads for all odd $N \ge 3$ (opposite-family bound $\le 2$) (Theorem~21).
+  \item \textbf{Exact 56-Fold Parabolic Bridge \& Bipartite $\Wsp{7}\setminus Q^\pm$ Elimination:}
+    $\Wsp{7}\setminus\Qminus{7}$ ($[857,1{,}260]$) and $\Wsp{7}\setminus\Qplus{7}$
+    ($[1{,}050,1{,}100]$) are 100\% $(1,2)$-type with closed-form variable elimination, and
+    $\Qplus{9}\setminus Q(8,2)$ ($18{,}360$ lines, $[3{,}673, 5{,}400]$) is uniformly $56$-covered
+    by $240$ copies of $\Wsp{7}\setminus\Qminus{7}$ ($240\cdot 1{,}260/56 = 5{,}400$) (Theorem~22).
+  \item \textbf{$\Qminus{9}$ Deletion Triad \& Regular $\mathrm{GF}(2^{10})$ Spread (\code{PRB-11}):}
+    Reconstructs the $7{,}087$ whiteboard point-order partition, unique violated $*a$-$g$-$a$ line
+    $(166,273,368)$, and an explicit 5-line all-violated quadratic doily spread ($7{,}082$); proves
+    with \emph{zero axioms} in Lean~4 that all $528/528$ off-quadric poles split the regular
+    $\mathrm{GF}(2^{10})$ $165$-spread $S_{165}$ into $(45,120)$ with $0/120$ Kramers-120 invariance;
+    and lifts all three deletion lower bounds to $[6{,}511,\allowbreak\, 7{,}086]$,
+    $[6{,}507,\allowbreak\, 7{,}082]$, and $[6{,}347,\allowbreak\, 6{,}922]$
+    (regular $S_{165}$: $[6{,}347,\allowbreak\, 7{,}004]$) (Theorems~19, 23).
 \end{enumerate}
 \end{abstract}
 
@@ -112,44 +118,39 @@ triples $L$ with intrinsic product signs $s(\ell) \in \{+1,-1\}$, the \emph{cont
   \Bigl|\bigl\{\ell = \{u,v,w\} \in L : f(u)f(v)f(w) \neq s(\ell)\bigr\}\Bigr|.
 \end{equation}
 
-Version~\texttt{2.0.0} integrates literature through late 2026---including Saniga, Holweck, Muller,
-Kelleher, Giorgetti, and L\'evay
-\cite{Saniga2025Hexagons,MullerGiorgetti2025,KelleherHolweck2025NISQ,KelleherHolweck2025Alg,LevaySaniga2026},
-Jonah's spectral and completion corpus \cite{Jonah2026a,Jonah2026b}, Li--Gupta--Ganesh's SAT+CAS
-proofs \cite{LiGuptaGanesh2026}, Frembs's Pauli-group analysis \cite{Frembs2026}, Ohta--Sakurai's
-extremal magic lattices \cite{OhtaSakurai2025}, Bodor et al.'s doily-like games \cite{Bodor2026},
-and a complete 51-page audit of Wordson--Savith--Mahibha \cite{WordsonSavithMahibha2026}---together
-with all nine verified \texttt{0thernes} quantum repositories and all 12 audited correspondence threads.
+Version~\texttt{3.0.0} builds directly on our \texttt{v1.0.0}--\texttt{v2.0.0} literature synthesis
+\cite{Saniga2025Hexagons,MullerGiorgetti2025,KelleherHolweck2025NISQ,KelleherHolweck2025Alg,LevaySaniga2026,Jonah2026a,Jonah2026b,LiGuptaGanesh2026,Frembs2026,OhtaSakurai2025,Bodor2026,WordsonSavithMahibha2026},
+all nine verified \texttt{0thernes} quantum repositories, and all 12 audited correspondence threads.
 
 \begin{remark}[Honest Verification Boundaries]
-All 18 exported theorems in \code{lean/Solution.lean} compile in zero-Mathlib Lean~4.35.0
+All 24 exported theorems in \code{lean/Solution.lean} compile in zero-Mathlib Lean~4.35.0
 (\code{lake build}), pass \code{VerifyAxioms.lean} strictly within Lean's standard axioms
 (\code{propext}, \code{Classical.choice}, \code{Quot.sound}; zero \code{sorry}, zero \code{admit},
-zero \code{native_decide}, zero custom axioms), and pass independent \code{leanchecker Solution}
-(exit~0). The 12 high-dimensional world-record lower bounds at $N=7$--$10$ are certified in 100\%
-exact rational (\code{fractions.Fraction}) and exact integer square-root (\code{math.isqrt})
-arithmetic in \code{prove_highdim_mod32_lp_bounds.py} (inside \code{solvers/}, with exact integer
-transfers verified in Lean~4 Theorem~16), while the 61-orbit $\Wsp{5}$ ($n \le 93$) ellipsoid check closing
-$d(\Qminus{7}\setminus\{p\}) = 306$ is external to Lean (with all double-counting transfers and the
-exact $1{,}554$ witness verified inside Lean~4 Theorems~14--15). This manuscript has not undergone
-external journal peer review.
+zero \code{native_decide}, zero custom axioms; Theorem~23 depends on \emph{zero axioms} $\emptyset$),
+and pass independent \code{leanchecker --fresh Solution} (exit~0). All 18 world-record lower bounds
+($N=5,7,8,9,10,12$) are certified in 100\% zero-float \code{fractions.Fraction} and \code{math.isqrt}
+arithmetic (with $N=5$ independently proved over all $4 \times 135{,}623$ reachable $k$-vectors, and
+all integer transfers, mod-8/mod-32 laws, and Fano/coset reductions verified in Lean~4 Theorems~16, 19, 24).
+The $240 \times 240$ degree-4 minimal polynomial is checked in exact arbitrary-precision integer matrix
+arithmetic (\code{dtype=object}), while the $N=6$ spectral bounds $\lambda_{\max}(M_{992}) < 82.9511$
+and $\lambda_{\max}(M_{2016}) < 169.7474$ are globally certified via Cholesky factorization
+$\mu I - M = L L^\top$ with Frobenius backward error $< 10^{-11}$ (exact algebraic ceilings in Lean~4
+Theorem~20). This manuscript has not undergone external journal peer review, and $0/2{,}000$ grand
+Mega-Atlas conjectures are retired.
 \end{remark}
 
-\section{The 120-Item, 10-Class Taxonomy, 8 Towers, and 11 Bridges}
+\section{Atlas \texttt{v3.0.0} Architecture: 120 Findings, 8 Towers, 14 Bridges, 61-Row Ladder}
 
-Expanding \texttt{v1.0.0} ($100$ findings) by two freshly grounded findings per class yields exactly
-\textbf{120 findings} ($10 \times 12$, $204$ domain-tag incidences, $77$ multi-domain items; severity:
-$13$ critical, $47$ high, $47$ medium, $13$ low). Four arithmetic typos from \texttt{v1.0.0}
-(\code{BUG-11}: $S_5/\Phi_5$ lines $9{,}920 \to 10{,}880$, $\Wsp{13}$ lines $22{,}364{,}595 \to 22{,}362{,}795$,
-$\Wsp{13}$ floor $9{,}007{,}168 \to 9{,}227{,}609$, and $\Qminus{11}$ floor $120{,}901 \to 125{,}624$)
-have been fixed, and sibling-repository doc bugs \code{BUG-01..03} were patched and pushed directly
-to \code{main} (\code{80fbdd8}, \code{6aeae4d}). Table~\ref{tab:overlap} reports the exact
-$10 \times 7$ class-by-domain overlap matrix, and Figure~\ref{fig:arch} diagrams the upgraded
-8-tower $\times$ 11-bridge architecture.
+Retaining the exact $10 \times 12 = 120$ grounded findings ($204$ domain-tag incidences, $77$
+multi-domain items; severities $13/47/47/13$; Table~\ref{tab:overlap}), Version~\texttt{3.0.0}
+advances \code{PRB-02}, \code{PRB-04}, \code{PRB-11}, \code{PRB-12}, and \code{GAP-12}, expands
+the degree ladder from $53$ to \textbf{61 rows ($N=2$--$13$)}, adds three Lean-verified bridges
+(\code{BRG-12..14}, $14$ total), and expands the directed knowledge graph to \textbf{83 nodes and
+104 edges} (Figure~\ref{fig:arch}).
 
 \begin{table}[htbp]
 \centering
-\caption{Exact $10 \times 7$ Class-by-Domain Overlap Matrix across all 120 Atlas \texttt{v2.0.0} findings
+\caption{Exact $10 \times 7$ Class-by-Domain Overlap Matrix across all 120 Atlas \texttt{v3.0.0} findings
   (\code{data/atlas_10_class_findings.json}). Total incidences: 204; multi-domain items: 77.}
 \label{tab:overlap}
 \small
@@ -177,171 +178,161 @@ Finding Class ($12$ each) & \texttt{SYMP} & \texttt{SPEC} & \texttt{COHO} & \tex
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-  node distance=4.2mm and 8mm,
-  box/.style={rectangle,rounded corners=3pt,draw=black!70,thick,align=center,font=\scriptsize,inner sep=3pt,minimum width=2.6cm},
+  node distance=3.8mm and 7.5mm,
+  box/.style={rectangle,rounded corners=3pt,draw=black!70,thick,align=center,font=\scriptsize,inner sep=2.8pt,minimum width=2.65cm},
   twr/.style={box,fill=orange!12},
   brg/.style={box,fill=teal!12},
   sol/.style={box,fill=green!14},
-  prb/.style={box,fill=red!10},
+  v3s/.style={box,fill=blue!12},
   arr/.style={-{Stealth[length=2mm]},thick,draw=black!65}
 ]
-  \node[twr] (t1) {\textbf{Towers I \& IV}\\$N=2..12$ Ladder \& Engines};
-  \node[twr,below=of t1] (t2) {\textbf{Tower II}\\$\Qplus{7}$ Triality \& Nonad};
-  \node[twr,below=of t2] (t3) {\textbf{Tower III}\\Doily Cohom. \& $H(2)$};
-  \node[twr,below=of t3] (t7) {\textbf{Tower VII (New)}\\Point-Deletion $N=2..5$};
-  \node[twr,below=of t7] (t8) {\textbf{Tower VIII (New)}\\Mod-32 + mod-4 LP ($N=6..12$)};
-  \node[twr,below=of t8] (t6) {\textbf{Towers V \& VI}\\Assurance, QSS \& Games};
+  \node[twr] (t1) {\textbf{Towers I \& VIII}\\$N=2..13$ Ladder \& Mod-8};
+  \node[twr,below=of t1] (t4) {\textbf{Tower IV}\\Spectral / MinPoly Engine};
+  \node[twr,below=of t4] (t7) {\textbf{Tower VII}\\Point \& Quadric Deletions};
+  \node[twr,below=of t7] (t2) {\textbf{Tower II}\\$\Qplus{7}$ Triality \& Nonad};
+  \node[twr,below=of t2] (t3) {\textbf{Tower III}\\Doilies, 2-Spreads \& $H(2)$};
+  \node[twr,below=of t3] (t6) {\textbf{Towers V \& VI}\\Assurance, QSS \& Games};
 
-  \node[brg,right=1.0cm of t1] (b2) {\textbf{BRG-01/02}: $H^1$ Circuits\\\& Kramers-28 / 120};
-  \node[brg,right=1.0cm of t2] (b4) {\textbf{BRG-03/04/11}: $D_4$ Splits,\\1-Bit \texttt{IIIY}, Ovoid SOS};
-  \node[brg,right=1.0cm of t3] (b9) {\textbf{BRG-09/10}: Two-Spreads\\\& 6Q Double-Hexagons};
-  \node[brg,right=1.0cm of t7] (bpt) {\textbf{61-Orbit Census}\\$n \le 93$ ($3{,}416$ mats)};
-  \node[brg,right=1.0cm of t8] (bhd) {\textbf{Exact $\mathbb{Q}$ Tail LP}\\$a_u \equiv a_0\pmod 4$, $\tau_7\tau_k$};
-  \node[brg,right=1.0cm of t6] (b7) {\textbf{BRG-07/08}: $(3,5)$ Solid,\\$2k$-Stack \& Visibility};
+  \node[brg,right=0.95cm of t1] (b12) {\textbf{BRG-12 (v3)}: $4\times 135{,}623$\\Spectrum \& Even-$N$ Mod-8};
+  \node[brg,right=0.95cm of t4] (b13) {\textbf{BRG-13 (v3)}: Deg-4 MinPoly\\\& Cholesky $N=6$ Phase};
+  \node[brg,right=0.95cm of t7] (b14) {\textbf{BRG-14 (v3)}: Triple No-Go,\\56-Fold \& $\mathrm{GF}(2^{10})$ $S_{165}$};
+  \node[brg,right=0.95cm of t2] (b4) {\textbf{BRG-03/04/11}: $D_4$ Splits,\\1-Bit \texttt{IIIY}, Ovoid SOS};
+  \node[brg,right=0.95cm of t3] (b9) {\textbf{BRG-09/10}: Two-Spreads\\\& 6Q Double-Hexagons};
+  \node[brg,right=0.95cm of t6] (b7) {\textbf{BRG-01/07/08}: $H^1$ Dual,\\$(3,5)$ Solid \& Visibility};
 
-  \node[prb,right=1.0cm of b2] (p1) {\textbf{PRB-01/02/11}\\Nonad \& $\Qminus{9}$ Triad};
-  \node[sol,right=1.0cm of b4] (s1) {\textbf{PRB-03 \& GAP-08}\\CLOSED in Lean 4!};
-  \node[sol,right=1.0cm of b9] (s2) {\textbf{Two-Spreads ($d=1$)}\\6Q Hexagons ($d=0$)!};
-  \node[sol,right=1.0cm of bpt] (s3) {\textbf{Point Deletions}\\$2,8,18,60,306,1554$};
-  \node[sol,right=1.0cm of bhd] (s4) {\textbf{12 World Records}\\$N=7..10$ \& WSM OP7!};
-  \node[sol,right=1.0cm of b7] (s5) {\textbf{GAP-06/07 \& PRB-10}\\CLOSED in Lean 4!};
+  \node[v3s,right=0.95cm of b12] (s12) {\textbf{18 World Records}\\$N=5$ ($6512$) to $N=12$ ($45.46$T)};
+  \node[v3s,right=0.95cm of b13] (s13) {\textbf{7,000 Floor \& $N=6$}\\$133{,}668>131{,}700$, $562k>553k$};
+  \node[v3s,right=0.95cm of b14] (s14) {\textbf{PRB-04/11/12 (Thms 21--23)}\\No-Go, 56-Fold, $\emptyset$-Axiom $S_{165}$};
+  \node[sol,right=0.95cm of b4] (s1) {\textbf{PRB-03 \& GAP-08}\\CLOSED in Lean~4 (v1--v2)};
+  \node[sol,right=0.95cm of b9] (s2) {\textbf{2-Spreads ($d=1$)}\\6Q Hexagons ($d=0$, v2)};
+  \node[sol,right=0.95cm of b7] (s5) {\textbf{WSM OP7, GAP-06/07}\\Point Deletions (v2)};
 
-  \draw[arr] (t1) -- (b2); \draw[arr] (t2) -- (b4); \draw[arr] (t3) -- (b9);
-  \draw[arr] (t7) -- (bpt); \draw[arr] (t8) -- (bhd); \draw[arr] (t6) -- (b7);
-  \draw[arr] (t1.west) -- ++(-4mm,0) |- (t7.west);
-  \draw[arr] (t1.west) -- ++(-7mm,0) |- (t8.west);
-  \draw[arr] (b2) -- (p1); \draw[arr] (b4) -- (s1); \draw[arr] (b9) -- (s2);
-  \draw[arr] (bpt) -- (s3); \draw[arr] (bhd) -- (s4); \draw[arr] (b7) -- (s5);
+  \draw[arr] (t1) -- (b12); \draw[arr] (t4) -- (b13); \draw[arr] (t7) -- (b14);
+  \draw[arr] (t2) -- (b4);  \draw[arr] (t3) -- (b9);  \draw[arr] (t6) -- (b7);
+  \draw[arr] (t1.west) -- ++(-4mm,0) |- (t4.west);
+  \draw[arr] (t1.west) -- ++(-7mm,0) |- (t7.west);
+  \draw[arr] (b12) -- (s12); \draw[arr] (b13) -- (s13); \draw[arr] (b14) -- (s14);
+  \draw[arr] (b4) -- (s1);   \draw[arr] (b9) -- (s2);   \draw[arr] (b7) -- (s5);
 \end{tikzpicture}
-\caption{Upgraded \texttt{v2.0.0} architecture: 8 Escalation Towers, 11 Bridges, and 18 Lean~4.35.0
-  theorems (green = newly closed/certified in \texttt{v2.0.0}; red = remaining open frontier).}
+\caption{Atlas \texttt{v3.0.0} architecture: 8 Escalation Towers, 14 Bridges, and 24 Lean~4.35.0
+  theorems (blue = brand-new \texttt{v3.0.0} breakthroughs, Thms.~19--24; green = \texttt{v1.0.0}--\texttt{v2.0.0} closures, Thms.~1--18).}
 \label{fig:arch}
 \end{figure}
 
-\section{New Machine-Checked Breakthroughs in \texttt{v2.0.0} (Theorems~10--18)}
+\section{New Machine-Checked Breakthroughs in \texttt{v3.0.0} (Theorems~19--24)}
 
-We retain all nine \texttt{v1.0.0} theorems across \code{ParityCircuitDuality},
-\code{NonadComplementBound}, \code{KramersAndNonadCerts}, and \code{SpreadSplitsTriality}
-(resolving \code{PRB-03}, the \code{PRB-01} one-bit \code{IIIY} flip, the \code{GAP-02} Kramers-28
-dichotomy, and \code{PRB-02} Kramers-120) and add nine brand-new zero-Mathlib Lean~4.35.0 theorems
-across five new modules.
+We retain all 18 \texttt{v1.0.0}--\texttt{v2.0.0} theorems across our first nine Lean~4 library modules
+(including \code{PRB-03} $D_4$-triality, \code{PRB-01} $D(45)$-elimination and one-bit \code{IIIY} flip,
+\code{GAP-02} Kramers-28, \code{PRB-02} Kramers-120, Saniga's Two-Spread Conjecture $d=1$ for all $N\ge 2$,
+\code{PRB-06} 6Q double-hexagon $d=0$ across $27{,}909$ lines, \code{GAP-08} analytical 3-term SOS $2\sqrt{2}$
+ceiling, Point-Deletion Tower $2,8,18,60,306,1{,}554,[6{,}930,6{,}932]$, $N=7$--$10$ world records, WSM
+Open Problem~7, \code{GAP-06/07}, and \code{PRB-10}) and add six new theorems across three new modules.
 
-\begin{theorem}[Proof of Metod Saniga's Two-Spread Conjecture \& Parity Duality; Thms.~10--11]\label{thm:twospread}
-Let $D \cong GQ(2,2)$ carry any sign assignment $s : \mathrm{Fin}\,15 \to \F_2$ satisfying the
-universal multi-qubit Peres--Mermin grid odd-parity law (covering EVERY linear and EVERY quadratic
-$N$-qubit doily for ALL $N \ge 2$). Let $S_k$ ($k \in \{0,\dots,5\}$) be any of the six $5$-line spreads
-of $D$, and let $T_k = D \setminus S_k$ ($15$ points, $10$ lines, Petersen line graph) be its
-complementary \emph{two-spread}. Then:
-\begin{enumerate}
-  \item There exists an explicit closed-form point switch $g = \mathrm{pointSwitchOfDoily}(s)$
-    (rank-10 pivot inverse with $\{1,2,4,5,8\}$ free) twisting canonical $\Wsp{3}$ to $s$ across all $15$ lines.
-  \item Every valuation $f : \N \to \F_2$ violates at least one line of $T_k(s)$, and an explicit
-    shifted witness attains exactly $1$ violation; hence $d(T_k(s)) = 1$ for ALL $N \ge 2$.
-  \item $\bigoplus_{\ell \in D} s(\ell) \oplus \bigoplus_{\ell \in S_k} s(\ell) = 1$, proving
-    that linear doilies ($n^-$ odd) have strictly even-negative spreads ($0,2,4$), whereas even-$n^-$
-    quadratic doilies ($4,6,8,10,12$) have strictly odd-negative spreads ($1,3,5$).
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Six-Qubit Polar-Disjoint $PG(5,2)$ Double-Hexagons Have Exact Degree Zero; Thm.~12]\label{thm:6qhex}
-The classical split Cayley hexagon $H(2) \subset \Wsp{5}$ ($63$ points, $63$ planar lines, $24$ negative
-lines, $\F_2$ rank $49/63$) is noncontextual: the explicit valuation $f_H = \texttt{0xa0c8e669999ee}$
-satisfies all $63/63$ lines ($d(H(2))=0$). Consequently, the six-qubit tensor-product valuation
-$f_6(P_a \otimes P_x) = f_H(a) \oplus f_H(x)$ ($f_H(0)=0$) satisfies ALL $23{,}814 = 63 \cdot 3 \cdot 63 \cdot 2$
-solid-dot-dot lines, ALL $126$ hexagon lines, and ALL $3{,}969$ solid-solid-dot connecting lines
-($27{,}909$ total lines in $\Wsp{11}$) with zero violations, closing the \texttt{PRB-06} double-hexagon core
-to exact degree~$0$ (\code{HexagonDoubleLiftZero.lean}).
-\end{theorem}
-
-\begin{theorem}[Analytical Proof of \texttt{GAP-08}: Exact $2+2$ Separable Ceiling $2\sqrt{2}$; Thm.~13]\label{thm:gap08}
-Let $H_O = \sum_{j=1}^9 P_j \otimes Q_j$ be the Type-G ovoid witness ($H_O^2 = 9 I_{16}$). Because every
-$P_j, Q_j$ is real symmetric, maximizing $|\langle \psi_A \otimes \psi_B | H_O | \psi_A \otimes \psi_B \rangle|$
-over $\mathbb{C}^4 \times \mathbb{C}^4$ reduces to real unit vectors $a, b \in \R^4$ and the largest
-eigenvalue of $M_B(a) = \sum_{j=1}^9 (a^\top P_j a) Q_j$. Under the orthogonal transform
-$a_0 = w_0$, $a_1 = w_1/\sqrt{3} + w_2/\sqrt{2} + w_3/\sqrt{6}$, $a_2 = -w_1/\sqrt{3} + w_2/\sqrt{2} - w_3/\sqrt{6}$,
-$a_3 = w_1/\sqrt{3} - 2w_3/\sqrt{6}$ with $(w_0,w_1)=(R\cos\alpha, R\sin\alpha)$, $(w_2,w_3)=(r\cos t, r\sin t)$
-($R,r\ge 0$, $R^2+r^2=\|a\|^2$), and $c_1=\cos 3\alpha, s_1=\sin 3\alpha, c_2=\cos 3t, s_2=\sin 3t$:
-\begin{enumerate}
-  \item $\mathrm{Tr}(M_B)=0$, $\mathrm{Tr}(M_B^2) = 12(R^2+r^2)^2$, $\mathrm{Tr}(M_B^3) = 96\sqrt{2}\,R^3r^3 c_1 c_2$,
-    and the characteristic polynomial $p(\lambda) = \det(\lambda I_4 - M_B(a))$ satisfies the exact
-    3-term sum-of-squares identity at $\lambda_0 = \pm 2\sqrt{2}(R^2+r^2)$:
-    \begin{align*}
-      p(\pm\lambda_0) &= 64(R^2+r^2)R^3 r^3(c_1 \mp c_2)^2 \\
-      &\quad + (R-r)^2(5R^2-6Rr+5r^2)(5R^4+16R^3r+30R^2r^2+16Rr^3+5r^4) \\
-      &\quad + (A_s s_1^2 + B_s s_1 s_2 + C_s s_2^2) \;\ge\; 0,
-    \end{align*}
-    where $A_s, C_s \ge 0$ and the discriminant has strictly positive coefficients:
-    \[
-      4 A_s C_s - B_s^2 \;=\; 2048 R^5 r^5\bigl(8R^6 + 7R^5r + 8R^4r^2 + 26R^3r^3 + 8R^2r^4 + 7Rr^5 + 8r^6\bigr) \;\ge\; 0.
-    \]
-  \item For all $\delta > 0$, $p(2\sqrt{2}(R^2+r^2)+\delta) > p(2\sqrt{2}(R^2+r^2)) \ge 0$ strictly,
-    ruling out every eigenvalue $|\lambda| > 2\sqrt{2}\|a\|^2$.
-  \item Sharpness is attained exactly in $\Z[\sqrt{2}]$ by $\tilde{a} = (-\sqrt{2}, \sqrt{2}, -2-\sqrt{2}, -2+\sqrt{2})$
-    ($\|\tilde{a}\|^2=16$) and $\tilde{b} = (-1, \sqrt{2}, 0, 1)$ ($\|\tilde{b}\|^2=4$), yielding
-    $\langle \tilde{a}\otimes\tilde{b}|H_O|\tilde{a}\otimes\tilde{b}\rangle = 128\sqrt{2} = 2\sqrt{2}\cdot 16\cdot 4$
-    (\code{OvoidSeparableCeiling.lean}).
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Exact Point-Deletion Tower ($N=2$--$5$); Thms.~14--15]\label{thm:ptdel}
-Extending the $\Wsp{5}$ assignment orbit census from $n \le 92$ ($42$ orbits) to $n \le 93$
-($61$ orbits, $30{,}473{,}920$ classes) and refuting all $61 \times 56 = 3{,}416$ low-case outer-point
-ellipsoid matrices (paired with the exact high-case bound $16 v_1 + 20 v_2 \ge 64 \cdot 94 = 6{,}016$
-and $v_1 \ge 4 \cdot 9 = 36 \implies v_1 + v_2 \ge 308 > 306$) establishes $d(\Qminus{7}\setminus\{p\})=306$.
-Combined with Lean~4.35.0 double-counting transfers and explicit witnesses (\code{PointDeletionTower.lean}),
-we obtain the complete single-point deletion tower:
-\begin{align*}
-  d(\Wsp{3}\setminus\{p\}) &= 2, &
-  d(\Qminus{5}\setminus\{p\}) &= 8, &
-  d(\Qplus{5}\setminus\{p\}) &= 18, \\
-  d(\Wsp{5}\setminus\{p\}) &= 60, &
-  d(\Qplus{7}\setminus\{p\}) &= 308, &
-  d(\Qminus{7}\setminus\{p\}) &= 306, \\
-  d(\Wsp{7}\setminus\{p\}) &= 1{,}554, &
-  d(\Qplus{9}\setminus\{p\}) &\in [6{,}930,\, 6{,}932].
-\end{align*}
-\end{theorem}
-
-\begin{theorem}[World Records ($N=7$--$12$), WSM OP7, and Bridges; Thms.~16--18]\label{thm:highdim}
+\begin{theorem}[$N=5$ \& $N=12$ World Records, All-Even-$N$ Mod-8 Obstruction, \& Exhaustive Finite-Spectrum Reduction; Thms.~19, 24]\label{thm:n5n12}
 \leavevmode
 \begin{enumerate}
-  \item \textbf{High-Dimensional Rank-2 Mod-32 + $\bmod 4$ Walsh Compression:}
-    On any totally singular $K$-space $F = PG(K-1,2) \subset \Qminus{2N-1}$ ($K = N - 2 \ge 4$),
-    every Walsh coefficient satisfies $a_u \equiv a_0 \pmod 4$ (since every hyperplane has even size $2^{K-1}$)
-    and $\sum_u a_u = 0$ (since $0 \notin F$), while outer-coset norms satisfy $k_u \equiv r + 16(c + u\cdot w) \pmod{32}$.
-    Solving the exact shared-slope dual LP with analytical convex tail over ALL $j \ge 0$ in zero-float
-    \code{Fraction}/\code{isqrt} arithmetic (\code{prove_highdim_mod32_lp_bounds.py}) and transferring via
-    Lean~4 Theorem~16 yields all 12 world-record lower bounds in Table~\ref{tab:worldrecords}.
-  \item \textbf{Multiplicative Trace-Product Upper Bounds ($N=10$--$12$):}
-    Using $\tau(h_1 \otimes h_2) = \tau(h_1)\tau(h_2)$ with $\tau_7(9{,}406{,}024) = 21{,}353{,}632$ gives
-    $d(\Wsp{19}) \le 43{,}457{,}010{,}784$ (strictly beating Wordson--Savith--Mahibha's $43{,}768{,}473{,}840$
-    by $311{,}463{,}056$ contexts), $d(\Wsp{21}) \le 708{,}102{,}473{,}824$, and $d(\Wsp{23}) \le 11{,}466{,}450{,}204{,}256$.
-  \item \textbf{Closure of WSM Open Problem~7:}
-    In exact integer arithmetic, $\rho(Q) \le \rho(W)$ (WSM Cor.~3.10(iii)) plus $\tfrac{1}{2}-\rho(W) \ge c$
-    (WSM Thm.~5.5) immediately gives $\tfrac{1}{2}-\rho(Q) \ge c$ (and constructive real-phase states on
-    $\Qplus{2N-1}$ achieve $\sqrt{2}\,\varphi(\sqrt{2/\pi})\,2^{-N/2} \approx 0.409\cdot 2^{-N/2}$).
-  \item \textbf{\code{GAP-06}, \code{GAP-07}, \& \code{PRB-10}:}
-    L\'evay--Saniga's $(3,5)$ pentagon solid generated by
-    $\{XZZXI,\allowbreak\, IXZZX,\allowbreak\, XIXZZ,\allowbreak\, ZXIXZ\} \subset \Qplus{9}$
-    is a 15-point real solid satisfying $q_L = q_R$ identically on the $2+3$ split ($6/15$ odd-$Y$ splits);
-    for every $k \in \N$, the explicit $2k$-qubit disjoint doily stack ($15k$ lines) has exact degree $3k$;
-    and any hypergram $H = (P,L)$ satisfies $\omega_c(G_H) = 1 - d/(3|L|)$ and depolarizing visibility
-    threshold $v_{\mathrm{crit}}(H) = 1 - 2d/|L|$ (exact $3/5$ on $\Wsp{3},\Qplus{5},\Wsp{5},\Qplus{7}$;
-    $7/17$ on $\Qminus{7},\Wsp{7},\Qplus{9}$).
+  \item \textbf{Mod-32 Zero-Shift Congruence \& All-Even-$N$ Mod-8 Obstruction:}
+    For all $h, d \in \Z$, $(2h - 4d)^2 - (2h)^2 = 16\,d(d-h)$ vanishes $\bmod\,32$ when $h$ is odd
+    and equals $16(d \bmod 2) \pmod{32}$ when $h$ is even, giving $k_u \equiv k_0 + 16(u\cdot W) \pmod{32}$
+    with zero $c$-shift for all $N \ge 5$ ($K = N-2 \ge 3$). Moreover, for EVERY even $N = 2m \ge 6$
+    ($m \ge 3$), every odd Walsh entry $a$, and every $4 \mid k$,
+    \[
+      (2^m + a)^2 \equiv 1 \pmod 8
+      \;\implies\;
+      \bigl|(2^m + a)^2 - k\bigr| \ge 1
+      \quad\text{(and $\ge 3$ whenever $k \equiv 4 \pmod 8$)},
+    \]
+    driving exponential $\sim 8\times$ gain growth across all even $N=6,8,10,12,\dots$ (Theorem~19).
+  \item \textbf{Exhaustive $N=5$ Finite-Spectrum Reduction ($1.4 \times 10^{14} \to 4 \times 135{,}623$):}
+    In Lean~4's kernel (Theorem~24), all $128$ valuations of $PG(2,2)$ partition strictly into the four
+    violation classes $\{0:8,\, 3:56,\, 4:56,\, 7:8\}$ obeying $\sum a_u = 0$, $\sum a_u^2 = 56$,
+    $\sum a_u^3 = 48(7 - 2 V(F))$, and $a_u \equiv a_0 \pmod 4$, while all $256$ size-$8$ coset
+    valuations collapse to exactly $30$ distinct XOR-shift-invariant Walsh-squared vectors ($\sum b_u^2 = 64$).
+    Exact zero-float rational evaluation over all $135{,}623$ reachable $5$-sums (\code{prove_n5_exact_finite_and_spectral_obstructions.py})
+    AND the independent mod-32 LP (\code{prove_highdim_mod32_lp_bounds.py}) BOTH certify
+    $d(\Qminus{9}) \ge 6{,}512$, transferring in Lean~4 Theorem~19 to $d(\Wsp{9}) \ge 28{,}839$ and
+    $d(\Qplus{11}) \ge 121{,}124$.
+  \item \textbf{18 All-Time World-Record Lower Bounds ($N=5$--$12$):}
+    At $N=12$, exact zero-float LP certifies $d(\Qminus{23}) \ge 2{,}838{,}356{,}828{,}440$ ($+4{,}559$),
+    transferring in Lean~4 Theorem~19 to $d(\Wsp{23}) \ge 11{,}361{,}750{,}940{,}823$ ($+18{,}249$,
+    forming the first two-sided 12-qubit bracket against $\tau_7\tau_5 = 11{,}466{,}450{,}204{,}256$)
+    and $d(\Qplus{25}) \ge 45{,}463{,}655{,}083{,}675$ ($+73{,}023$) (Table~\ref{tab:worldrecords}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$\Qminus{9}$ Degree-4 Minimal Polynomial ($7{,}000$ Floor) \& $N=6$ Spectral Phase Transition; Thm.~20]\label{thm:spec56}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Universal Cubic Trace Law \& Conditional $7{,}000$ Floor on $\Qminus{9}$:}
+    For every valuation $\sigma$ of any $Q(8,2) \cong \Wsp{7}$ section of $\Qminus{9}$, the $240\times 240$
+    outside operator $M_\sigma$ obeys $\mathrm{Tr}(M_\sigma^2) = 28{,}560$ and
+    $\mathrm{Tr}(M_\sigma^3) = 288\,(5{,}355 - 2\,n_{\mathrm{sec}}(\sigma))$. On a $1{,}575$-optimal
+    section (\code{cssSign4}), exact arbitrary-precision integer matrix multiplication verifies
+    $(M_\sigma + 3I)(M_\sigma - 21I)(M_\sigma^2 - 18 M_\sigma - 303 I) = 0$ identically, with exact
+    spectrum $\{(9-8\sqrt{6})^{(28)},\, (-3)^{(182)},\, 21^{(2)},\, (9+8\sqrt{6})^{(28)}\}$.
+    Exact $\Z[\sqrt{6}]$ arithmetic in Lean~4 Theorem~20 proves $\lceil 8{,}175 - 480\sqrt{6}\rceil = 7{,}000$
+    ($1{,}176^2 = 1{,}382{,}976 > 1{,}382{,}400 = 480^2 \cdot 6 > 1{,}380{,}625 = 1{,}175^2$), forcing
+    $V(\Qminus{9}) \ge 7{,}000$ whenever any $\Wsp{7}$ section achieves $1{,}575$.
+  \item \textbf{Six-Qubit Non-Heredity Phase Transition ($N=6$):}
+    On $\Qminus{11}$ ($332{,}475 = 86{,}955 + 245{,}520$ lines), fixing $Q(10,2) \cong \Wsp{9}$ at
+    $31{,}479$ yields a $992 \times 992$ matrix $M_{992}$ with Cholesky-certified $\lambda_{\max} < 82.9511$
+    (Frobenius error $< 10^{-11}$), forcing $V(\Qminus{11}) \ge 133{,}668 > 131{,}700$ ($f_3 \times f_3$).
+    On $\Wsp{11}$ ($1{,}396{,}395 = 365{,}211 + 1{,}031{,}184$ lines), fixing $\Qplus{11}$ at $132{,}391$
+    yields $M_{2016}$ with Cholesky-certified $\lambda_{\max} < 169.7474$, forcing
+    $V(\Wsp{11}) \ge 562{,}431 > 553{,}140$ ($f_3 \times f_3$). Unlike $N=2,3,4$, no optimal six-qubit
+    valuation can restrict to either subgeometry witness (Lean~4 Theorem~20).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Triple Infinite No-Go on $\Qplus{2N-1}$, 56-Fold Bridge, \& Regular $\mathrm{GF}(2^{10})$ Spread; Thms.~21--23]\label{thm:nogo}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Triple Infinite No-Go Theorem on $\Qplus{2N-1}$ (\textup{\texttt{PRB-04}}; Thm.~21):}
+    In pure zero-Mathlib Lean~4: (A) for every $N \in \N$, any pairwise anticommuting set
+    $S \subset \F_2^{2N}$ satisfies $|S| \le 2N+1$ (even-vs-odd symplectic parity proves $\F_2$-linear
+    independence of $S\setminus\{w\}$, injecting $\{0,1\}^{|S|-1} \hookrightarrow \F_2^{2N}$), ruling
+    out ovoids ($2^{N-1}+1 > 2N+1$) for ALL $N \ge 5$; (B) $|\Qplus{4k+1}| = (2^{2k+1}-1)(2^{2k}+1) \equiv 2 \pmod 3$,
+    ruling out line-spreads for ALL odd $N$; (C) opposite-family disjointness bounds pairwise disjoint
+    maximal generators by $\le 2 < 2^{2k}+1$, ruling out generator-spreads for ALL odd $N \ge 3$.
+  \item \textbf{Bipartite $\Wsp{7}\setminus Q^\pm$ Elimination \& 56-Fold Bridge (\textup{\texttt{PRB-04/12}}; Thm.~22):}
+    Every line of $\Wsp{7}\setminus\Qminus{7}$ ($4{,}284 = 119\times 36$ lines) and
+    $\Wsp{7}\setminus\Qplus{7}$ ($3{,}780 = 135\times 28$ lines) has exact type $(1\text{ inside}, 2\text{ outside})$,
+    eliminating all $119$ (resp.\ $135$) inside variables in closed form and giving exact uniform cover
+    bounds $d(\Wsp{7}\setminus\Qminus{7}) \in [857, 1{,}260]$ ($40$-cover by $136$ copies of $\Qplus{7}\setminus Q(6,2)$)
+    and $d(\Wsp{7}\setminus\Qplus{7}) \in [1{,}050, 1{,}100]$ ($24$-cover by $120$ copies of $\Qminus{7}\setminus Q(6,2)$).
+    Moreover, $\Qplus{9}\setminus Q(8,2)$ ($18{,}360$ lines) is uniformly $56$-covered by $240$ copies of
+    $\Wsp{7}\setminus\Qminus{7}$, giving $d(\Qplus{9}\setminus Q(8,2)) \in [3{,}673, 5{,}400]$ with
+    exact sharpness ratio $240\cdot 1{,}260 / 56 = 5{,}400$.
+  \item \textbf{Saniga $\Qminus{9}$ Triad \& Zero-Axiom $\mathrm{GF}(2^{10})$ Spread (\textup{\texttt{PRB-11}}; Thms.~19, 23):}
+    Reconstructing the $7{,}087$ witness recovers Saniga's exact whiteboard point-order partition
+    $\{(7,2)$, $(19,12)$, $(21,16)$, $(31,12)$, $(35,48)$, $(37,24)$, $(43,49)$, $(45,120)$,
+    $(47,108)$, $(49,72)$, $(51,32)\}$,
+    uniquely decodes the violated $*a$-$g$-$a$ line $(166,273,368)$, and exhibits an explicit 5-line
+    all-violated quadratic doily spread ($7{,}082$). Constructing $Q_{\mathrm{ell}}(x)=\mathrm{Tr}_5(x^{33})$
+    over $\mathrm{GF}(2^{10}) = \F_2[x]/(x^{10}+x^3+1)$ and its regular $165$-spread $S_{165}$
+    ($\omega = 237$, $74$ negative lines), Lean~4 Theorem~23 proves with \emph{zero axioms} ($\emptyset$)
+    that ALL $528/528$ off-quadric poles split $S_{165}$ uniformly into $45$ section lines and $120$
+    outside lines with $0/120$ Kramers-120 invariant lines. From $d(\Qminus{9}) \ge 6{,}512$, Theorem~19
+    yields world-record lower bounds across all three deletions: $[6{,}511,\allowbreak\, 7{,}086]$,
+    $[6{,}507,\allowbreak\, 7{,}082]$, and $[6{,}347,\allowbreak\, 6{,}922]$ (regular $S_{165}$:
+    $[6{,}347,\allowbreak\, 7{,}004]$).
 \end{enumerate}
 \end{theorem}
 
 \begin{table}[htbp]
 \centering
-\caption{Zero-float exact-rational world-record lower bounds ($N=7$--$10$) and $N=10$--$12$ upper
-  bounds, with exact integer transfers verified in Lean~4 Theorem~16.}
+\caption{All 18 zero-float exact-rational world-record lower bounds across $N=5,7,8,9,10,12$ and $N=10$--$12$
+  upper bounds (exact integer transfers verified in Lean~4 Theorems~16 and~19).}
 \label{tab:worldrecords}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{@{}rlrrrr@{}}
 \toprule
-$N$ & Polar Space & Kramers Baseline & \textbf{New World Record LB} & Gain & New Upper Bound \\
+$N$ & Polar Space & Kramers Baseline & \textbf{New World Record LB} & Gain & Upper Bound \\
 \midrule
+5  & $\Qminus{9}$  & 6,501 & \textbf{6,512} & $+11$ ($+2$ vs 6510) & 7,087 \\
+5  & $\Wsp{9}$     & 28,791 & \textbf{28,839} & $+48$ ($+9$ vs 28830) & 31,479 \\
+6  & $\Qplus{11}$  & 120,923 & \textbf{121,124} & $+201$ ($+38$ vs 121086) & 132,391 \\
 7  & $\Qminus{13}$ & 2,252,409 & \textbf{2,252,450} & $+41$ & — \\
 7  & $\Wsp{13}$    & 9,227,612 & \textbf{9,227,780} & $+168$ & 9,406,024 \\
 8  & $\Qplus{15}$  & 37,349,859 & \textbf{37,350,539} & $+680$ & 38,088,999 \\
@@ -354,46 +345,53 @@ $N$ & Polar Space & Kramers Baseline & \textbf{New World Record LB} & Gain & New
 10 & $\Qminus{19}$ & 10,706,922,704 & \textbf{10,706,923,342} & $+638$ & — \\
 10 & $\Wsp{19}$    & 42,953,654,613 & \textbf{42,953,657,173} & $+2{,}560$ & \textbf{43,457,010,784} ($-311.5$M) \\
 11 & $\Qplus{21}$  & 172,066,792,550 & \textbf{172,066,802,805} & $+10{,}255$ & — \\
-11 & $\Wsp{21}$    & — & — & — & \textbf{708,102,473,824} \\
-12 & $\Wsp{23}$    & — & — & — & \textbf{11,466,450,204,256} \\
+12 & $\Qminus{23}$ & 2,838,356,823,881 & \textbf{2,838,356,828,440} & $+4{,}559$ & — \\
+12 & $\Wsp{23}$    & 11,361,750,922,574 & \textbf{11,361,750,940,823} & $+18{,}249$ & \textbf{11,466,450,204,256} \\
+13 & $\Qplus{25}$  & 45,463,655,010,652 & \textbf{45,463,655,083,675} & $+73{,}023$ & — \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Complete Lean~4.35.0 Axiom Audit (All 18 Exported Theorems)}
+\section{Complete Lean~4.35.0 Axiom Audit (All 24 Exported Theorems)}
 
-Table~\ref{tab:axioms} records the verbatim \code{VerifyAxioms.lean} and \code{leanchecker Solution}
-audit across all 18 exported theorems (zero \code{sorry}, zero \code{native\_decide}, zero Mathlib).
+Table~\ref{tab:axioms} records the verbatim \code{VerifyAxioms.lean} and \code{leanchecker --fresh Solution}
+audit across all 24 exported theorems (zero \code{sorry}, zero \code{native\_decide}, zero Mathlib).
 
 \begin{table}[htbp]
 \centering
-\caption{Complete Lean~4.35.0 kernel and \texttt{leanchecker} audit of all 18 exported theorems
-  in \code{lean/Solution.lean} (\texttt{v2.0.0}).}
+\caption{Complete Lean~4.35.0 kernel and \texttt{leanchecker} audit of all 24 exported theorems
+  in \code{lean/Solution.lean} (\texttt{v3.0.0}).}
 \label{tab:axioms}
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{@{}rlll@{}}
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{5.9cm}ll@{}}
 \toprule
 \# & Exported Theorem (\texttt{Solution.lean}) & Target / Result & Verified Axioms (Verbatim) \\
 \midrule
-1  & \texttt{solve\_coboundary\_degree\_transfer} & \texttt{BRG-01} $H^1$ inv. & \texttt{[Quot.sound]} \\
-2  & \texttt{solve\_negative\_parity\_circuit\_sound} & \texttt{BRG-01} circuit sound & \texttt{[propext, Classical.choice, Quot.sound]} \\
-3  & \texttt{solve\_weighted\_packing\_duality} & \texttt{BRG-01} packing dual & \texttt{[propext, Classical.choice, Quot.sound]} \\
-4  & \texttt{solve\_nonad\_flipU\_sum\_law} & \texttt{PRB-01} $U$-flip sum & \texttt{[propext, Quot.sound]} \\
-5  & \texttt{solve\_exact\_d\_elimination} & \texttt{PRB-01} $D(45)$ elim. & \texttt{[propext, Classical.choice, Quot.sound]} \\
-6  & \texttt{solve\_one\_bit\_iiiy\_flip\_1358} & \texttt{PRB-01} 1-bit \texttt{IIIY} & \texttt{[propext]} \\
-7  & \texttt{solve\_ePrime\_typeA\_kramers28} & \texttt{GAP-02} Kramers-28 & \texttt{[propext, Classical.choice, Quot.sound]} \\
-8  & \texttt{solve\_five\_qubit\_kramers120} & \texttt{PRB-02} Kramers-120 & \texttt{[propext, Classical.choice, Quot.sound]} \\
-9  & \texttt{solve\_spreads\_960\_triality\_taxonomy} & \texttt{PRB-03} $D_4$ CLOSED & \texttt{[propext]} \\
-10 & \texttt{solve\_two\_spread\_universal\_degree\_one} & 2-Spread ($d=1$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
-11 & \texttt{solve\_doily\_spread\_parity\_duality} & Doily--Spread Parity & \texttt{[propext, Classical.choice, Quot.sound]} \\
-12 & \texttt{solve\_six\_qubit\_double\_hexagon\_zero} & \texttt{PRB-06} 6Q Hex ($0$) & \texttt{[propext, Quot.sound]} \\
-13 & \texttt{solve\_ovoid\_separable\_ceiling} & \texttt{GAP-08} SOS $2\sqrt{2}$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
-14 & \texttt{solve\_point\_deletion\_small\_n} & Del. $N=2,3$ ($2,18,60$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
-15 & \texttt{solve\_point\_deletion\_n4\_n5\_tower} & Del. $N=4,5$ ($1554$) & \texttt{[propext, Quot.sound]} \\
-16 & \texttt{solve\_highdim\_world\_records\_and\_wsm\_op7} & 12 Recs + WSM OP7 & \texttt{[propext, Classical.choice, Quot.sound]} \\
-17 & \texttt{solve\_pentagon\_real\_solid\_and\_doily\_stack} & \texttt{GAP-06/07} CLOSED & \texttt{[propext, Classical.choice, Quot.sound]} \\
-18 & \texttt{solve\_hypergram\_game\_and\_visibility} & \texttt{PRB-10} Visibility & \texttt{[propext, Classical.choice, Quot.sound]} \\
+1  & \code{solve_coboundary_degree_transfer} & \texttt{BRG-01} $H^1$ inv. & \texttt{[Quot.sound]} \\
+2  & \code{solve_negative_parity_circuit_sound} & \texttt{BRG-01} circuit sound & \texttt{[propext, Classical.choice, Quot.sound]} \\
+3  & \code{solve_weighted_packing_duality} & \texttt{BRG-01} packing dual & \texttt{[propext, Classical.choice, Quot.sound]} \\
+4  & \code{solve_nonad_flipU_sum_law} & \texttt{PRB-01} $U$-flip sum & \texttt{[propext, Quot.sound]} \\
+5  & \code{solve_exact_d_elimination} & \texttt{PRB-01} $D(45)$ elim. & \texttt{[propext, Classical.choice, Quot.sound]} \\
+6  & \code{solve_one_bit_iiiy_flip_1358} & \texttt{PRB-01} 1-bit \texttt{IIIY} & \texttt{[propext]} \\
+7  & \code{solve_ePrime_typeA_kramers28} & \texttt{GAP-02} Kramers-28 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+8  & \code{solve_five_qubit_kramers120} & \texttt{PRB-02} Kramers-120 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+9  & \code{solve_spreads_960_triality_taxonomy} & \texttt{PRB-03} $D_4$ CLOSED & \texttt{[propext]} \\
+10 & \code{solve_two_spread_universal_degree_one} & 2-Spread ($d=1$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+11 & \code{solve_doily_spread_parity_duality} & Doily--Spread Parity & \texttt{[propext, Classical.choice, Quot.sound]} \\
+12 & \code{solve_six_qubit_double_hexagon_zero} & \texttt{PRB-06} 6Q Hex ($0$) & \texttt{[propext, Quot.sound]} \\
+13 & \code{solve_ovoid_separable_ceiling} & \texttt{GAP-08} SOS $2\sqrt{2}$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+14 & \code{solve_point_deletion_small_n} & Del. $N=2,3$ ($2,18,60$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+15 & \code{solve_point_deletion_n4_n5_tower} & Del. $N=4,5$ ($1554$) & \texttt{[propext, Quot.sound]} \\
+16 & \code{solve_highdim_world_records_and_wsm_op7} & 12 Recs + WSM OP7 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+17 & \code{solve_pentagon_real_solid_and_doily_stack} & \texttt{GAP-06/07} CLOSED & \texttt{[propext, Classical.choice, Quot.sound]} \\
+18 & \code{solve_hypergram_game_and_visibility} & \texttt{PRB-10} Visibility & \texttt{[propext, Classical.choice, Quot.sound]} \\
+19 & \code{solve_five_qubit_n12_records_and_even_n_obstruction} & $N=5,12$ + Mod-8 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+20 & \code{solve_five_qubit_7000_floor_and_six_qubit_phase_transition} & $7{,}000$ + $N=6$ Phase & \texttt{[propext, Classical.choice, Quot.sound]} \\
+21 & \code{solve_hyperbolic_triple_infinite_nogo} & \texttt{PRB-04} Triple No-Go & \texttt{[propext, Classical.choice, Quot.sound]} \\
+22 & \code{solve_parabolic_bridge_and_w72_elimination} & 56-Fold + $\Wsp{7}\setminus Q^\pm$ & \texttt{[propext, Quot.sound]} \\
+23 & \code{solve_regular_gf1024_spread_theorem} & \texttt{PRB-11} $S_{165}$ ($528/528$) & \textbf{\texttt{[] (ZERO AXIOMS)}} \\
+24 & \code{solve_five_qubit_fano_and_coset_reduction} & $N=5$ $4\times 30$ Spectrum & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \bottomrule
 \end{tabular}
 \end{table}

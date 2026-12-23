@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this atlas, dossier, knowledge graph, solver suite, or Lean 4 formalization, please cite it as below."
-title: "Pauli Contextuality Atlas (v2.0.0): A 120-Item 10-Class Defect Taxonomy, 8 Escalation Towers, 11 Bridges, 18 Zero-Mathlib Lean 4 Breakthroughs, Point-Deletion Tower, and 12 World-Record Bounds (N=7..12)"
+title: "Pauli Contextuality Atlas (v3.0.0): A 120-Item 10-Class Defect Taxonomy, 8 Escalation Towers, 14 Bridges, 24 Zero-Mathlib Lean 4 Breakthroughs, 18 World-Record Bounds (N=5..12), and Triple Infinite No-Go Theorem"
 type: software
-version: "2.0.0"
-date-released: "2026-12-22"
+version: "3.0.0"
+date-released: "2026-12-23"
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"
@@ -24,6 +24,8 @@ keywords:
   - "ovoid entanglement witness"
   - "point-deletion tower"
   - "rank-2 Walsh compression"
+  - "spectral phase transition"
+  - "regular GF(2^10) spread"
   - "Lean 4"
   - "knowledge graph"
   - "hypergrams"

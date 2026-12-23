@@ -10,27 +10,34 @@ import PauliContextualityAtlas.HexagonDoubleLiftZero
 import PauliContextualityAtlas.OvoidSeparableCeiling
 import PauliContextualityAtlas.PointDeletionTower
 import PauliContextualityAtlas.HighDimBoundsAndBridges
+import PauliContextualityAtlas.FiveQubitAndEvenNBounds
+import PauliContextualityAtlas.HyperbolicNoGoAndParabolicBridge
+import PauliContextualityAtlas.SanigaDeletionTriadAndFanoCert
 
 /-!
-# Isolated Challenge Specification (`Challenge.lean`, v2.0.0 — 18 Machine-Checked Theorems)
+# Isolated Challenge Specification (`Challenge.lean`, v3.0.0 — 24 Machine-Checked Theorems)
 
-Exports all eighteen machine-checked theorem specifications for `PauliContextualityAtlas`:
+Exports all twenty-four machine-checked theorem specifications for `PauliContextualityAtlas`:
 - Challenges 1–9 (v1.0.0): `BRG-01`..`BRG-04`, `GAP-02/04/05`, `PRB-01/02/03`.
-- Challenges 10–18 (v2.0.0 breakthroughs):
-  - `10`–`11`: Metod Saniga's unpublished Two-Spread Conjecture (`d = 1` for ALL `N ≥ 2` linear &
-    quadratic doilies) + Doily–Spread Negative-Line Parity Duality (`insert4.tex`).
-  - `12`: Exact `d = 0` resolution of `PRB-06` (`23,814` solid-dot-dot / `27,909` total lines of
-    Metod Saniga's six-qubit polar-disjoint `PG(5,2)` double-hexagon geometry in `W(11,2)`).
-  - `13`: Complete analytical closure of `GAP-08` (3-term SOS positivity of `p(±2√2(R²+r²)) ≥ 0`,
-    strict upper monotonicity above `2√2 ‖a‖²`, and exact `ℤ[√2]` sharpness witness `128√2`).
-  - `14`–`15`: Exact multi-qubit Point-Deletion Tower (`d(W(3,2)\{p})=2`, `d(Q⁺(5,2)\{p})=18`,
-    `d(W(5,2)\{p})=60`, `d(W(7,2)\{p})=1,554`, `d(Q⁺(9,2)\{p}) ∈ [6,930, 6,932]`).
-  - `16`: Universal `a_u ≡ a_0 (mod 4)` Walsh congruence, all 12 brand-new world-record lower-bound
-    transfers (`N = 7..10`), `N = 10..12` tensor-product upper bounds (beating Wordson–Savith–Mahibha
-    on `W(19,2)` by `311,463,056`), and exact 1-line closure of WSM Open Problem 7.
-  - `17`: `GAP-06` (Lévay–Saniga `(3,5)` pentagon `[[5,1,3]]` real-solid `2+3` bridge) and
-    `GAP-07` (explicit `2k`-qubit disjoint doily stack with exact degree `3k`).
-  - `18`: `PRB-10` (hypergram nonlocal game classical value & depolarizing visibility threshold bridge).
+- Challenges 10–18 (v2.0.0): Two-Spread Conjecture (`d = 1` for ALL `N ≥ 2`), Doily–Spread Parity
+  Duality, `PRB-06` (`d = 0` on 6Q `23,814`-line double-hexagon), `GAP-08` (3-term SOS `2√2` ceiling),
+  Multi-Qubit Point-Deletion Tower (`N = 2..5`), `N = 7..10` world-record lower bounds & `N = 10..12`
+  upper bounds + WSM Open Problem 7, `GAP-06/07`, `PRB-10`.
+- Challenges 19–24 (v3.0.0 breakthroughs):
+  - `19`: `PRB-02` `N = 5` (`6,512 / 28,839 / 121,124`) & `N = 12` (`2.838T / 11.362T / 45.464T`)
+    world-record transfers, `PRB-11` Saniga deletion triad lower bounds (`6,511 / 6,507 / 6,347`),
+    All-Even-`N` Mod-8 Arithmetic Obstruction, and Mod-32 Zero-Shift Walsh Congruence.
+  - `20`: Exact `Q⁻(9,2)` Degree-4 Minimal Polynomial (`ℤ[√6]`, `Tr(M³) = 288(5355-2n)`, conditional
+    `7,000` floor) & Six-Qubit Non-Heredity Spectral Phase Transition (`133,668 > 131,700` & `562,431 > 553,140`).
+  - `21`: `PRB-04` Triple Infinite No-Go Theorem on `Q⁺(2N-1, 2)` (no ovoids for ALL `N ≥ 5` via
+    pure `𝔽₂`-linear independence `|S| ≤ 2N + 1`; no line-spreads for ALL odd `N`; no generator-spreads
+    for ALL odd `N ≥ 3`).
+  - `22`: `PRB-04` / `PRB-12` Bipartite `W(7,2) \ Q^±` Variable Elimination (`4,284` & `3,780` lines,
+    bounds `857` & `1,050`) & Exact `56`-Fold Five-Qubit Parabolic Deletion Bridge (`Q⁺(9,2) \ Q(8,2)`).
+  - `23`: `PRB-11` Regular `GF(2^{10})` `165`-Line Spread Theorem (`528/528` poles split `S_{165}`
+    into `45 + 120` with `0/120` Kramers-120 invariance).
+  - `24`: `PRB-02` `N = 5` Exact `4`-Orbit Fano (`{0:8, 3:56, 4:56, 7:8}`) & `30`-Coset XOR-Invariant
+    Finite-Spectrum Reduction anchoring the exhaustive `4 × 135,623` zero-float proof.
 -/
 
 namespace PauliContextualityAtlas.Challenge
@@ -44,6 +51,9 @@ open PauliContextualityAtlas.HexagonDoubleLiftZero
 open PauliContextualityAtlas.OvoidSeparableCeiling
 open PauliContextualityAtlas.PointDeletionTower
 open PauliContextualityAtlas.HighDimBoundsAndBridges
+open PauliContextualityAtlas.FiveQubitAndEvenNBounds
+open PauliContextualityAtlas.HyperbolicNoGoAndParabolicBridge
+open PauliContextualityAtlas.SanigaDeletionTriadAndFanoCert
 
 /-- Challenge 1 (`BRG-01` / `GAP-04` / `GAP-05`): Cohomology-class degree invariance. -/
 def Challenge_CoboundaryDegreeTransfer : Prop :=
@@ -230,5 +240,74 @@ def Challenge_HypergramGameAndVisibility : Prop :=
    (1071 - 2 * 315) * 17 = 7 * 1071 ∧
    (5355 - 2 * 1575) * 17 = 7 * 5355 ∧
    (23715 - 2 * 6975) * 17 = 7 * 23715)
+
+/-- Challenge 19 (`PRB-02` `N = 5` & `N = 12` World-Record Transfers, `PRB-11` Triad, & All-Even-`N` Obstruction). -/
+def Challenge_FiveQubitN12RecordsAndEvenNObstruction : Prop :=
+  (linesQMinus 5 = 19635 ∧ linesW 5 = 86955 ∧ linesQPlus 6 = 365211 ∧
+   ∀ vW vQp, linesW 5 * 6512 ≤ linesQMinus 5 * vW →
+             linesQPlus 6 * vW ≤ linesW 5 * vQp →
+             28839 ≤ vW ∧ 121124 ≤ vQp) ∧
+  (∀ vW vQp, linesW 12 * 2838356828440 ≤ linesQMinus 12 * vW →
+             linesQPlus 13 * vW ≤ linesW 12 * vQp →
+             11361750940823 ≤ vW ∧ 45463655083675 ≤ vQp) ∧
+  (∀ keep del : List SignedContext, ∀ f,
+    6512 ≤ violCount (keep ++ del) f →
+    (del.length = 1 → 6511 ≤ violCount keep f) ∧
+    (del.length = 5 → 6507 ≤ violCount keep f) ∧
+    (del.length = 165 → 6347 ≤ violCount keep f)) ∧
+  (∀ m : Nat, 3 ≤ m → ∀ a k : Int, a % 2 = 1 → k % 4 = 0 →
+    1 ≤ Int.natAbs (((2 : Int) ^ m + a) * ((2 : Int) ^ m + a) - k) ∧
+    (k % 8 = 4 → 3 ≤ Int.natAbs (((2 : Int) ^ m + a) * ((2 : Int) ^ m + a) - k))) ∧
+  (∀ h d : Int,
+    ((2 * h - 4 * d) * (2 * h - 4 * d) - (2 * h) * (2 * h)) % 16 = 0 ∧
+    (h % 2 = 1 → ((2 * h - 4 * d) * (2 * h - 4 * d) - (2 * h) * (2 * h)) % 32 = 0) ∧
+    (h % 2 = 0 → ((2 * h - 4 * d) * (2 * h - 4 * d) - (2 * h) * (2 * h)) % 32 = 16 * (d % 2)))
+
+/-- Challenge 20 (`PRB-02` `Q⁻(9,2)` Degree-4 Minimal Polynomial `7,000` Floor & Six-Qubit Phase Transition). -/
+def Challenge_FiveQubit7000FloorAndSixQubitPhaseTransition : Prop :=
+  (evalQuadQ9 lamPlusQ9 = ZSqrt6.ofInt 0 ∧
+   evalQuadQ9 lamMinusQ9 = ZSqrt6.ofInt 0 ∧
+   (21 - 9) * (21 - 9) < 8 * 8 * 6 ∧
+   28 + 182 + 2 + 28 = 240 ∧
+   (28 : Int) * 18 + 182 * (-3) + 2 * 21 = 0 ∧
+   28 * (2 * (9 * 9 + 8 * 8 * 6)) + 182 * 9 + 2 * 441 = 28560 ∧
+   (28 : Int) * (2 * (9 * 9 * 9 + 3 * 9 * (8 * 8 * 6))) + 182 * (-27) + 2 * 9261 =
+     288 * (5355 - 2 * 1575)) ∧
+  (480 * 480 * 6 < (8175 - 6999) * (8175 - 6999) ∧
+   (8175 - 7000) * (8175 - 7000) < 480 * 480 * 6 ∧
+   ∀ vTot : Nat, (vTot ≤ 8175 → (8175 - vTot) * (8175 - vTot) ≤ 480 * 480 * 6) → 7000 ≤ vTot) ∧
+  (linesQMinus 6 = 332475 ∧ linesQMinus 6 - linesW 5 = 245520 ∧
+   linesW 6 = 1396395 ∧ linesW 6 - linesQPlus 6 = 1031184 ∧
+   (∀ vOut : Nat, 10000 * (245520 - 2 * vOut) ≤ 496 * 829511 →
+     133668 ≤ 31479 + vOut ∧ 131700 < 31479 + vOut) ∧
+   (∀ vOut : Nat, 10000 * (1031184 - 2 * vOut) ≤ 1008 * 1697474 →
+     562431 ≤ 132391 + vOut ∧ 553140 < 132391 + vOut))
+
+/-- Challenge 21 (`PRB-04` Triple Infinite No-Go Theorem on `Q⁺(2N-1, 2)` for ALL `N`). -/
+def Challenge_HyperbolicTripleInfiniteNoGo : Prop :=
+  (∀ (N : Nat), 5 ≤ N → ∀ (S : List (Vec2 N)), PairwiseAnticomm S →
+    S.length < 2 ^ (N - 1) + 1) ∧
+  (∀ k : Nat, ((2 ^ (2 * k + 1) - 1) * (2 ^ (2 * k) + 1)) % 3 = 2) ∧
+  (∀ {α : Type} (disj : α → α → Prop) (fam : α → Bool),
+    (∀ a b, disj a b → fam a ≠ fam b) →
+    ∀ (k : Nat), 1 ≤ k → ∀ (L : List α), PairwiseDisjoint disj L →
+      L.length < 2 ^ (2 * k) + 1)
+
+/-- Challenge 22 (`PRB-04` / `PRB-12` Bipartite `W(7,2) \ Q^±` Elimination & `56`-Fold Parabolic Bridge). -/
+def Challenge_ParabolicBridgeAndW72Elimination : Prop :=
+  auditW72QuadricComplements = (119, 135, 4284, true, 3780, true) ∧
+  (119 * 36 = 4284 ∧ 135 * 28 = 3780 ∧ 240 * 4284 = 56 * 18360 ∧ 240 * 1260 = 56 * 5400) ∧
+  (∀ v : Nat, 136 * 252 ≤ 40 * v → 857 ≤ v) ∧
+  (∀ v : Nat, 120 * 210 ≤ 24 * v → 1050 ≤ v) ∧
+  (∀ v : Nat, 240 * 857 ≤ 56 * v → 3673 ≤ v)
+
+/-- Challenge 23 (`PRB-11` Regular `GF(2^{10})` `165`-Line Spread Uniform Split & Kramers-Breaking Theorem). -/
+def Challenge_RegularGF1024SpreadTheorem : Prop :=
+  auditRegularSpread165 = true
+
+/-- Challenge 24 (`PRB-02` `N = 5` Exact `4`-Orbit Fano & `30`-Coset Finite-Spectrum Reduction). -/
+def Challenge_FiveQubitFanoAndCosetReduction : Prop :=
+  auditFano128 = (8, 56, 56, 8, true) ∧
+  auditCoset256 = (30, true)
 
 end PauliContextualityAtlas.Challenge

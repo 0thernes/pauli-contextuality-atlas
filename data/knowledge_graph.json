@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "3.0.0",
   "title": "Pauli Contextuality Atlas \u2014 Interconnected Knowledge Graph (v2.0.0: 74 Nodes, 86 Edges)",
   "generated_utc": "2026-12-23T02:00:00Z",
   "nodes": [
@@ -372,6 +372,51 @@
       "id": "LIT-KH-FR",
       "type": "origin",
       "label": "Kelleher-Holweck (2505/2509) & Frembs (2608/2610) & Ohta-Sakurai"
+    },
+    {
+      "id": "BRG-12",
+      "type": "bridge",
+      "label": "BRG-12: Exhaustive N=5 Spectrum & Even-N Mod-8 Obstruction"
+    },
+    {
+      "id": "BRG-13",
+      "type": "bridge",
+      "label": "BRG-13: Q-(9,2) Deg-4 MinPoly (7,000) & N=6 Phase Transition"
+    },
+    {
+      "id": "BRG-14",
+      "type": "bridge",
+      "label": "BRG-14: Triple Infinite Q+ No-Go, 56-Fold Bridge & GF(2^10) Spread"
+    },
+    {
+      "id": "SOL-N5N12",
+      "type": "solved",
+      "label": "SOLVED (Exact Q + Lean Thm 19): N=5 (6512/28839/121124) & N=12 (45.46T) + Mod-8"
+    },
+    {
+      "id": "SOL-SPEC56",
+      "type": "solved",
+      "label": "SOLVED (Exact Z + Cholesky + Lean Thm 20): Q-(9,2) 7,000 Floor & N=6 Phase Transition"
+    },
+    {
+      "id": "SOL-NOGO-QP",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 21): PRB-04 Triple Infinite Q+(2N-1,2) No-Go (All N)"
+    },
+    {
+      "id": "SOL-PARAB56",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 22): 56-Fold Q+(9,2)\\Q(8,2) Bridge & W(7,2)\\Q+- Elimination"
+    },
+    {
+      "id": "SOL-GF1024",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 23): Regular GF(2^10) S_165 528/528 Split (45+120, 0 Kramers)"
+    },
+    {
+      "id": "SOL-FANO30",
+      "type": "solved",
+      "label": "SOLVED (Lean Thm 24): N=5 4-Orbit Fano & 30-Coset XOR-Invariant Reduction"
     }
   ],
   "edges": [
@@ -804,6 +849,96 @@
       "source": "SOL-N7N10",
       "target": "TWR-5",
       "relation": "verified_zero_float_lean4"
+    },
+    {
+      "source": "TWR-8",
+      "target": "BRG-12",
+      "relation": "powers_even_n_mod8"
+    },
+    {
+      "source": "BRG-12",
+      "target": "SOL-N5N12",
+      "relation": "certifies_n5_n12_records"
+    },
+    {
+      "source": "BRG-12",
+      "target": "SOL-FANO30",
+      "relation": "anchors_exhaustive_n5"
+    },
+    {
+      "source": "SOL-FANO30",
+      "target": "SOL-N5N12",
+      "relation": "independently_verifies_6512"
+    },
+    {
+      "source": "SOL-N5N12",
+      "target": "PRB-02",
+      "relation": "breaks_all_3_5q_6q_records"
+    },
+    {
+      "source": "SOL-N5N12",
+      "target": "PRB-11",
+      "relation": "lifts_all_3_triad_lbs"
+    },
+    {
+      "source": "TWR-4",
+      "target": "BRG-13",
+      "relation": "lifts_spectral_engine"
+    },
+    {
+      "source": "BRG-13",
+      "target": "SOL-SPEC56",
+      "relation": "proves_minpoly_and_phase_transition"
+    },
+    {
+      "source": "SOL-SPEC56",
+      "target": "PRB-02",
+      "relation": "rules_out_n6_heredity"
+    },
+    {
+      "source": "TWR-7",
+      "target": "BRG-14",
+      "relation": "connects_deletions_to_nogo"
+    },
+    {
+      "source": "BRG-14",
+      "target": "SOL-NOGO-QP",
+      "relation": "proves_triple_infinite_nogo"
+    },
+    {
+      "source": "BRG-14",
+      "target": "SOL-PARAB56",
+      "relation": "proves_56fold_and_bipartite"
+    },
+    {
+      "source": "BRG-14",
+      "target": "SOL-GF1024",
+      "relation": "proves_528pole_kramers_break"
+    },
+    {
+      "source": "SOL-NOGO-QP",
+      "target": "PRB-04",
+      "relation": "closes_infinite_nogo_structure"
+    },
+    {
+      "source": "SOL-PARAB56",
+      "target": "PRB-04",
+      "relation": "bridges_parabolic_complement"
+    },
+    {
+      "source": "SOL-PARAB56",
+      "target": "PRB-12",
+      "relation": "eliminates_w72_quadric_vars"
+    },
+    {
+      "source": "SOL-GF1024",
+      "target": "PRB-11",
+      "relation": "resolves_regular_spread_anatomy"
+    },
+    {
+      "source": "SOL-N5N12",
+      "target": "TWR-5",
+      "relation": "verified_zero_mathlib_lean4"
     }
   ]
 }

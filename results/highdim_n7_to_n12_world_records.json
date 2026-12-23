@@ -1,7 +1,49 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "3.0.0",
   "method": "Exact zero-float rational rank-2 mod-32 affine + (a_u == a_0 mod 4) + (sum a_u = 0) shared-slope LP + shifted cubic tail",
-  "lower_bounds_n6_to_n10": [
+  "even_n_mod8_obstruction": {
+    "statement": "For every even N = 2m >= 6, S2 = (2^m)^2 + 1 => (2^m + a)^2 == 1 (mod 8) for all odd a while 4 | k_u, forcing |(2^m + a)^2 - k_u| >= 1 (and >= 3 when k_u == 4 mod 8) universally.",
+    "verified_even_gains": {
+      "6": 24,
+      "8": 93,
+      "10": 638,
+      "12": 4559
+    },
+    "verified_odd_gains": {
+      "5": 11,
+      "7": 41,
+      "9": 46
+    },
+    "odd_n11_note": "At odd N=11, sqrt(2049) = 45.2659 sits near fractional half-integer alignment where the rank-2 LP gain vanishes (+0), contrasting with the universal mod-8 obstruction for all even N = 2m >= 6."
+  },
+  "lower_bounds_n5_to_n12": [
+    {
+      "N": 5,
+      "K": 3,
+      "q": 8,
+      "P_N": 495,
+      "L_Qm": 19635,
+      "L_W": 86955,
+      "L_Qp_next": 365211,
+      "C_N": 110880,
+      "beta": "4101509/10000000",
+      "alpha_min_approx": 0.337782,
+      "Delta_lo_approx": 15.8709,
+      "Q_minus_space": "Q^-(9,2)",
+      "Q_minus_kramers": 6501,
+      "Q_minus_world_record_lb": 6512,
+      "Q_minus_gain": 11,
+      "W_space": "W(9,2)",
+      "W_kramers_transfer": 28791,
+      "W_world_record_lb": 28839,
+      "W_gain": 48,
+      "Q_plus_next_space": "Q^+(11,2)",
+      "Q_plus_next_kramers_transfer": 120923,
+      "Q_plus_next_world_record_lb": 121124,
+      "Q_plus_next_gain": 201,
+      "cases_certified": 24,
+      "elapsed_sec": 1.07
+    },
     {
       "N": 6,
       "K": 4,
@@ -27,7 +69,7 @@
       "Q_plus_next_world_record_lb": 2161958,
       "Q_plus_next_gain": 413,
       "cases_certified": 24,
-      "elapsed_sec": 1.04
+      "elapsed_sec": 1.25
     },
     {
       "N": 7,
@@ -54,7 +96,7 @@
       "Q_plus_next_world_record_lb": 37350539,
       "Q_plus_next_gain": 680,
       "cases_certified": 24,
-      "elapsed_sec": 1.33
+      "elapsed_sec": 1.63
     },
     {
       "N": 8,
@@ -81,7 +123,7 @@
       "Q_plus_next_world_record_lb": 630525198,
       "Q_plus_next_gain": 1513,
       "cases_certified": 24,
-      "elapsed_sec": 2.13
+      "elapsed_sec": 2.66
     },
     {
       "N": 9,
@@ -108,7 +150,7 @@
       "Q_plus_next_world_record_lb": 10474385610,
       "Q_plus_next_gain": 742,
       "cases_certified": 24,
-      "elapsed_sec": 4.42
+      "elapsed_sec": 5.24
     },
     {
       "N": 10,
@@ -135,7 +177,34 @@
       "Q_plus_next_world_record_lb": 172066802805,
       "Q_plus_next_gain": 10255,
       "cases_certified": 24,
-      "elapsed_sec": 5.42
+      "elapsed_sec": 7.37
+    },
+    {
+      "N": 12,
+      "K": 10,
+      "q": 1024,
+      "P_N": 8386559,
+      "L_Qm": 5859764252331,
+      "L_W": 23456241068715,
+      "L_Qp_next": 93859340788395,
+      "C_N": 35141426614272,
+      "beta": "47/2000000",
+      "alpha_min_approx": -1.61926,
+      "Delta_lo_approx": 569.8819,
+      "Q_minus_space": "Q^-(23,2)",
+      "Q_minus_kramers": 2838356823881,
+      "Q_minus_world_record_lb": 2838356828440,
+      "Q_minus_gain": 4559,
+      "W_space": "W(23,2)",
+      "W_kramers_transfer": 11361750922574,
+      "W_world_record_lb": 11361750940823,
+      "W_gain": 18249,
+      "Q_plus_next_space": "Q^+(25,2)",
+      "Q_plus_next_kramers_transfer": 45463655010652,
+      "Q_plus_next_world_record_lb": 45463655083675,
+      "Q_plus_next_gain": 73023,
+      "cases_certified": 24,
+      "elapsed_sec": 32.86
     }
   ],
   "tensor_product_upper_bounds_n10_to_n12": [

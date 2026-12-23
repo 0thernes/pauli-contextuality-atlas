@@ -1,0 +1,166 @@
+{
+  "schema_version": "3.0.0",
+  "prb11_saniga_triad": {
+    "Q9m_7087_verified": true,
+    "whiteboard_point_order_histogram": [
+      [
+        7,
+        2
+      ],
+      [
+        19,
+        12
+      ],
+      [
+        21,
+        16
+      ],
+      [
+        31,
+        12
+      ],
+      [
+        35,
+        48
+      ],
+      [
+        37,
+        24
+      ],
+      [
+        43,
+        49
+      ],
+      [
+        45,
+        120
+      ],
+      [
+        47,
+        108
+      ],
+      [
+        49,
+        72
+      ],
+      [
+        51,
+        32
+      ]
+    ],
+    "unique_aga_violated_line": [
+      166,
+      273,
+      368
+    ],
+    "aga_point_orders": [
+      7,
+      7,
+      43
+    ],
+    "explicit_all_violated_5line_doily_spread": [
+      [
+        15,
+        37,
+        53
+      ],
+      [
+        8,
+        242,
+        246
+      ],
+      [
+        225,
+        297,
+        456
+      ],
+      [
+        34,
+        445,
+        478
+      ],
+      [
+        194,
+        267,
+        460
+      ]
+    ],
+    "regular_gf1024_spread_S165": {
+      "omega": 237,
+      "spread_lines": 165,
+      "negative_lines_under_canonical_iso": 74,
+      "off_quadric_poles_checked": 528,
+      "uniform_split_all_528": {
+        "section": 45,
+        "outside": 120,
+        "kramers120_invariant": 0
+      }
+    },
+    "certified_brackets_from_Q9m_6512": {
+      "Q^-(9,2) \\ {*a-g-a} (19,634 lines)": [
+        6511,
+        7086
+      ],
+      "Q^-(9,2) \\ {5-line doily spread} (19,630 lines)": [
+        6507,
+        7082
+      ],
+      "Q^-(9,2) \\ {non-regular 165-spread} (19,470 lines)": [
+        6347,
+        6922
+      ],
+      "Q^-(9,2) \\ {regular S_165} (19,470 lines)": [
+        6347,
+        7004
+      ]
+    },
+    "elapsed_sec": 2.77
+  },
+  "prb04_prb12_bridges_and_anatomy": {
+    "parabolic_56fold_bridge": {
+      "space": "Q^+(9,2) \\ Q(8,2)",
+      "lines": 18360,
+      "uniform_cover_multiplicity": 56,
+      "covering_copies": 240,
+      "copy_space": "W(7,2) \\ Q^-(7,2) (4,284 lines)",
+      "lower_bound_from_857": 3673,
+      "exact_sharpness_from_1260": 5400
+    },
+    "w72_quadric_complements": {
+      "W(7,2) \\ Q^-(7,2)": {
+        "lines": 4284,
+        "all_type_1_2": true,
+        "cover_mult": 40,
+        "copies": 136,
+        "lb": 857,
+        "ub_sa": 1260
+      },
+      "W(7,2) \\ Q^+(7,2)": {
+        "lines": 3780,
+        "all_type_1_2": true,
+        "cover_mult": 24,
+        "copies": 120,
+        "lb": 1050,
+        "ub_sa": 1100
+      }
+    },
+    "Q9p_delp_6932_anatomy": {
+      "lines": 23580,
+      "verified_violations": 6932,
+      "intact_W72_sections_256": {
+        "1575": 256
+      },
+      "punctured_W72_sections_240": {
+        "1556": 112,
+        "1554": 128
+      },
+      "cone_projection_weight": 43,
+      "cone_Q7plus_violations": 787,
+      "parabolic_120_hyperplane_weights": {
+        "19": 56,
+        "21": 64
+      }
+    },
+    "elapsed_sec": 2.88
+  }
+}

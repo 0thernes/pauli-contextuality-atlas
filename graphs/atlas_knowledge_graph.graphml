@@ -3,7 +3,7 @@
   <key id="d0" for="node" attr.name="type" attr.type="string"/>
   <key id="d1" for="node" attr.name="label" attr.type="string"/>
   <key id="d2" for="edge" attr.name="relation" attr.type="string"/>
-  <graph id="PauliContextualityAtlasV2" edgedefault="directed">
+  <graph id="PauliContextualityAtlasV3" edgedefault="directed">
     <node id="DOM-SYMP"><data key="d0">domain</data><data key="d1">Symplectic Geometry &amp; Doilies</data></node>
     <node id="DOM-SPEC"><data key="d0">domain</data><data key="d1">Spectral &amp; Hoggar Bounds</data></node>
     <node id="DOM-COHO"><data key="d0">domain</data><data key="d1">Cohomology, Hypergrams &amp; Parity Circuits</data></node>
@@ -78,6 +78,15 @@
     <node id="PRB-12"><data key="d0">open_problem</data><data key="d1">PRB-12: 5Q Octad Analogue Q^+(9,2)\{p} [6,930, 6,932] (Gap 2) &amp; W(7,2)\Q^+-</data></node>
     <node id="LIT-WSM"><data key="d0">origin</data><data key="d1">Wordson-Savith-Mahibha (Zenodo 24567331, Audited in Full)</data></node>
     <node id="LIT-KH-FR"><data key="d0">origin</data><data key="d1">Kelleher-Holweck (2505/2509) &amp; Frembs (2608/2610) &amp; Ohta-Sakurai</data></node>
+    <node id="BRG-12"><data key="d0">bridge</data><data key="d1">BRG-12: Exhaustive N=5 Spectrum &amp; Even-N Mod-8 Obstruction</data></node>
+    <node id="BRG-13"><data key="d0">bridge</data><data key="d1">BRG-13: Q-(9,2) Deg-4 MinPoly (7,000) &amp; N=6 Phase Transition</data></node>
+    <node id="BRG-14"><data key="d0">bridge</data><data key="d1">BRG-14: Triple Infinite Q+ No-Go, 56-Fold Bridge &amp; GF(2^10) Spread</data></node>
+    <node id="SOL-N5N12"><data key="d0">solved</data><data key="d1">SOLVED (Exact Q + Lean Thm 19): N=5 (6512/28839/121124) &amp; N=12 (45.46T) + Mod-8</data></node>
+    <node id="SOL-SPEC56"><data key="d0">solved</data><data key="d1">SOLVED (Exact Z + Cholesky + Lean Thm 20): Q-(9,2) 7,000 Floor &amp; N=6 Phase Transition</data></node>
+    <node id="SOL-NOGO-QP"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 21): PRB-04 Triple Infinite Q+(2N-1,2) No-Go (All N)</data></node>
+    <node id="SOL-PARAB56"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 22): 56-Fold Q+(9,2)\Q(8,2) Bridge &amp; W(7,2)\Q+- Elimination</data></node>
+    <node id="SOL-GF1024"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 23): Regular GF(2^10) S_165 528/528 Split (45+120, 0 Kramers)</data></node>
+    <node id="SOL-FANO30"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 24): N=5 4-Orbit Fano &amp; 30-Coset XOR-Invariant Reduction</data></node>
     <edge id="e0" source="ORG-SANIGA" target="TWR-2"><data key="d2">originated</data></edge>
     <edge id="e1" source="ORG-SANIGA" target="TWR-3"><data key="d2">originated</data></edge>
     <edge id="e2" source="ORG-JONAH" target="TWR-1"><data key="d2">spectral_floor</data></edge>
@@ -164,5 +173,23 @@
     <edge id="e83" source="ORG-0THERNES" target="SOL-BUGS"><data key="d2">patched_pushed_main</data></edge>
     <edge id="e84" source="SOL-BUGS" target="TWR-5"><data key="d2">hardens_repo_hygiene</data></edge>
     <edge id="e85" source="SOL-N7N10" target="TWR-5"><data key="d2">verified_zero_float_lean4</data></edge>
+    <edge id="e86" source="TWR-8" target="BRG-12"><data key="d2">powers_even_n_mod8</data></edge>
+    <edge id="e87" source="BRG-12" target="SOL-N5N12"><data key="d2">certifies_n5_n12_records</data></edge>
+    <edge id="e88" source="BRG-12" target="SOL-FANO30"><data key="d2">anchors_exhaustive_n5</data></edge>
+    <edge id="e89" source="SOL-FANO30" target="SOL-N5N12"><data key="d2">independently_verifies_6512</data></edge>
+    <edge id="e90" source="SOL-N5N12" target="PRB-02"><data key="d2">breaks_all_3_5q_6q_records</data></edge>
+    <edge id="e91" source="SOL-N5N12" target="PRB-11"><data key="d2">lifts_all_3_triad_lbs</data></edge>
+    <edge id="e92" source="TWR-4" target="BRG-13"><data key="d2">lifts_spectral_engine</data></edge>
+    <edge id="e93" source="BRG-13" target="SOL-SPEC56"><data key="d2">proves_minpoly_and_phase_transition</data></edge>
+    <edge id="e94" source="SOL-SPEC56" target="PRB-02"><data key="d2">rules_out_n6_heredity</data></edge>
+    <edge id="e95" source="TWR-7" target="BRG-14"><data key="d2">connects_deletions_to_nogo</data></edge>
+    <edge id="e96" source="BRG-14" target="SOL-NOGO-QP"><data key="d2">proves_triple_infinite_nogo</data></edge>
+    <edge id="e97" source="BRG-14" target="SOL-PARAB56"><data key="d2">proves_56fold_and_bipartite</data></edge>
+    <edge id="e98" source="BRG-14" target="SOL-GF1024"><data key="d2">proves_528pole_kramers_break</data></edge>
+    <edge id="e99" source="SOL-NOGO-QP" target="PRB-04"><data key="d2">closes_infinite_nogo_structure</data></edge>
+    <edge id="e100" source="SOL-PARAB56" target="PRB-04"><data key="d2">bridges_parabolic_complement</data></edge>
+    <edge id="e101" source="SOL-PARAB56" target="PRB-12"><data key="d2">eliminates_w72_quadric_vars</data></edge>
+    <edge id="e102" source="SOL-GF1024" target="PRB-11"><data key="d2">resolves_regular_spread_anatomy</data></edge>
+    <edge id="e103" source="SOL-N5N12" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
   </graph>
 </graphml>

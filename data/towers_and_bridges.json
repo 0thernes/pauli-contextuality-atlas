@@ -1,6 +1,6 @@
 {
-  "schema_version": "2.0.0",
-  "generated_utc": "2026-12-23T02:00:00Z",
+  "schema_version": "3.0.0",
+  "generated_utc": "2026-12-23T06:00:00Z",
   "degree_ladder": [
     {
       "N": 2,
@@ -268,6 +268,28 @@
     },
     {
       "N": 4,
+      "geometry": "W(7,2) \\ Q+(7,2) (4Q Hyperbolic Complement)",
+      "pts": 255,
+      "lines": 3780,
+      "spectral_floor": null,
+      "lower_bound": 1050,
+      "upper_bound": 1100,
+      "exact": false,
+      "status": "OPEN [1,050, 1,100] (Lean Thm 22 bipartite elimination 135x28 + 24-cover by 120 Q-(7,2)\\Q(6,2))"
+    },
+    {
+      "N": 4,
+      "geometry": "W(7,2) \\ Q-(7,2) (4Q Elliptic Complement)",
+      "pts": 255,
+      "lines": 4284,
+      "spectral_floor": null,
+      "lower_bound": 857,
+      "upper_bound": 1260,
+      "exact": false,
+      "status": "OPEN [857, 1,260] (Lean Thm 22 bipartite elimination 119x36 + 40-cover by 136 Q+(7,2)\\Q(6,2))"
+    },
+    {
+      "N": 4,
       "geometry": "L_9Q(O) (9-Ovoid-Quadric Nonad)",
       "pts": 255,
       "lines": 4725,
@@ -312,14 +334,58 @@
     },
     {
       "N": 5,
+      "geometry": "Q+(9,2) \\ Q(8,2) (5Q Parabolic Complement)",
+      "pts": 527,
+      "lines": 18360,
+      "spectral_floor": null,
+      "lower_bound": 3673,
+      "upper_bound": 5400,
+      "exact": false,
+      "status": "OPEN [3,673, 5,400] (Lean Thm 22 exact 56-fold bridge to 240 x W(7,2)\\Q-(7,2); 240*1260/56=5,400)"
+    },
+    {
+      "N": 5,
+      "geometry": "Q-(9,2) \\ {165-Spread} (Saniga Triad #3)",
+      "pts": 495,
+      "lines": 19470,
+      "spectral_floor": 6336,
+      "lower_bound": 6347,
+      "upper_bound": 6922,
+      "exact": false,
+      "status": "OPEN [6,347, 6,922] (WORLD RECORD LB via Q-(9,2)>=6,512; regular GF(2^10) S_165 <=7,004 & 0/120 Kramers; Lean Thms 19,23)"
+    },
+    {
+      "N": 5,
+      "geometry": "Q-(9,2) \\ {5-Spread} (Saniga Triad #2)",
+      "pts": 495,
+      "lines": 19630,
+      "spectral_floor": 6496,
+      "lower_bound": 6507,
+      "upper_bound": 7082,
+      "exact": false,
+      "status": "OPEN [6,507, 7,082] (WORLD RECORD LB via Q-(9,2)>=6,512 + explicit all-violated quadratic doily spread; Lean Thm 19)"
+    },
+    {
+      "N": 5,
+      "geometry": "Q-(9,2) \\ {*a-g-a} (Saniga Triad #1)",
+      "pts": 495,
+      "lines": 19634,
+      "spectral_floor": 6500,
+      "lower_bound": 6511,
+      "upper_bound": 7086,
+      "exact": false,
+      "status": "OPEN [6,511, 7,086] (WORLD RECORD LB via Q-(9,2)>=6,512 + unique violated line (166,273,368); Lean Thm 19)"
+    },
+    {
+      "N": 5,
       "geometry": "Q-(9,2) (5Q Elliptic)",
       "pts": 495,
       "lines": 19635,
       "spectral_floor": 6501,
-      "lower_bound": 6510,
+      "lower_bound": 6512,
       "upper_bound": 7087,
       "exact": false,
-      "status": "OPEN [6,510, 7,087] (gap 577; PRB-02)"
+      "status": "WORLD RECORD [6,512, 7,087] (+2 over 6,510, +11 over Kramers; dual-proved by mod-32 LP & exhaustive 4x135,623 spectrum; conditional 7,000 floor; Lean Thms 19,20,24)"
     },
     {
       "N": 5,
@@ -349,10 +415,10 @@
       "pts": 1023,
       "lines": 86955,
       "spectral_floor": 28786,
-      "lower_bound": 28830,
+      "lower_bound": 28839,
       "upper_bound": 31479,
       "exact": false,
-      "status": "OPEN [28,830, 31,479] (gap 2,649; PRB-02; 31/7 ladder)"
+      "status": "WORLD RECORD [28,839, 31,479] (+9 over 28,830, +48 over Kramers 28,791; Lean Thm 19)"
     },
     {
       "N": 6,
@@ -385,7 +451,7 @@
       "lower_bound": 125648,
       "upper_bound": 131700,
       "exact": false,
-      "status": "OPEN [125,648, 131,700] (exact zero-float Atlas v2.0.0 +24 over Kramers 125,624; PRB-02)"
+      "status": "OPEN [125,648, 131,700] (+24 over Kramers; N=6 spectral phase transition forbids Q(10,2)=31,479 since V>=133,668>131,700; Lean Thm 20)"
     },
     {
       "N": 6,
@@ -393,10 +459,10 @@
       "pts": 2079,
       "lines": 365211,
       "spectral_floor": 120901,
-      "lower_bound": 121086,
+      "lower_bound": 121124,
       "upper_bound": 132391,
       "exact": false,
-      "status": "OPEN [121,086, 132,391] (gap 11,305; PRB-02; 21/5 ladder)"
+      "status": "WORLD RECORD [121,124, 132,391] (+38 over 121,086, +201 over Kramers 120,923; Lean Thm 19)"
     },
     {
       "N": 6,
@@ -407,7 +473,7 @@
       "lower_bound": 527722,
       "upper_bound": 553140,
       "exact": false,
-      "status": "OPEN [527,722, 553,140] (exact Atlas v2.0.0 transfer +101 over Kramers 527,621; PRB-02)"
+      "status": "OPEN [527,722, 553,140] (+101 over Kramers; N=6 spectral phase transition forbids Q+(11,2)=132,391 since V>=562,431>553,140; Lean Thm 20)"
     },
     {
       "N": 7,
@@ -576,20 +642,42 @@
     },
     {
       "N": 12,
+      "geometry": "Q-(23,2) (12Q Elliptic)",
+      "pts": 8386559,
+      "lines": 5859764252331,
+      "spectral_floor": 2838356823881,
+      "lower_bound": 2838356828440,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +4,559 over Kramers 2,838,356,823,881 (exact zero-float mod-32 LP + even-N mod-8 theorem; Atlas v3.0.0)"
+    },
+    {
+      "N": 12,
       "geometry": "W(23,2) (12Q Full)",
       "pts": 16777215,
       "lines": 23456241068715,
-      "spectral_floor": null,
-      "lower_bound": null,
+      "spectral_floor": 11361750922574,
+      "lower_bound": 11361750940823,
       "upper_bound": 11466450204256,
       "exact": false,
-      "status": "First explicit 12Q tensor-product upper bound via tau_7*tau_5 (Lean 4 Thm 16)"
+      "status": "DOUBLE WORLD RECORD [11,361,750,940,823, 11,466,450,204,256] (LB +18,249 via even-N mod-8 + UB via tau_7*tau_5; first 12Q bracket; Lean Thms 16,19)"
+    },
+    {
+      "N": 13,
+      "geometry": "Q+(25,2) (13Q Hyperbolic)",
+      "pts": 33558527,
+      "lines": 93859340788395,
+      "spectral_floor": 45463655010652,
+      "lower_bound": 45463655083675,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +73,023 over Kramers 45,463,655,010,652 (Lean 4 transfer Thm 19; Atlas v3.0.0)"
     }
   ],
   "towers": [
     {
       "id": "TWR-1",
-      "name": "Tower I — Multi-Qubit Polar-Space Degree & Double-Counting Ladder (N = 2 to 8)",
+      "name": "Tower I \u2014 Multi-Qubit Polar-Space Degree & Double-Counting Ladder (N = 2 to 13)",
       "domains": [
         "DOM-SYMP",
         "DOM-SPEC",
@@ -599,8 +687,8 @@
         "L1 (N=2): Q+(3,2)=1, W(3,2)=3 (640 optima, zero-choice Lean)",
         "L2 (N=3): Q-(5,2)=9, Q+(5,2)=21, W(5,2)=63 (Hoggar saturation, hexagons govern 3Q)",
         "L3 (N=4): Q+(7,2)=315 (240 DW(5,2)), Q-(7,2)=315 (42/42 Kramers-28 Lean), W(7,2)=1,575 (120/24 ladder)",
-        "L4 (N=5): Q+(9,2)=6,975 (496/112 ladder), Q-(9,2) in [6510, 7087], W(9,2) in [28830, 31479] (31/7 ladder)",
-        "L5 (N=6): Q+(11,2) in [121086, 132391] (21/5 ladder), W(11,2) in [527621, 553140], PG(5,2) hexagons (23,814 lines)",
+        "L4 (N=5): Q+(9,2)=6,975, Q-(9,2) in [6,512, 7,087] (+11, cond. 7,000 floor), W(9,2) in [28,839, 31,479] (Lean Thms 19,20,24)",
+        "L5 (N=6): Q+(11,2) in [121,124, 132,391], Q-(11,2) & W(11,2) spectral non-heredity phase transition (133,668>131,700 & 562,431>553,140; Lean Thm 20)",
         "L6 (N=7..8): Phi_7=729,344 exact; W(13,2)<=9,406,024; W(15,2)<=161,360,335 beating PG(7,2) no-go 166,115,415",
         "L7 (N->inf): Two-sided limit d/L -> 1/2 proved in Lean (AuditUpgrades.lean); exact convergence rate OPEN (PRB-09)"
       ],
@@ -613,7 +701,7 @@
     },
     {
       "id": "TWR-2",
-      "name": "Tower II — Four-Qubit Q+(7,2) Triality, Quasi-Quadric, Ovoid & Nonad Anatomy",
+      "name": "Tower II \u2014 Four-Qubit Q+(7,2) Triality, Quasi-Quadric, Ovoid & Nonad Anatomy",
       "domains": [
         "DOM-SYMP",
         "DOM-COHO"
@@ -637,7 +725,7 @@
     },
     {
       "id": "TWR-3",
-      "name": "Tower III — Multi-Qubit Doily Cohomology, Real-Solid Factorization & Lacunary Gaps",
+      "name": "Tower III \u2014 Multi-Qubit Doily Cohomology, Real-Solid Factorization & Lacunary Gaps",
       "domains": [
         "DOM-SYMP",
         "DOM-COHO"
@@ -658,7 +746,7 @@
     },
     {
       "id": "TWR-4",
-      "name": "Tower IV — Lower-Bound Engines: Spectral -> Kramers -> Disjoint Grids -> Parity Circuits -> MET-SDP",
+      "name": "Tower IV \u2014 Lower-Bound Engines: Spectral -> Kramers -> Disjoint Grids -> Parity Circuits -> MET-SDP",
       "domains": [
         "DOM-SPEC",
         "DOM-COHO",
@@ -682,13 +770,13 @@
     },
     {
       "id": "TWR-5",
-      "name": "Tower V — Verification & Proof-Assurance Trust Hierarchy",
+      "name": "Tower V \u2014 Verification & Proof-Assurance Trust Hierarchy",
       "domains": [
         "DOM-LEAN",
         "DOM-SAT"
       ],
       "levels": [
-        "L1: Heuristic upper-bound search (Qontextium SA/tabu — fast, no lower-bound soundness: HOL-01)",
+        "L1: Heuristic upper-bound search (Qontextium SA/tabu \u2014 fast, no lower-bound soundness: HOL-01)",
         "L2: Floating-point SDP / eigenvalue relaxations (subject to rounding holes: CON-03, HOL-03)",
         "L3: Zero-float exact-integer C11 ASan/UBSan + Safe Rust + arbitrary-precision Python differential oracles",
         "L4: Certified SAT/MaxSAT DRAT -> drat-trim -> LRAT -> HOL4 formally verified cake_lpr (Li-Gupta-Ganesh, KS-Lab)",
@@ -707,7 +795,7 @@
     },
     {
       "id": "TWR-6",
-      "name": "Tower VI — Physical & Quantum-Information Resource Applications",
+      "name": "Tower VI \u2014 Physical & Quantum-Information Resource Applications",
       "domains": [
         "DOM-QEC",
         "DOM-PHYS"
@@ -731,13 +819,13 @@
     },
     {
       "id": "TWR-7",
-      "name": "Tower VII — Multi-Qubit Point-Deletion & Quadric-Deletion Tower (N = 2 to 5)",
+      "name": "Tower VII \u2014 Multi-Qubit Point-Deletion & Quadric-Deletion Tower (N = 2 to 5)",
       "levels": [
         "N=2: d(W(3,2)\\{p}) = 2 (Lean 4 4-grid D=2 packing + witness 0x1094)",
         "N=3: d(Q^-(5,2)\\{p}) = 8, d(Q^+(5,2)\\{p}) = 18, d(W(5,2)\\{p}) = 60 (Lean 4 transfers + witnesses)",
         "N=4: d(Q^+(7,2)\\{p}) = 308 (Octad), d(Q^-(7,2)\\{p}) = 306 (61-orbit census n<=93 + high-case 308), d(W(7,2)\\{p}) = 1,554 (Lean 4 transfer + cssSign4\\{17})",
         "N=5: d(Q^+(9,2)\\{p}) in [6,930, 6,932] (5Q Octad analogue, gap 2; Lean 4 transfer)",
-        "Quadric deletions: W(7,2)\\Q^-(7,2) <= 1,260 vs W(7,2)\\Q^+(7,2) <= 1,100; Q^+(9,2)\\Q(8,2) <= 5,400"
+        "Quadric & spread deletions: W(7,2)\\Q- [857,1260], W(7,2)\\Q+ [1050,1100], 56-fold Q+(9,2)\\Q(8,2) [3673,5400], Saniga Triad [6511,7086]/[6507,7082]/[6347,6922] (Lean Thms 19,22,23)"
       ],
       "domains": [
         "DOM-SYMP",
@@ -752,12 +840,12 @@
     },
     {
       "id": "TWR-8",
-      "name": "Tower VIII — High-Dimensional Rank-2 Mod-32 + mod-4 Walsh Compression & Trace-Product Tower (N = 6 to 12)",
+      "name": "Tower VIII \u2014 Rank-2 Mod-32 / Even-N Mod-8 Obstruction & Finite-Spectrum Tower (N = 5 to 13)",
       "levels": [
-        "Universal Walsh congruence a_u == a_0 (mod 4) + sum(a_u) = 0 on PG(K-1,2) (Lean 4 walsh_diff_mod4)",
-        "Mod-32 affine residue law + analytical convex tail over ALL j >= 0 (100% zero-float Fraction/isqrt)",
-        "12 world-record lower bounds across N = 7..10: Q^-(13,2)>=2,252,450 ... Q^+(21,2)>=172,066,802,805 (+10,255)",
-        "Multiplicative trace-product upper bounds: W(19,2) <= 43,457,010,784 (-311.46M vs WSM), W(21,2) <= 708.10B, W(23,2) <= 11.47T"
+        "Universal Walsh congruence a_u == a_0 (mod 4) + Mod-32 zero-shift law + All-Even-N Mod-8 Obstruction |(2^m+a)^2-k| >= 1 (Lean Thms 16, 19)",
+        "Exhaustive N=5 Finite-Spectrum Proof (4 Fano orbits x 30 coset vectors -> 135,623 k-vectors, Lean Thm 24) independently matching mod-32 LP",
+        "18 all-time world-record lower bounds across N = 5, 7, 8, 9, 10, 12: Q-(9,2)>=6,512 ... Q+(25,2)>=45,463,655,083,675 (+73,023!)",
+        "Multiplicative trace-product upper bounds: W(19,2) <= 43,457,010,784 (-311.46M vs WSM), W(21,2) <= 708.10B, and first 12Q two-sided bracket W(23,2) in [11.362T, 11.466T]"
       ],
       "domains": [
         "DOM-SPEC",
@@ -952,6 +1040,55 @@
       "mechanism": "Transforms the 4x4 real symmetric Bob-operator M_B(a) into cylindrical polar coordinates (R, r, 3*alpha, 3*t), collapsing det(M_B) and Tr(M_B^3) into an exact 3-term polynomial SOS with all-positive discriminant 2048 R^5 r^5 (8R^6+7R^5r+8R^4r^2+26R^3r^3+8R^2r^4+7Rr^5+8r^6), analytically closing GAP-08 in Lean 4 (OvoidSeparableCeiling.lean, Thm 13).",
       "status": "VERIFIED_LEAN4_THEOREM_13",
       "artifact": "lean/PauliContextualityAtlas/OvoidSeparableCeiling.lean"
+    },
+    {
+      "id": "BRG-12",
+      "name": "Exhaustive N=5 Finite-Spectrum (4x135,623) & All-Even-N Mod-8 Obstruction <-> 18 World Records (N=5..13)",
+      "connects_domains": [
+        "DOM-SPEC",
+        "DOM-SAT",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "On F=PG(K-1,2), universal a_u == a_0 (mod 4) and mod-32 zero-shift Walsh laws collapse all 1.4e14 N=5 F^perp valuations to 4 Fano orbits x 135,623 reachable k-vectors (Lean Thm 24), while for every even N=2m>=6, (2^m+a)^2 == 1 (mod 8) vs 4|k_u forces a permanent mod-8 obstruction driving exponential ~8x gain growth through N=12 (+73,023 on Q+(25,2)) (Lean Thm 19).",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/FiveQubitAndEvenNBounds.lean"
+    },
+    {
+      "id": "BRG-13",
+      "name": "Universal Q^-(9,2) Cubic Trace Law & Degree-4 MinPoly (7,000 Floor) <-> N=6 Non-Heredity Phase Transition",
+      "connects_domains": [
+        "DOM-SPEC",
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-JONAH",
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "For every W(7,2) section of Q^-(9,2), Tr(M_sigma^3) = 288(5355-2n_sec); at optimal n_sec=1,575, M_sigma obeys exact integer minimal polynomial (M+3)(M-21)(M^2-18M-303)=0 forcing conditional floor ceil(8175-480*sqrt(6))=7,000. At N=6, Cholesky-certified section operators M_992 and M_2016 jump strictly ABOVE tensor f_3 x f_3 bounds (133,668>131,700 and 562,431>553,140), proving a strict non-heredity spectral phase transition at N=6 (Lean Thm 20).",
+      "status": "lean4_verified",
+      "artifact": "solvers/prove_n5_exact_finite_and_spectral_obstructions.py"
+    },
+    {
+      "id": "BRG-14",
+      "name": "Triple Infinite Q^+(2N-1,2) No-Go <-> 56-Fold Parabolic Bridge & Regular GF(2^{10}) Spread Kramers Breaking",
+      "connects_domains": [
+        "DOM-SYMP",
+        "DOM-COHO",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "Pure F_2 linear independence (|S| <= 2N+1) + mod-3 cardinality + opposite-family parity establish the Triple Infinite No-Go on Q^+(2N-1,2) (Lean Thm 21); bipartite (1,2)-type elimination on W(7,2)\\Q^+- locks into the exact 56-fold parabolic bridge Q^+(9,2)\\Q(8,2) <-> 240 x W(7,2)\\Q^-(7,2) (Lean Thm 22); and all 528/528 poles split the regular GF(2^{10}) 165-spread into 45+120 with 0/120 Kramers-120 invariance (Lean Thm 23).",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/HyperbolicNoGoAndParabolicBridge.lean"
     }
   ]
 }

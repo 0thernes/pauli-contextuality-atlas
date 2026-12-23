@@ -1,0 +1,161 @@
+{
+  "schema_version": "3.0.0",
+  "part1_n5_exhaustive_finite_spectrum": {
+    "fano_orbit_counts": {
+      "0": 8,
+      "3": 56,
+      "4": 56,
+      "7": 8
+    },
+    "unique_coset_b2_vectors": 30,
+    "total_5_sums_C34_5": 278256,
+    "unique_reachable_k_vectors": 135623,
+    "exact_orbit_minima": {
+      "0": {
+        "y_min_approx": 0.3397472126,
+        "minimizing_k_vec": [
+          152,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "above_03_chord": 0.0
+      },
+      "3": {
+        "y_min_approx": 1.5682391413,
+        "minimizing_k_vec": [
+          136,
+          40,
+          8,
+          40,
+          8,
+          40,
+          8,
+          40
+        ],
+        "above_03_chord": 0.0
+      },
+      "4": {
+        "y_min_approx": 3.9458193324,
+        "minimizing_k_vec": [
+          68,
+          20,
+          20,
+          68,
+          4,
+          20,
+          20,
+          100
+        ],
+        "above_03_chord": 1.9680828815
+      },
+      "7": {
+        "y_min_approx": 5.6533604669,
+        "minimizing_k_vec": [
+          32,
+          32,
+          48,
+          48,
+          0,
+          64,
+          48,
+          48
+        ],
+        "above_03_chord": 2.4471320874
+      }
+    },
+    "certified_bounds": {
+      "Q^-(9,2)": 6512,
+      "W(9,2)": 28839,
+      "Q^+(11,2)": 121124
+    },
+    "elapsed_sec": 0.26
+  },
+  "part2_q9minus_cubic_trace_and_minpoly": {
+    "universal_cubic_trace_law": "Tr(M_sigma^2) = 28560, Tr(M_sigma^3) = 288 * (5355 - 2 * n_sec(sigma))",
+    "trace_law_trials": [
+      {
+        "label": "cssSign4_optimal",
+        "n_sec": 1575,
+        "Tr_M2": 28560,
+        "Tr_M3": 635040,
+        "formula_288": 635040
+      },
+      {
+        "label": "random_seed_0",
+        "n_sec": 2648,
+        "Tr_M2": 28560,
+        "Tr_M3": 16992,
+        "formula_288": 16992
+      },
+      {
+        "label": "random_seed_1",
+        "n_sec": 2717,
+        "Tr_M2": 28560,
+        "Tr_M3": -22752,
+        "formula_288": -22752
+      },
+      {
+        "label": "random_seed_2",
+        "n_sec": 2652,
+        "Tr_M2": 28560,
+        "Tr_M3": 14688,
+        "formula_288": 14688
+      },
+      {
+        "label": "random_seed_3",
+        "n_sec": 2678,
+        "Tr_M2": 28560,
+        "Tr_M3": -288,
+        "formula_288": -288
+      },
+      {
+        "label": "random_seed_4",
+        "n_sec": 2674,
+        "Tr_M2": 28560,
+        "Tr_M3": 2016,
+        "formula_288": 2016
+      }
+    ],
+    "optimal_1575_minpoly_exact_zero": true,
+    "optimal_1575_minpoly": "(M + 3I)(M - 21I)(M^2 - 18M - 303I) = 0",
+    "optimal_1575_spectrum": {
+      "9 - 8*sqrt(6)": 28,
+      "-3": 182,
+      "21": 2,
+      "9 + 8*sqrt(6)": 28
+    },
+    "conditional_floor_exact": 7000,
+    "conditional_floor_formula": "ceil(8175 - 480*sqrt(6)) = 7000",
+    "elapsed_sec": 0.34
+  },
+  "part3_six_qubit_spectral_phase_transition": {
+    "Q^-(11,2)_given_Q(10,2)_31479": {
+      "section_violations": 31479,
+      "outside_vertices": 992,
+      "outside_edges": 245520,
+      "lam_max": 82.951031,
+      "cholesky_certified_ub": 82.95105,
+      "cholesky_frobenius_err": 4.701337544559076e-13,
+      "certified_lower_bound": 133668,
+      "tensor_f3xf3_upper_bound": 131700,
+      "strict_obstruction_gap": 1968
+    },
+    "W(11,2)_given_Q^+(11,2)_132391": {
+      "section_violations": 132391,
+      "outside_vertices": 2016,
+      "outside_edges": 1031184,
+      "lam_max": 169.747093,
+      "cholesky_certified_ub": 169.74735,
+      "cholesky_frobenius_err": 1.4557176322903014e-12,
+      "certified_lower_bound": 562431,
+      "tensor_f3xf3_upper_bound": 553140,
+      "strict_obstruction_gap": 9291
+    },
+    "elapsed_sec": 2.12
+  }
+}

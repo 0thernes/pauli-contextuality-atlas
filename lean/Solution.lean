@@ -4,12 +4,14 @@
 import Challenge
 
 /-!
-# Constructive Solutions (`Solution.lean`, v2.0.0 — 18 Machine-Checked Theorems)
+# Constructive Solutions (`Solution.lean`, v3.0.0 — 24 Machine-Checked Theorems)
 
-Discharges all eighteen `Challenge.lean` theorems strictly within Lean's standard axioms
+Discharges all twenty-four `Challenge.lean` theorems strictly within Lean's standard axioms
 `[propext, Classical.choice, Quot.sound]` (zero `sorry`, zero `admit`, zero `native_decide`,
-zero custom axioms; ALL nine new `v2.0.0` theorems `10`–`18` depend strictly on `[propext, Quot.sound]`
-with ZERO `Classical.choice`!).
+zero custom axioms; `solve_regular_gf1024_spread_theorem` depends on ZERO axioms `∅`, while
+`solve_one_bit_iiiy_flip_1358` & `solve_spreads_960_triality_taxonomy` depend strictly on `[propext]`,
+and `solve_coboundary_degree_transfer`, `solve_nonad_flipU_sum_law`, `solve_six_qubit_double_hexagon_zero`,
+`solve_point_deletion_n4_n5_tower`, & `solve_parabolic_bridge_and_w72_elimination` are choice-free).
 -/
 
 namespace PauliContextualityAtlas.Solution
@@ -23,6 +25,9 @@ open PauliContextualityAtlas.HexagonDoubleLiftZero
 open PauliContextualityAtlas.OvoidSeparableCeiling
 open PauliContextualityAtlas.PointDeletionTower
 open PauliContextualityAtlas.HighDimBoundsAndBridges
+open PauliContextualityAtlas.FiveQubitAndEvenNBounds
+open PauliContextualityAtlas.HyperbolicNoGoAndParabolicBridge
+open PauliContextualityAtlas.SanigaDeletionTriadAndFanoCert
 open PauliContextualityAtlas.Challenge
 
 theorem solve_coboundary_degree_transfer : Challenge_CoboundaryDegreeTransfer :=
@@ -97,5 +102,24 @@ theorem solve_pentagon_real_solid_and_doily_stack : Challenge_PentagonRealSolidA
 
 theorem solve_hypergram_game_and_visibility : Challenge_HypergramGameAndVisibility :=
   prb10_hypergram_game_and_visibility_bridge
+
+theorem solve_five_qubit_n12_records_and_even_n_obstruction : Challenge_FiveQubitN12RecordsAndEvenNObstruction :=
+  five_qubit_n12_records_and_even_n_obstruction
+
+theorem solve_five_qubit_7000_floor_and_six_qubit_phase_transition :
+    Challenge_FiveQubit7000FloorAndSixQubitPhaseTransition :=
+  five_qubit_7000_floor_and_six_qubit_phase_transition
+
+theorem solve_hyperbolic_triple_infinite_nogo : Challenge_HyperbolicTripleInfiniteNoGo :=
+  prb04_triple_infinite_nogo_hyperbolic
+
+theorem solve_parabolic_bridge_and_w72_elimination : Challenge_ParabolicBridgeAndW72Elimination :=
+  prb04_parabolic_56fold_bridge_and_w72_elimination
+
+theorem solve_regular_gf1024_spread_theorem : Challenge_RegularGF1024SpreadTheorem :=
+  prb11_regular_gf1024_spread_theorem
+
+theorem solve_five_qubit_fano_and_coset_reduction : Challenge_FiveQubitFanoAndCosetReduction :=
+  prb02_n5_fano_4orbit_and_coset_30vec_reduction
 
 end PauliContextualityAtlas.Solution
