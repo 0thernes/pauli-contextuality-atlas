@@ -1,0 +1,37 @@
+arXiv API Terms of Use & Attribution Notice (literature-search-arxiv)
+=====================================================================
+
+Thank you to arXiv for use of its open access interoperability.
+Metadata and abstracts for preprints referenced in this repository were queried
+via the public arXiv API (https://info.arxiv.org/help/api/index.html) in accordance
+with arXiv API Terms of Use (https://info.arxiv.org/help/api/tou.html).
+
+No third-party arXiv PDFs or LaTeX source bundles are redistributed inside this
+repository. Each individual arXiv paper remains governed by the license selected
+by its respective authors on its arXiv abstract page.
+
+Key arXiv URLs audited in Atlas v2.0.0:
+- https://arxiv.org/abs/2505.21243 (Kelleher & Holweck, 2025)
+- https://arxiv.org/abs/2509.20250 (Kelleher & Holweck, 2025)
+- https://arxiv.org/abs/2608.11993 (Frembs, 2026)
+- https://arxiv.org/abs/2610.36076 (Frembs, 2026)
+- https://arxiv.org/abs/2506.11725 (Ohta & Sakurai, 2025)
+- https://arxiv.org/abs/2612.31066 (Petitjean & Holweck, 2026)
+- https://arxiv.org/abs/2511.09430 (Aslam & Holweck, 2025)
+- https://arxiv.org/abs/2412.21083 (Cuffaro & Fuchs, 2024)
+- https://arxiv.org/abs/2507.22444 (Taller & Vidick, 2025)
+- https://arxiv.org/abs/2512.16654 (Zhao et al., 2025)
+- https://arxiv.org/abs/2603.20748 (Lau, 2026)
+- https://arxiv.org/abs/2610.10248 (Gao, Yu, Zhi, 2026)
+- https://arxiv.org/abs/2602.08410 (Levay & Saniga, 2026)
+- https://arxiv.org/abs/2610.26465 (Li, Gupta, Ganesh, 2026)
+- https://arxiv.org/abs/2612.12092 (Bodor et al., 2026)
+- https://arxiv.org/abs/2609.19862 (Muller & Saniga, 2026)
+- https://arxiv.org/abs/2407.02928 (Muller et al., 2024)
+- https://arxiv.org/abs/2410.14463 (Muller & Giorgetti, 2024)
+- https://arxiv.org/abs/2105.03635 (Saniga et al., 2021)
+- https://arxiv.org/abs/2202.00726 (Muller et al., 2022)
+- https://arxiv.org/abs/2403.09512 (Kelleher, Saniga, Holweck, 2024)
+- https://arxiv.org/abs/2008.03063 (Saniga, Szabo, Levay, 2020)
+- https://arxiv.org/abs/1911.11401 (Levay, Holweck, Saniga, 2019)
+- https://arxiv.org/abs/1905.08863 (Holweck, de Boutray, Saniga, 2019)

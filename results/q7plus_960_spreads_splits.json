@@ -1,6 +1,6 @@
 {
   "problem": "PRB-03 (Complete 960+960 Spread Balanced 2+2 Split Taxonomy of Q+(7,2))",
-  "elapsed_sec": 0.448,
+  "elapsed_sec": 0.406,
   "latin": {
     "family": "Latin",
     "spread_count": 960,

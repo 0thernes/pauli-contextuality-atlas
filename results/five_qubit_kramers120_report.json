@@ -1,6 +1,6 @@
 {
   "problem": "PRB-02 (Five-Qubit Q-(9,2) Kramers-120 Block Structure & 31/7 -> 21/5 Ladder)",
-  "elapsed_sec": 0.026,
+  "elapsed_sec": 0.023,
   "q9minus_points": 495,
   "section_w72_points": 255,
   "outside_points": 240,

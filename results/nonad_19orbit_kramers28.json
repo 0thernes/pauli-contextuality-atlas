@@ -1,6 +1,6 @@
 {
   "problem": "GAP-02 / BRG-02 (28x28 Kramers-Hermitian block reduction on Theorem 28 punctured E')",
-  "elapsed_sec": 0.026,
+  "elapsed_sec": 0.025,
   "num_intact_poles": 10,
   "all_poles_kramers28_gauged": false,
   "kramers28_gauged_count": 3,

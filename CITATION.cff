@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this atlas, dossier, knowledge graph, solver suite, or Lean 4 formalization, please cite it as below."
-title: "Pauli Contextuality Atlas: A 10-Class Defect Taxonomy, Multi-Domain Knowledge Graph, Escalation Towers, Cross-Origin Bridges, and Open-Problem Attack Suite for Symplectic Polar Spaces, Qubit Doilies, and Spectral Bounds"
+title: "Pauli Contextuality Atlas (v2.0.0): A 120-Item 10-Class Defect Taxonomy, 8 Escalation Towers, 11 Bridges, 18 Zero-Mathlib Lean 4 Breakthroughs, Point-Deletion Tower, and 12 World-Record Bounds (N=7..12)"
 type: software
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-22"
 authors:
   - family-names: "Donahue"
@@ -18,10 +18,12 @@ keywords:
   - "Pauli group"
   - "symplectic polar spaces"
   - "doily GQ(2,2)"
+  - "two-spreads"
+  - "split Cayley hexagon H(2)"
   - "Hoggar bound"
-  - "spectral floor"
-  - "Q+(7,2)"
-  - "Q-(7,2)"
+  - "ovoid entanglement witness"
+  - "point-deletion tower"
+  - "rank-2 Walsh compression"
   - "Lean 4"
   - "knowledge graph"
   - "hypergrams"

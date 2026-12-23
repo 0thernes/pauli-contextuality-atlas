@@ -1,132 +1,2484 @@
 {
-  "schema_version": "1.0.0",
-  "title": "Pauli Contextuality Atlas — 100-Item 10-Class Defect, Gap, Blindspot & Open-Problem Registry",
+  "schema_version": "2.0.0",
+  "title": "Pauli Contextuality Atlas \u2014 Complete 120-Item, 10-Class Audit Dossier (v2.0.0)",
   "standard": "Build Standard v1.2.0 Rule R7 (10 finding classes)",
-  "generated_utc": "2026-12-22T21:50:00Z",
+  "generated_utc": "2026-12-23T02:00:00Z",
   "counts": {
-    "total": 100,
+    "total_findings": 120,
     "per_class": {
-      "bug": 10,
-      "error": 10,
-      "issue": 10,
-      "problem": 10,
-      "concern": 10,
-      "dilemma": 10,
-      "conflict": 10,
-      "gap": 10,
-      "hole": 10,
-      "blindspot": 10
-    }
+      "bug": 12,
+      "error": 12,
+      "issue": 12,
+      "problem": 12,
+      "concern": 12,
+      "dilemma": 12,
+      "conflict": 12,
+      "gap": 12,
+      "hole": 12,
+      "blindspot": 12
+    },
+    "by_severity": {
+      "medium": 47,
+      "low": 13,
+      "high": 47,
+      "critical": 13
+    },
+    "domain_tag_incidences": 204,
+    "multi_domain_findings": 77
   },
   "findings": [
-    { "id": "BUG-01", "class": "bug", "severity": "medium", "status": "open_local_fix_ready", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Stale v3.8.0 claims in pauli-contextuality-lab/LIMITATIONS.md (lines 16, 29)", "summary": "LIMITATIONS.md still states 'Track 1 Theorems 23-28', '35 comparator targets', and calls the four Theorem 25 quasi-quadric brackets open even though v3.9.0 closed them in Theorem 29 (Target 36) and added Theorem 30 (Target 37, VerifyQ7Minus42).", "pathway": "Fix in v3.9.1 patch and add automated version/target-count sync check in test_repo_integrity.py." },
-    { "id": "BUG-02", "class": "bug", "severity": "medium", "status": "open_local_fix_ready", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PDB"], "title": "Stale v2.2.0 metadata and omitted QCB-010 section in pauli-doily-bridge/LIMITATIONS.md", "summary": "LIMITATIONS.md lines 43 and 49 still reference v2.2.0 / pauli-contextuality-lab v3.8.0 and omit the v2.3.0 QCB-010 exact quasi-quadric closure boundary.", "pathway": "Patch LIMITATIONS.md in pauli-doily-bridge v2.3.1 and enforce VERSION parity in pytest." },
-    { "id": "BUG-03", "class": "bug", "severity": "low", "status": "open_local_fix_ready", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Missing v3.9.0 row in pauli-contextuality-lab/ERRATA.md corrections log", "summary": "ERRATA.md Section 2 stops at v3.8.0 and does not yet log the v3.9.0 Theorems 29-30 release or Zenodo DOI 10.5281/zenodo.25225733.", "pathway": "Append v3.9.0 row and update Section 1 DOI note in v3.9.1." },
-    { "id": "BUG-04", "class": "bug", "severity": "high", "status": "resolved_historical", "domains": ["DOM-PHYS", "DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Track 2 independent-readout noise threshold doc bug (22.48%/16.56% vs 6.32%/5.99%)", "summary": "v3.3.0 README/CLAIMS misreported (1-(2/3)^(1/3))/2 = 6.32% and (1-(3/5)^(1/4))/2 = 5.99% as 22.48%/16.56% despite Lean proving the true formula; fixed in v3.4.0 with regression test.", "pathway": "Regression-guarded permanently in tests/test_repo_integrity.py." },
-    { "id": "BUG-05", "class": "bug", "severity": "high", "status": "resolved_historical", "domains": ["DOM-SAT"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Unbounded fscanf('%s') heap buffer overflow in legacy-search/geom.h", "summary": "Legacy C witness reader lacked width specifier in fscanf, risking buffer overflow on malformed witness inputs; fixed in v2.7.0 under ASan/UBSan.", "pathway": "Enforce strict -Werror -Wconversion -Wshadow + ASan/UBSan + 100k fuzzing across all C11 engines." },
-    { "id": "BUG-06", "class": "bug", "severity": "high", "status": "resolved_historical", "domains": ["DOM-SYMP", "DOM-PHYS"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-06", "REPO-PCL", "REPO-PDB"], "title": "Draft PPIG visualizer chord-misalignment bug exposed by Metod Saniga's ppig_bw.pdf", "summary": "Initial browser PPIG layout failed exact Euclidean outer-rim collinearity for Q+(7,2) Singer-cycle points; comparing against Metod's plate exposed the flaw and produced <1e-9 px alignment in v3.5.1.", "pathway": "Automated Node geometry tests (tests/test_web_models.mjs) check exact coordinates." },
-    { "id": "BUG-07", "class": "bug", "severity": "high", "status": "resolved_historical", "domains": ["DOM-QEC"], "origins": ["ORG-0THERNES"], "sources": ["REPO-SCF"], "title": "Code distance misidentification on Q_3* CSS code (d=2 vs d=3)", "summary": "Early schur-clifford-frontier draft labeled Q_3* over Z_4^3 as [[64,56,3]]_5 before exact weight-2 logical e_0 + e_{(2,2,2)} established true [[64,56,2]]_5.", "pathway": "Always pair CSS code distance claims with exhaustive or LRAT-certified minimum-weight logical checks." },
-    { "id": "BUG-08", "class": "bug", "severity": "medium", "status": "mitigated", "domains": ["DOM-PHYS"], "origins": ["ORG-AI-ATP", "ORG-0THERNES"], "sources": ["REPO-PDB"], "title": "WASM32 struct-offset ABI coupling in Moonlab state readout", "summary": "Direct HEAPU32[(ptr+8)>>2] readout depends on upstream C struct layout in tsotchke/moonlab; mitigated in v2.0.0 with mandatory 6-probe ABI canary + wrong-offset +12 rejection.", "pathway": "Keep runtime ABI canary mandatory before every WASM measurement replay." },
-    { "id": "BUG-09", "class": "bug", "severity": "medium", "status": "active_mitigation", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "LaTeX \\nolinkurl silently strips internal spaces unless url loaded with obeyspaces before hyperref", "summary": "Code snippets inside AMS-LaTeX manuscripts lose spaces when url package options are omitted; similarly PowerShell treats bracketed paths [Vibe Coded (AI)] as wildcards without -LiteralPath.", "pathway": "Enforce \\usepackage[obeyspaces,spaces]{url} before hyperref and -LiteralPath across all Windows tooling." },
-    { "id": "BUG-10", "class": "bug", "severity": "high", "status": "resolved_historical", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Masked 300s leanchecker timeout (|| true) in early CI workflow", "summary": "v3.0.0 lean-verify.yml masked a 300s timeout on leanchecker --fresh Evidence with || true, hiding non-completion; fixed in v3.1.0 by removing masking and splitting parallel jobs.", "pathway": "Zero '|| true' masking on any proof checker or linter step in CI." },
-
-    { "id": "ERR-01", "class": "error", "severity": "high", "status": "resolved_historical", "domains": ["DOM-SYMP"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-02", "REPO-PCL"], "title": "Misnaming totally isotropic PG(3,2) subspace D_15 as a four-qubit symplectic doily", "summary": "Metod Saniga (25 Nov 2026) caught that D_15 (all-Z/I, 105/105 commuting) is a totally isotropic PG(3,2) whose 15 violated lines form an abstract doily incidence structure, not a symplectic four-qubit doily.", "pathway": "Fixed in v2.7.1; distinguish abstract GQ(2,2) subgraphs from symplectic W(3,2) embeddings in every theorem." },
-    { "id": "ERR-02", "class": "error", "severity": "low", "status": "documented", "domains": ["DOM-SYMP"], "origins": ["ORG-SANIGA"], "sources": ["MAIL-02"], "title": "Arithmetic transposition L(Q-(9,2)) = 19,365 instead of 19,635 in correspondence", "summary": "Nov 25 email cited 19,365 lines for five-qubit Q-(9,2); exact count is 19,635 (495 pts, 6,510/19,635 = 62/187).", "pathway": "Verified in HoggarBound.Kramers.five_qubit_elliptic_contexts." },
-    { "id": "ERR-03", "class": "error", "severity": "medium", "status": "resolved_historical", "domains": ["DOM-SYMP"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Early draft assumed 2-tier {1:1575, 4:3150} line multiplicity on nonad L_9Q(O)", "summary": "Exact Kronecker/Lean enumeration in v3.5.0 corrected this to the true 4-tier multiplicity distribution {1:315, 2:1260, 3:1260, 4:1890} over the 9 ovoid-indexed quadrics.", "pathway": "Kernel-checked in OctadOvoidQuadrics.lean and NonadS10Decad.lean." },
-    { "id": "ERR-04", "class": "error", "severity": "high", "status": "resolved_historical", "domains": ["DOM-SPEC", "DOM-LEAN"], "origins": ["ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-26", "REPO-PCL"], "title": "Overstated Theorem 19 prose 'Conjecture E is therefore true' prior to Theorem B4 boundary", "summary": "v3.0.0 prose claimed full Conjecture E without noting that Lean proves strict-law failure for one certified representative per case while whole-case orbit transfer relies on Jonah's Theorem B4 outside Lean.", "pathway": "Narrowed in v3.1.0 + formal IsCaseC1..IsCaseC15 predicates added in v3.2.0." },
-    { "id": "ERR-05", "class": "error", "severity": "medium", "status": "resolved_historical", "domains": ["DOM-PHYS", "DOM-SYMP"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Potential misreading of Cl_9 ovoid witness H_O > 2*sqrt(2) as 1|3 genuine multipartite entanglement", "summary": "Explicit analytical 1|3 product eigenstate on O_4 with n_q0 = (-sqrt(3/7), 1/sqrt(7), sqrt(3/7)) achieves <H_O4> = 3.0 identically; H_O > 2*sqrt(2) witnesses simultaneous all-3 2+2 entanglement only.", "pathway": "Documented as Remark in both manuscripts and verified in replay_ovoid_splits_moonlab_wasm.mjs." },
-    { "id": "ERR-06", "class": "error", "severity": "medium", "status": "resolved_historical", "domains": ["DOM-QEC"], "origins": ["ORG-0THERNES"], "sources": ["REPO-NMS"], "title": "Failure of naive 3-kink concavity envelope beyond M=1 block (Finding H-002)", "summary": "In nonlocal-magic-spectral-frontier, extrapolating the single-block concavity envelope to M >= 2 fails; formalized explicitly as p3_h002_concavity_counterexample.", "pathway": "Never extrapolate single-copy convexity envelopes to multi-copy tensor products without formal Karamata proof." },
-    { "id": "ERR-07", "class": "error", "severity": "low", "status": "resolved_historical", "domains": ["DOM-SPEC"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "NormPhaseFamily doc-comment overclaiming m=1 contextual (degree is 0 at m=1)", "summary": "Family |Psi_{3m}> is non-closed and floor-attaining for all m >= 1, but strictly contextual only for m >= 2 (degree 0 at m=1); fixed in v3.1.0.", "pathway": "Explicitly state threshold m >= 2 in all statements and summaries." },
-    { "id": "ERR-08", "class": "error", "severity": "low", "status": "resolved_historical", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Conflating kernel theorem constants with hand-authored declarations in VerifyAll counts", "summary": "v3.0.0 '2,206 theorems' counted all Lean kernel constants including auxiliary _proof_ terms; v3.1.0+ separates 3,361 kernel constants from 1,907 authored declarations and 319 explicit #print axioms.", "pathway": "Report all three counts explicitly in every README and archive entry." },
-    { "id": "ERR-09", "class": "error", "severity": "medium", "status": "resolved_historical", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Unformed '0thernes LLC' legal entity assertion in early v1.x headers", "summary": "Playbook v1.3 Finding 1 identified unformed LLC wording; replaced everywhere with 'Alexander Stephen Donahue, Independent Researcher, Spokane, WA, USA' and enforced by archive pytest firewall.", "pathway": "Automated test_active_archive_headers_and_registries_no_unformed_llc guards all active files." },
-    { "id": "ERR-10", "class": "error", "severity": "medium", "status": "active_watch", "domains": ["DOM-QEC", "DOM-SPEC"], "origins": ["ORG-FOUNDATIONS", "ORG-0THERNES"], "sources": ["REPO-WMO", "REPO-WMS"], "title": "Prior-art misattribution hazards in finite-field MUB/Alltop/SIC constructions", "summary": "Repeatedly in quantum finite-geometry literature, Alltop (1980), Klappenecker-Rotteler (2004), Megyesi/Ball-Simoens, and Okumura (1974) are rediscovered without attribution; explicit prior-art audits caught each.", "pathway": "Run mandatory pre-release prior-work search (Results Ledger audit.prior_work) for every claim." },
-
-    { "id": "ISS-01", "class": "issue", "severity": "critical", "status": "partially_mitigated_gmail_pending", "domains": ["DOM-LEAN", "DOM-SAT"], "origins": ["ORG-0THERNES"], "sources": ["MAIL-10"], "title": "Conversation scratch path symlink blocks run_command (Dec 15-22 Gmail sandbox still pending)", "summary": "C:/Users/Alexa/.gemini/antigravity/brain/8302ba35-7590-4222-8d31-0e209f6c73e3/scratch is a symlink/non-directory blocking run_command. Local Python solvers, Lean 4.35.0 + leanchecker, Tectonic PDF build, and git/gh publication succeeded via explicit-Cwd run_workflow, leaving ONLY post-Dec 15 sandboxed Gmail CLI inspection (MAIL-10) unaudited.", "pathway": "Open Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\pauli-contextuality-atlas as active workspace in a fresh session to audit Dec 15-22 Gmail (MAIL-10)." },
-    { "id": "ISS-02", "class": "issue", "severity": "medium", "status": "open_queued", "domains": ["DOM-LEAN"], "origins": ["ORG-AI-ATP", "ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Software Heritage Save Code Now rate limits delaying v3.9.0 / v2.3.0 / archive SWHIDs", "summary": "SWH anonymous POST limit (2/hr) queued PCL v3.9.0 (#2765480) and PDB v2.3.0 (#2765481) while throttling 0thernes-research-archive; archive currently records verified v3.8.0/v2.2.0 SWHIDs.", "pathway": "Poll #2765480/#2765481 and submit archive Save Code Now once cooldown clears." },
-    { "id": "ISS-03", "class": "issue", "severity": "medium", "status": "open", "domains": ["DOM-SPEC"], "origins": ["ORG-JONAH"], "sources": ["LIT-26"], "title": "Unpublished raw datasets for 3-qubit Conjecture E base pairs in Jonah [J3]", "summary": "Jonah [J3] cites computer-found 3-qubit C1/C3/C6 counterexample datasets that are not publicly archived; our Theorem 17 & Table 6 replaced them with explicit algebraic constructions.", "pathway": "Publish explicit deterministic generators and JSON receipts for every finite witness." },
-    { "id": "ISS-04", "class": "issue", "severity": "medium", "status": "open", "domains": ["DOM-SAT", "DOM-SYMP"], "origins": ["ORG-SANIGA"], "sources": ["LIT-17", "LIT-19"], "title": "Qontextium C heuristics emit upper-bound assignments without machine-checkable duals", "summary": "QuantCert Qontextium scales to 4-6 qubits rapidly, but produces only heuristic upper bounds (e.g., 1,365 on nonad) without LP/SDP/parity-circuit lower-bound certificates.", "pathway": "Pair Qontextium outputs with our exact parity-circuit packing duals and Kronecker-Cholesky SDP certifiers." },
-    { "id": "ISS-05", "class": "issue", "severity": "medium", "status": "open", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PDB"], "title": "pauli-doily-bridge lacks a Zenodo DOI (unlike pauli-contextuality-lab 10.5281/zenodo.25225733)", "summary": "Only pauli-contextuality-lab has active GitHub-Zenodo webhook minting; pauli-doily-bridge v2.3.0 relies on GitHub Release + SLSA + DigiCert TSA + OTS + SWH.", "pathway": "Enable Zenodo GitHub integration for pauli-doily-bridge and pauli-contextuality-atlas." },
-    { "id": "ISS-06", "class": "issue", "severity": "medium", "status": "open", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Independent human line-by-line statement fidelity sign-off remains unrecorded", "summary": "formalization.yaml records human_line_by_line_review_recorded: false across all theorems despite automated 6-kernel replay and NonVacuity/Adversarial suites.", "pathway": "Solicit line-by-line review from Saniga/Giorgetti/Muller or Lean/Palomar reviewers during joint-paper preparation." },
-    { "id": "ISS-07", "class": "issue", "severity": "medium", "status": "open", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB", "REPO-WMO", "REPO-CRS"], "title": "Zero recorded independent third-party human replications (Build Standard B44: partial)", "summary": "All clean-clone replications so far are author-local or automated GitHub Actions CI across 3 OSes; external mathematician reproduction logs are not yet collected.", "pathway": "Include minimal 3-command replication receipts in joint paper and archive external replication PRs." },
-    { "id": "ISS-08", "class": "issue", "severity": "medium", "status": "open", "domains": ["DOM-SYMP", "DOM-LEAN"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-07", "REPO-PCL"], "title": "Joint Q+(7,2) working-draft skeleton awaiting coauthor consent, scope, and arXiv ESPEJ6 action", "summary": "Metod Saniga agreed in principle (Dec 5) to coauthorship and quant-ph endorsement (ESPEJ6); Axel, Frederic, Colm, and Alain have not yet confirmed coauthorship or scope after the Dec 15 draft.", "pathway": "Check Dec 15-22 Gmail immediately upon shell unblock and incorporate collaborator feedback." },
-    { "id": "ISS-09", "class": "issue", "severity": "low", "status": "open", "domains": ["DOM-SAT"], "origins": ["ORG-0THERNES"], "sources": ["REPO-KS"], "title": "Git object-size cap prevents storing full 83-branch 5D B(5,1) DRAT/LRAT proofs in Git", "summary": "11 cake_lpr proofs across 6 pools run in CI, but multi-GB dim-5 proof logs exceed GitHub's 100 MB file limit.", "pathway": "Archive large LRAT/DRAT proof bundles on Zenodo / OSF with SHA-256 manifests referenced by Git." },
-    { "id": "ISS-10", "class": "issue", "severity": "low", "status": "open", "domains": ["DOM-PHYS"], "origins": ["ORG-AI-ATP", "ORG-0THERNES"], "sources": ["REPO-WMO", "REPO-WMS", "REPO-QPR"], "title": "Custom local LLVM Eshkol v1.3.6 compiler absent from cloud GitHub Actions runners", "summary": "Eshkol AD scripts run natively locally and via deterministic Python dual-number mirrors in CI, but lack a portable Linux cloud binary.", "pathway": "Package reproducible Linux Eshkol runner or keep dual-number exact reference oracle in CI." },
-
-    { "id": "PRB-01", "class": "problem", "severity": "critical", "status": "open_reduced_lean4_v1", "domains": ["DOM-SYMP", "DOM-COHO", "DOM-SAT"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-05", "MAIL-08", "REPO-PCL", "REPO-PDB"], "title": "Exact contextuality degree of the four-qubit hyperbolic nonad L_9Q(O) in [1,260, 1,358]", "summary": "Union of 9 ovoid-indexed Q+(7,2) quadrics in W(7,2) (255 pts, 4,725 lines; missing 630 M-lines). Exact D(45)-elimination (2^255 -> 2^210), U-flip conservation, and the One-Bit IIIY Flip theorem (cssSign4Flip17 -> 1,358) are now Lean 4 verified; 6M reduced SA steps did not beat 1,358.", "pathway": "Lower bound remains 1,260 (gap 98); next target is S_10-symmetric parity-circuit / degree-4 SoS LP on the exact 210-variable reduced problem." },
-    { "id": "PRB-02", "class": "problem", "severity": "critical", "status": "open_kramers120_lean4", "domains": ["DOM-SYMP", "DOM-SPEC", "DOM-SAT"], "origins": ["ORG-SANIGA", "ORG-JONAH", "ORG-LGG", "ORG-0THERNES"], "sources": ["LIT-17", "LIT-24", "LIT-27", "MAIL-02"], "title": "Exact contextuality degrees of 5- and 6-qubit polar spaces Q-(9,2), W(9,2), Q+(11,2), Q-(11,2), W(11,2)", "summary": "Current brackets: Q-(9,2) in [6510, 7087], W(9,2) in [28830, 31479], Q+(11,2) in [121086, 132391], Q-(11,2) in [120923, 131700], W(11,2) in [527621, 553140]. Universal zero-gauge 120x120 Kramers-Hermitian block reduction on Q-(9,2) is now proved in Lean 4 across all 2^255 section masks.", "pathway": "Exploit Kramers-120 Hermitian blocks + 31/7 and 21/5 ladder cascades via solvers/attack_5q_ladder_and_hypergrams.py." },
-    { "id": "PRB-03", "class": "problem", "severity": "high", "status": "closed_lean4_verified", "domains": ["DOM-SYMP"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-07", "REPO-PCL", "REPO-PDB"], "title": "Complete 960-spread balanced 2+2 split classification of Q+(7,2) (D_4 triality vs Zero-Two Gap)", "summary": "CLOSED IN LEAN 4 (SpreadSplitsTriality.lean, [propext] only): All 960 Latin and 960 Greek spreads obey the Exact Affine Conservation Law (#Doily,#Hyperplane,#Product)=(2p,9-3p,p) in 1:3:9:27 ratio, preserving the Zero-Two Gap [760,192,0,8] and 13 B_4^+-orbits identically under D_4 triality!", "pathway": "Closed and verified in lean/PauliContextualityAtlas/SpreadSplitsTriality.lean and results/q7plus_960_spreads_splits.json." },
-    { "id": "PRB-04", "class": "problem", "severity": "high", "status": "open_active_attack", "domains": ["DOM-SYMP", "DOM-QEC"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-21", "REPO-PCL"], "title": "Five-qubit Q+(9,2) subgeometry degrees and 2+3 / 3+4 secret-sharing decompositions", "summary": "Q+(9,2) admits no ovoids; determining exact degrees of spread deletions, Q(8,2) parabolic deletions, maximal partial ovoid deletions, and Levay-Saniga 2026 2+3 / 3+4 pentagon/heptagon factorizations remains open.", "pathway": "Combine Kramers-block inequalities, double-counting over Q+(7,2) sections, and parity-circuit packings." },
-    { "id": "PRB-05", "class": "problem", "severity": "high", "status": "open", "domains": ["DOM-SPEC"], "origins": ["ORG-FOUNDATIONS", "ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-23", "LIT-25", "REPO-PCL"], "title": "Classification of all non-closed spectral-floor-saturating Pauli configurations", "summary": "Known non-closed floor-saturating configurations: S_B (N=4, d=75), Cieslinski S_5 & Phi_5 (N=5, d=480), Phi_7 (N=7, d=729344), and infinite 3m-qubit |Psi_{3m}>. Full classification (especially odd-N infinite families) is open.", "pathway": "Classify flat pure states via (2^N-1)|S| = square and algebraic cubic-phase forms on F_2^N." },
-    { "id": "PRB-06", "class": "problem", "severity": "high", "status": "open", "domains": ["DOM-SYMP", "DOM-SAT"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-02", "MAIL-04", "REPO-PCL"], "title": "Contextuality degree of six-qubit polar-disjoint PG(5,2) hexagons (23,814 lines) & N=7,8 upper bounds", "summary": "Metod Saniga's Nov 2026 note identified two polar-disjoint PG(5,2) hexagons inside W(11,2) (23,814 lines); exact degree of that subgeometry and whether W(11,2)=553,140, W(13,2)=9,406,024, W(15,2)=161,360,335 can be improved are open.", "pathway": "Apply fiber-flip / non-PG(N-1,2) tabu search and double-counting lower bounds." },
-    { "id": "PRB-07", "class": "problem", "severity": "critical", "status": "open", "domains": ["DOM-QEC", "DOM-SPEC"], "origins": ["ORG-FOUNDATIONS", "ORG-0THERNES"], "sources": ["LIT-11", "LIT-12", "REPO-QPR"], "title": "All-n Zurel-Okay-Raussendorf Lambda-polytope CNC Conjectures 1 & 2 (n >= 3 qubits)", "summary": "Whether every extremal vertex of Lambda_n is a closed noncontextual (CNC) phase-point operator and max_{X in Lambda_n} Tr(X^2) = 2 for all n >= 3 qubits (degree-2 RLT+SOS fails per quantum-phasespace-rigidity T3d).", "pathway": "Bridge CNC face structure directly to Pauli contextuality degree d(S) via degree-4 SoS / parity-circuit cuts." },
-    { "id": "PRB-08", "class": "problem", "severity": "medium", "status": "open", "domains": ["DOM-SYMP", "DOM-COHO"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-14", "LIT-18", "REPO-PDB"], "title": "Exhaustive N >= 5 quadratic doily multiplicity census & minimal-qubit hypergram realizability", "summary": "QCB-006 proved the 4Q {10,12} lacunary gap across all 1,462,272 4Q doilies and found N=5 witnesses at n^-=10 and anti-doily 12; full 5Q spectrum and polynomial hypergram embedding bounds (arXiv:2410.14463) remain open.", "pathway": "Use Sp(10,2) orbit representatives + Muller-Giorgetti hypergram rank criteria." },
-    { "id": "PRB-09", "class": "problem", "severity": "high", "status": "open", "domains": ["DOM-SPEC", "DOM-COHO"], "origins": ["ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-25", "REPO-PCL"], "title": "Exact asymptotic decay exponent of 1/2 - d(W(2N-1,2))/L(W(2N-1,2)) as N -> infinity", "summary": "Spectral floor gives 1/2 - d/L <= O(2^{-N/2}) (Lean AuditUpgrades.lean), while empirical upper bounds at N=4..8 sit strictly above the floor; whether the true scaling is Theta(2^{-N/2}) or strictly faster is open.", "pathway": "Compare random-code / Max-3-XOR covering radius asymptotics against symplectic Pauli product structure." },
-    { "id": "PRB-10", "class": "problem", "severity": "medium", "status": "open", "domains": ["DOM-PHYS", "DOM-COHO"], "origins": ["ORG-FOUNDATIONS", "ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-20", "LIT-22", "LIT-28", "REPO-PCL"], "title": "Sharp depolarizing & readout noise-robustness thresholds across doily-like and hypergram nonlocal games", "summary": "Track 2 proved k-independent readout thresholds 6.32%/5.99% for disjoint squares/pentagrams, while Bodor et al. (arXiv:2612.12092) and Kelleher-Holweck (Eloily) study general doily-like games under depolarizing noise.", "pathway": "Unify hypergram contextuality degree d(H) with depolarizing visibility threshold v_crit(H) in Lean 4." },
-
-    { "id": "CON-01", "class": "concern", "severity": "high", "status": "mitigated_in_0thernes", "domains": ["DOM-LEAN"], "origins": ["ORG-AI-ATP", "ORG-LGG", "ORG-0THERNES"], "sources": ["LIT-27", "LIT-29", "REPO-PCL", "REPO-PDB"], "title": "Single-kernel monoculture across most Lean 4 mathematical formalizations", "summary": "Relying solely on the official Lean C++ kernel leaves formal proofs vulnerable to subtle typechecker bugs or soundness regressions; 0thernes mitigates via 6-kernel Palomar Comparator + tamper gates.", "pathway": "Mandate multi-kernel replay (lean, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) for every release." },
-    { "id": "CON-02", "class": "concern", "severity": "high", "status": "active_watch", "domains": ["DOM-SPEC"], "origins": ["ORG-JONAH"], "sources": ["LIT-24", "LIT-25", "LIT-26"], "title": "Unreviewed and AI-refereed preprint chain for spectral floors and Conjecture E", "summary": "Jonah's foundational Oct 2026 Zenodo deposits (23510634, 23538829, 23524332) are unreviewed and AI-refereed; citing any unformalized step (such as Theorem B4) inherits external review risk.", "pathway": "Internalize Theorem B4 transitivity directly in Lean 4 and verify every cited lemma independently." },
-    { "id": "CON-03", "class": "concern", "severity": "high", "status": "mitigated_in_0thernes", "domains": ["DOM-SAT", "DOM-SPEC"], "origins": ["ORG-AI-ATP", "ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Floating-point rounding invalidity in SDP / eigenvalue lower-bound claims", "summary": "Standard interior-point SDP solvers (MOSEK, SCS, CVXPY) return float64 duals whose tiny feasibility violations can flip integer ceilings by +/-1; only zero-float integer Cholesky + Gershgorin margins are sound.", "pathway": "Enforce strict integer LDL^T / Kronecker Gaussian-integer Cholesky + Gershgorin checks on every SDP bound." },
-    { "id": "CON-04", "class": "concern", "severity": "high", "status": "active_watch", "domains": ["DOM-SAT"], "origins": ["ORG-SANIGA"], "sources": ["LIT-17", "MAIL-08", "REPO-PDB"], "title": "Heuristic local-minimum trapping mistaken for global optimality", "summary": "Axel's July 2024 Qontextium run hit 1,365 on L_9Q(O) because css_sign sits in a deep basin across all 130,560 nonads, yet nineQuadricsOptFn breaks it to 1,358; likewise W(11,2)=553,140 has +199 single-flip barrier.", "pathway": "Always distinguish heuristic upper bounds from certified optima and publish lower-bound gaps explicitly." },
-    { "id": "CON-05", "class": "concern", "severity": "medium", "status": "open", "domains": ["DOM-SAT", "DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-KS"], "title": "Incomplete HOL4 cake_lpr replay on 3 largest KS pools & 82 of 83 dim-5 branches", "summary": "kochen-specker-extremal-lab v2.3.0 runs cake_lpr on 11 proofs across 6 pools, leaving B(3,4), U(3,18), U(3,24), and 82 branches of B(5,1) checked only by custom drup_check.c.", "pathway": "Batch-convert remaining DRUP proofs via drat-trim -> LRAT -> cake_lpr on cloud runner." },
-    { "id": "CON-06", "class": "concern", "severity": "medium", "status": "open", "domains": ["DOM-SPEC", "DOM-LEAN"], "origins": ["ORG-AI-ATP", "ORG-0THERNES"], "sources": ["LIT-30", "REPO-PCL"], "title": "Uncompared overlap with concurrent Zenodo deposit 10.5281/zenodo.24567331", "summary": "A Nov 26, 2026 Zenodo deposit independently describes a floor bound, 1/2 limit, flat states, and degree 480 in Lean 4 + Mathlib; line-by-line comparison has not yet been performed.", "pathway": "Audit public Zenodo deposit metadata & theorems to document exact precedence and technical differences." },
-    { "id": "CON-07", "class": "concern", "severity": "medium", "status": "mitigated_in_0thernes", "domains": ["DOM-PHYS"], "origins": ["ORG-AI-ATP", "ORG-0THERNES"], "sources": ["REPO-PDB", "REPO-WMO", "REPO-WMS"], "title": "Conflating classical CPU WASM/PRNG simulation with physical quantum hardware", "summary": "Moonlab WASM, QGTL, and deterministic quantum_rng mixers execute on classical CPUs and cannot certify physical device noise or quantum entropy.", "pathway": "Keep explicit Real-vs-Metaphor tables and numerical_approximation tags on every simulator receipt." },
-    { "id": "CON-08", "class": "concern", "severity": "medium", "status": "documented", "domains": ["DOM-PHYS", "DOM-SYMP"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PDB"], "title": "Circuit-count optimal Pauli spreads can worsen Neyman shot variance", "summary": "On the 4-spin AF Heisenberg singlet, 2-circuit Bell-bond cliques yield worse Neyman variance (48.0 vs 32.0) and more CNOTs (4 vs 0) than 3-circuit QWC due to negative bond covariance.", "pathway": "Benchmark both circuit count and exact covariance-aware Neyman variance before claiming VQE advantage." },
-    { "id": "CON-09", "class": "concern", "severity": "high", "status": "mitigated_in_0thernes", "domains": ["DOM-LEAN"], "origins": ["ORG-AI-ATP", "ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Specification drift and vacuous hypotheses in AI-assisted formalization", "summary": "LLMs can produce compiling Lean proofs of weakened or vacuous statements (e.g., empty domains, division-by-zero junk) that fail to match the mathematical paper.", "pathway": "Mandate isolated Challenge.lean, NonVacuity witnesses, AdversarialTests refutations, and STATEMENT_FIDELITY.md." },
-    { "id": "CON-10", "class": "concern", "severity": "medium", "status": "open", "domains": ["DOM-LEAN", "DOM-SAT"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Kernel reduction scaling wall for decide +kernel beyond 4 qubits (N >= 5)", "summary": "Finite reflection in Lean's kernel scales cleanly at N=4 (135/255 pts, 1,575/5,355 lines) using base-2^20/2^44 packing, but hits memory/time ceilings on 5-qubit 19,635-line or 86,955-line spaces.", "pathway": "Use algebraic symmetry reduction (Sp(2N,2) orbits, Kramers blocks) + sharded LRAT/Cholesky kernel checkers." },
-
-    { "id": "DIL-01", "class": "dilemma", "severity": "medium", "status": "dual_resolved", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Zero-Mathlib constructive minimal TCB vs. Mathlib real/complex spectral machinery", "summary": "Zero-Mathlib (pauli-doily-bridge) achieves 0 Classical.choice and 60s cold builds, while spectral/Kramers/asymptotic proofs (pauli-contextuality-lab) genuinely need Mathlib matrices, eigenvalues, and filters.", "pathway": "Maintain the two-repo split: prove finite/combinatorial/parity-circuit theorems choice-free in PDB and spectral/analytic theorems in PCL." },
-    { "id": "DIL-02", "class": "dilemma", "severity": "medium", "status": "open_design", "domains": ["DOM-SYMP", "DOM-LEAN"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-07", "REPO-PCL"], "title": "Single 4-thread joint Q+(7,2) paper vs. splitting 960-ovoid AG(2,3) from contextuality degrees", "summary": "Combining triality deletions, octad/quasi-quadrics, 960-ovoid AG(2,3) splits, and nonad/Kramers-28 creates a dense panorama; splitting may yield cleaner, sharper journal refereeing.", "pathway": "Decide jointly with Metod, Axel, Frederic, Colm, and Alain using the attached 8-page draft outline." },
-    { "id": "DIL-03", "class": "dilemma", "severity": "medium", "status": "open_design", "domains": ["DOM-SAT", "DOM-LEAN"], "origins": ["ORG-LGG", "ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-24", "LIT-27", "REPO-PCL"], "title": "Opaque SAT+DRAT/cake_lpr proofs vs. structured algebraic/Kramers-SDP orbit certificates", "summary": "SAT+symmetry-breaking+DRAT (Li-Gupta-Ganesh) scales mechanically to hard instances, whereas 28x28 Kramers-Hermitian + parity-circuit certificates expose geometric structure and generalize across N.", "pathway": "Bridge both: use SAT+LRAT for exhaustive orbit censuses and Kramers-Cholesky/parity-circuits for conceptual duals." },
-    { "id": "DIL-04", "class": "dilemma", "severity": "medium", "status": "open_design", "domains": ["DOM-LEAN", "DOM-SAT"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-WMS"], "title": "Internalizing multi-million-case orbit censuses in Lean vs. fast 6-kernel CI replay", "summary": "Replaying 17.6M W(5,2) classes (Theorem 30) or 1.54M F_7 orbits (weyl-magic-stabilizer) inside Lean's kernel bloats build time and RAM, whereas keeping them in C11/Rust leaves an external TCB boundary.", "pathway": "Run heavy orbit verification in dedicated parallel CI jobs (like VerifyQ7Minus42) while keeping fast Comparator targets lean." },
-    { "id": "DIL-05", "class": "dilemma", "severity": "medium", "status": "open_design", "domains": ["DOM-COHO", "DOM-SYMP"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-18", "REPO-PCL"], "title": "Abstract hypergram generality (Muller-Giorgetti) vs. Pauli-specific D_4/S_10 symmetry", "summary": "Hypergrams characterize contextuality degree purely from incidence + anticommutation graphs, but lose direct access to D_4 triality, S_10 Decads, and Kramers antiunitary operators.", "pathway": "Formalize hypergram invariance as the general base layer, then instantiate with Pauli-specific symmetries." },
-    { "id": "DIL-06", "class": "dilemma", "severity": "low", "status": "open_design", "domains": ["DOM-PHYS", "DOM-SYMP"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PDB"], "title": "Minimum circuit count (spread clique cover) vs. minimum Neyman variance in Pauli measurement", "summary": "Spreads achieve optimal 15x/7x/3x basis reduction on Q+(7,2)/W(5,2)/W(3,2), but can degrade shot variance on antiferromagnetic spin Hamiltonians.", "pathway": "Use covariance-weighted adaptive grouping rather than unweighted clique covers for Hamiltonian estimation." },
-    { "id": "DIL-07", "class": "dilemma", "severity": "medium", "status": "open_design", "domains": ["DOM-COHO", "DOM-SAT"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Parity-circuit LP packing vs. degree-2/4 SoS + metric-triangle SDP duals", "summary": "Parity-circuit LPs closed K_95, K_103, S_B^(4), S_B^+ sharply where spectral floors failed by +64, yet on dense 4,725-line L_9Q(O) column generation over negative circuits grows exponentially.", "pathway": "Use hybrid decomposition: exact complement identity + section/orbit SDP + targeted parity-circuit cuts." },
-    { "id": "DIL-08", "class": "dilemma", "severity": "low", "status": "active_policy", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Rapid open GitHub/Zenodo release velocity vs. arXiv endorsement and journal pacing", "summary": "Fast iterative releases (v3.4 -> v3.9) rapidly resolve collaborator questions with live Zenodo DOIs, but risk overwhelming collaborators or fragmenting citations before journal submission.", "pathway": "Batch major milestones for email outreach and keep a single canonical Zenodo Concept DOI (10.5281/zenodo.24618607)." },
-    { "id": "DIL-09", "class": "dilemma", "severity": "low", "status": "active_policy", "domains": ["DOM-PHYS"], "origins": ["ORG-0THERNES"], "sources": ["REPO-WMS", "REPO-WMO"], "title": "Deterministic PRNG reproducibility vs. true quantum entropy sampling", "summary": "Deterministic SplitMix64/ChaCha20 seeds guarantee bit-exact cross-OS CI reproducibility, while physical QRNG experiments cannot be deterministically replayed in CI.", "pathway": "Keep deterministic CI seeds clearly labeled as classical PRNGs; archive physical transcripts separately if ever collected." },
-    { "id": "DIL-10", "class": "dilemma", "severity": "low", "status": "active_policy", "domains": ["DOM-SYMP", "DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Publishing open brackets honestly ([1,260, 1,358]) vs. withholding until exact closure", "summary": "Publishing rigorous partial lifts (+137 contexts + exact d(E')=252) immediately invites collaboration and priority while preserving strict honesty that the exact value remains open.", "pathway": "Always publish certified lifts with explicit [OPEN] tags and exact falsification thresholds." },
-
-    { "id": "CNF-01", "class": "conflict", "severity": "high", "status": "resolved_by_proof", "domains": ["DOM-SPEC"], "origins": ["ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-26", "REPO-PCL"], "title": "Jonah's strict completion-spectrum law hypothesis vs. universal 9-case failure (N >= 4)", "summary": "The naive expectation that carrier spectrum determines completion spectrum fails across all 9 vertex cases for every N >= 4 (Theorems 17, 19, 22; binary optima 368 vs 344 in C3).", "pathway": "Closed in Lean 4 (ConjectureE.lean, C3ExactOptima.lean); only Theorem B4 whole-case transitivity remains external." },
-    { "id": "CNF-02", "class": "conflict", "severity": "high", "status": "resolved_by_proof", "domains": ["DOM-SYMP"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-02", "MAIL-03", "REPO-PCL"], "title": "D_4 triality equivalence of spreads and ovoids vs. Pauli contextuality split (210 != 252)", "summary": "D_4 triality maps a 9-solid spread S of Q+(7,2) to a 9-point ovoid O (both delete 315 lines leaving 1,260 contexts), yet contextuality degree breaks triality: d(Q+\\S)=210 != 252=d(Q+\\O).", "pathway": "Explained by Theorem 23: deleting solids preserves all 135 points allowing 36 DW(5,2) cores to absorb 105 deleted lines, whereas deleting an ovoid uniformly removes 63 lines from every DW(5,2)." },
-    { "id": "CNF-03", "class": "conflict", "severity": "high", "status": "resolved_by_proof", "domains": ["DOM-SYMP", "DOM-SPEC"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-04", "MAIL-03", "REPO-PCL", "REPO-PDB"], "title": "Identical (135, 71/63) quasi-quadric intersection numbers vs. +64 floor-saturation rupture on S_B^(4)", "summary": "S_B saturates its spectral floor (d=75), whereas 4-fiber-flip S_B^(4) shares identical (135, 71/63) two-character hyperplane cardinalities yet has exact degree 123 (+64 above spectral floor 59).", "pathway": "Closed by Theorem 29 & QCB-010; proves two-character hyperplane regularity alone does not imply flat-state saturation." },
-    { "id": "CNF-04", "class": "conflict", "severity": "high", "status": "resolved_by_proof", "domains": ["DOM-SYMP", "DOM-SAT"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-08", "REPO-PCL", "REPO-PDB"], "title": "Global optimality of css_sign on W(7,2) (1,575) vs. strict suboptimality on L_9Q(O) (1,365 > 1,358)", "summary": "css_sign achieves the exact global minimum 1,575 on W(7,2), yet hits a universal 1,365 barrier across all 130,560 hyperbolic nonads, beaten by nineQuadricsOptFn (1,358) strictly on L_{1,2} (476 < 483).", "pathway": "Closed in NonadS10Decad.lean (QCB-009); explains Axel Muller's July 2024 Qontextium 1,365 output." },
-    { "id": "CNF-05", "class": "conflict", "severity": "high", "status": "resolved_by_proof", "domains": ["DOM-SYMP", "DOM-SPEC"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-17", "MAIL-02", "REPO-PCL"], "title": "PG(N-1,2) point-hyperplane optimality at N=4,5 vs. provable 4.75M-context failure at N=8", "summary": "PG(N-1,2)-centered assignments dominate at N=4 (exact 1,575) and sit near-optimal at N=5, yet Theorem 24 proves every PG(7,2)-centered completion violates >=166,115,415 contexts on W(15,2), losing to witness 161,360,335 by 4,755,080.", "pathway": "Explained by skew-symmetric imaginary operator rigidity P_+ T P_+ = 0 (PGRigidity.lean)." },
-    { "id": "CNF-06", "class": "conflict", "severity": "medium", "status": "open", "domains": ["DOM-SAT", "DOM-SPEC"], "origins": ["ORG-SANIGA", "ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-17", "LIT-24", "MAIL-02"], "title": "Widening upper-vs-lower bound chasm at N=5,6 (e.g., 28,830 vs 31,479 on W(9,2); 527,621 vs 553,140 on W(11,2))", "summary": "At N >= 5, spectral/ladder lower bounds and Qontextium/tabu heuristic upper bounds diverge by 5-9%, leaving unclear whether the true degrees sit near the upper heuristics or lower spectral ladders.", "pathway": "Target Q-(9,2) [6,510, 7,087] first via Kramers-block SDP + parity-circuit cuts (PRB-02)." },
-    { "id": "CNF-07", "class": "conflict", "severity": "medium", "status": "documented", "domains": ["DOM-LEAN"], "origins": ["ORG-AI-ATP", "ORG-FOUNDATIONS", "ORG-0THERNES"], "sources": ["LIT-30", "LIT-32", "REPO-PCL", "REPO-KS"], "title": "Priority and formalization-overlap boundaries with concurrent Nov 2026 Lean deposits", "summary": "Zenodo 24567331 (26 Nov 2026) overlaps spectral floors/degree 480, and Kernaghan arXiv:2603.16988v10 (23 Nov 2026) proves B(3,2)=31 and U(3,6)=33 in Lean after kochen-specker-extremal-lab v1.0.0 (10 Nov 2026).", "pathway": "Anchor priority transparently on RFC 3161 TSA, Bitcoin OTS, GitHub release timestamps, and Zenodo DOIs without overclaiming." },
-    { "id": "CNF-08", "class": "conflict", "severity": "medium", "status": "resolved_by_proof", "domains": ["DOM-PHYS"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Simultaneous 2+2 entanglement witness H_O > 2*sqrt(2) vs. 1|3 biseparable attainment <H_O4> = 3.0", "summary": "Naively treating all-three-2+2-split violation as genuine 4-qubit multipartite entanglement fails on O_4 because a 1|3 product eigenstate saturates the maximum eigenvalue +3.", "pathway": "Explicitly separate balanced 2+2 entanglement witnesses from full GME witnesses across all 7 bipartitions." },
-    { "id": "CNF-09", "class": "conflict", "severity": "medium", "status": "open", "domains": ["DOM-QEC", "DOM-SYMP"], "origins": ["ORG-FOUNDATIONS", "ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-13", "REPO-KS", "REPO-PCL"], "title": "Ray-based Kochen-Specker minimality vs. observable-based Pauli contextuality degree", "summary": "Ray-based KS sets minimize vertex count (18 in 4D, 31 in 3D integer pools) with 0/1 orthogonality colorings, whereas Pauli observable contextuality minimizes violated commuting triples over {+1,-1} with non-trivial product signs.", "pathway": "Build explicit functorial translation mapping Pauli contextuality proofs into KS ray/projector sets and comparing resource overhead." },
-    { "id": "CNF-10", "class": "conflict", "severity": "medium", "status": "open", "domains": ["DOM-SPEC", "DOM-QEC"], "origins": ["ORG-FOUNDATIONS", "ORG-0THERNES"], "sources": ["LIT-12", "REPO-QPR", "REPO-PCL"], "title": "Continuous spherical/degree-2 RLT+SOS relaxation vs. discrete binary/CNC optima", "summary": "Both in C3 completion (347 vs 368; 315 vs 344) and Zurel-Okay-Raussendorf Lambda-polytopes (T3d degree-2 RLT+SOS barrier > 2^n), degree-2 relaxations systematically miss binary/CNC integrality gaps.", "pathway": "Upgrade systematically to metric-triangle cuts (MET-SDP), parity-circuit LPs, and degree-4 SoS." },
-
-    { "id": "GAP-01", "class": "gap", "severity": "high", "status": "open", "domains": ["DOM-LEAN", "DOM-SAT"], "origins": ["ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-24", "REPO-PCL"], "title": "External C11 42-orbit W(5,2) (n <= 92) census in Theorem 30 (Q-(7,2) = 315)", "summary": "Theorem 30 kernel-verifies all 42/42 orbit completion lower bounds (>= 315) in Lean 4, but the Sp(6,2) exhaustive enumeration reducing arbitrary valuations to those 42 orbit representatives remains in w52_census_verify.c.", "pathway": "Formalize an executable Sp(6,2) canonical-orbit reduction or verified LRAT completeness certificate in Lean 4." },
-    { "id": "GAP-02", "class": "gap", "severity": "high", "status": "typeA_kramers28_lean4", "domains": ["DOM-LEAN", "DOM-SAT"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "External 19-orbit / 18,240-matrix zero-float SDP verifier in Theorem 28 (d(E') = 252)", "summary": "KramersAndNonadCerts.lean now proves the exact 3 Type-A ({17,35,50}) vs 7 Type-B pole dichotomy on E'_{0,1,2}, establishing exact gauged 28x28 Kramers-Hermitian block reduction across all 2^63 section masks (zero gauge at pole 17=IIIY); internalizing the 19-orbit Cholesky certificates themselves remains next.", "pathway": "Use the Lean-verified 28x28 Kramers-Hermitian block reduction at pole 17 (IIIY) to internalize the 19-orbit integer Cholesky proofs." },
-    { "id": "GAP-03", "class": "gap", "severity": "medium", "status": "open", "domains": ["DOM-LEAN", "DOM-SYMP"], "origins": ["ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-26", "REPO-PCL"], "title": "Unformalized single-orbit transitivity step (Jonah Theorem B4) in Conjecture E", "summary": "Lean proves formal geometric membership (IsCaseC1..IsCaseC15), strict-law failure for one representative per case, and signed-Clifford transport, leaving only Witt/symplectic single-orbit transitivity (Theorem B4) cited outside Lean.", "pathway": "Formalize Witt's theorem / symplectic transvection transitivity on the 9 hyperplane types in Lean 4." },
-    { "id": "GAP-04", "class": "gap", "severity": "high", "status": "closed_lean4_verified", "domains": ["DOM-COHO", "DOM-LEAN"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-18", "REPO-PCL", "REPO-PDB"], "title": "No Lean 4 formalization bridging Muller-Giorgetti hypergrams (arXiv:2410.14463) to parity-circuit duality", "summary": "CLOSED IN LEAN 4 (ParityCircuitDuality.lean, leanchecker PASS): Proved universal coboundary-class invariance, negative-parity-circuit soundness, and fractional weighted parity-circuit packing lower bounds across arbitrary finite signed 3-uniform hypergraphs.", "pathway": "Closed in lean/PauliContextualityAtlas/ParityCircuitDuality.lean." },
-    { "id": "GAP-05", "class": "gap", "severity": "high", "status": "closed_lean4_verified", "domains": ["DOM-COHO", "DOM-LEAN"], "origins": ["ORG-FOUNDATIONS", "ORG-0THERNES"], "sources": ["LIT-08", "LIT-09", "LIT-10"], "title": "Missing formal bridge between contextuality degree d(G) and Abramsky-Raussendorf H^1 cohomology", "summary": "CLOSED IN LEAN 4 (ParityCircuitDuality.lean, solve_coboundary_degree_transfer in [Quot.sound]): Formally proved violation-spectrum and contextuality-degree invariance across every coboundary coset [s] = s + im(delta^0) in H^1(G, Z_2), paired with fractional 1-cycle packing duality.", "pathway": "Closed in lean/PauliContextualityAtlas/ParityCircuitDuality.lean." },
-    { "id": "GAP-06", "class": "gap", "severity": "high", "status": "open", "domains": ["DOM-SYMP", "DOM-QEC"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-21", "REPO-PDB"], "title": "Unbridged link between Levay-Saniga 2026 secret-sharing factorizations (arXiv:2602.08410) and UniversalRealSolids", "summary": "Levay & Saniga (Feb 2026) use 2+3 and 3+4 stabilizer factorizations of pentagon/heptagon codes; our QCB-007 All-n Zero-Cone Theorem governs arbitrary bipartitions of real solids, but the exact secret-breaking protocol bridge is unformalized.", "pathway": "Map pentagon (3,5) and heptagon (4,7) stabilizer subspaces into UniversalRealSolids.lean." },
-    { "id": "GAP-07", "class": "gap", "severity": "low", "status": "open", "domains": ["DOM-SYMP", "DOM-LEAN"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-22", "REPO-PCL"], "title": "Missing explicit Pauli coordinates for k-copy disjoint doily stacks in Track 2", "summary": "Track 2 Theorem 5 proves eps_k(G) -> 1 for any finite contextual signed seed, and gives literal 2k/3k-qubit Pauli matrices for squares and pentagrams, but omits explicit 2k-qubit Pauli matrices for k disjoint doilies.", "pathway": "Construct explicit tensor-product 2k-qubit Pauli realization of k disjoint W(3,2) doilies in SeedSupport.lean." },
-    { "id": "GAP-08", "class": "gap", "severity": "medium", "status": "open", "domains": ["DOM-PHYS", "DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PDB", "REPO-PCL"], "title": "2+2 separable ceiling 2*sqrt(2) on Type G ovoid splits verified numerically, not in Lean", "summary": "QCB-008 kernel-proves H_O^2 = 9I and 8 < 9, but the global upper bound <H_O> <= 2*sqrt(2) over all 2+2 product states |psi_A> (x) |psi_B> is checked numerically rather than analytically in Lean.", "pathway": "Prove analytically via Tsirelson/SVD bound on the 9x9 real orthogonal correlation matrix of two commuting Peres-Mermin grids." },
-    { "id": "GAP-09", "class": "gap", "severity": "low", "status": "open", "domains": ["DOM-SAT", "DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Eight-qubit witness counts 161,360,335 (W(15,2)) and 38,088,999 (Q+(15,2)) sit outside Lean", "summary": "Theorem 24 proves the unconditional PG(7,2) no-go floor 166,115,415 inside Lean, while exact witness verification over 357.8M contexts runs in C11 ASan/UBSan + Python.", "pathway": "Keep exact C11/Rust dual verification with SHA-256 receipts, or compress witness to algebraic formula over F_2^8." },
-    { "id": "GAP-10", "class": "gap", "severity": "high", "status": "open", "domains": ["DOM-QEC", "DOM-SYMP"], "origins": ["ORG-FOUNDATIONS", "ORG-0THERNES"], "sources": ["LIT-12", "REPO-QPR", "REPO-PCL", "REPO-WMS", "REPO-CRS"], "title": "Unconnected formal bridge across 0thernes's 9 quantum repos (Contextuality <-> CNC <-> Magic <-> Clifford-Radon)", "summary": "Each of the 9 repos is 6-kernel verified independently, yet no single unified Lean/graph module formally connects Pauli contextuality degree d(S), CNC maximal noncontextual sets, stabilizer mana/SRE, and Clifford-Radon transforms.", "pathway": "This Atlas repository establishes the unified knowledge graph, bridge definitions, and Lean bridge package." },
-
-    { "id": "HOL-01", "class": "hole", "severity": "high", "status": "active_field_hole", "domains": ["DOM-SAT"], "origins": ["ORG-SANIGA"], "sources": ["LIT-17", "LIT-19"], "title": "Zero certified lower bounds in heuristic-only contextuality search pipelines", "summary": "Pure heuristic solvers (simulated annealing, tabu, Qontextium heuristics) cannot distinguish an exact optimum from a local-minimum plateau, creating an unclosed soundness hole for equality claims.", "pathway": "Require dual certificates (parity-circuit packing, integer SDP, or verified LRAT UNSAT) for every exactness claim." },
-    { "id": "HOL-02", "class": "hole", "severity": "high", "status": "active_field_hole", "domains": ["DOM-SAT", "DOM-LEAN"], "origins": ["ORG-LGG", "ORG-AI-ATP"], "sources": ["LIT-27", "REPO-KS"], "title": "Unverified symmetry-breaking clause soundness in SAT+CAS pipelines", "summary": "While DRAT/LRAT + cake_lpr verifies UNSAT of the symmetry-broken CNF, any bug in the external symmetry-breaking generator or CNF encoder invalidates the theorem unless formally verified.", "pathway": "Verify CNF encoder equivalence on small instances AND formalize symmetry-breaking soundness in Lean 4." },
-    { "id": "HOL-03", "class": "hole", "severity": "high", "status": "mitigated_in_0thernes", "domains": ["DOM-SAT", "DOM-SPEC"], "origins": ["ORG-AI-ATP", "ORG-0THERNES"], "sources": ["REPO-PCL"], "title": "Unrounded float64 SDP/eigenvalue solvers silently violating PSD constraints", "summary": "Accepting lambda_max or dual PSD matrices from floating-point LAPACK/MOSEK without exact rational/integer Gershgorin margins is a classic proof hole.", "pathway": "Mandate exact-integer LDL^T or Kronecker Gaussian-integer Cholesky + strict diagonal-dominance margin > 0." },
-    { "id": "HOL-04", "class": "hole", "severity": "critical", "status": "mitigated_in_0thernes", "domains": ["DOM-LEAN"], "origins": ["ORG-AI-ATP", "ORG-0THERNES"], "sources": ["LIT-29", "REPO-PCL", "REPO-PDB"], "title": "native_decide / Lean.trustCompiler / custom axiom bypass in un-audited Lean proofs", "summary": "Using native_decide adds Lean.ofReduceBool / Lean.trustCompiler (trusting the entire C++ compiler & codegen), breaking kernel soundness.", "pathway": "Enforce VerifyAxioms.lean strictly within [propext, Classical.choice, Quot.sound] (or [propext, Quot.sound]) + live CI tamper gate." },
-    { "id": "HOL-05", "class": "hole", "severity": "high", "status": "mitigated_in_0thernes", "domains": ["DOM-LEAN"], "origins": ["ORG-AI-ATP", "ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Vacuously true Lean theorems from contradictory or uninhabited hypotheses", "summary": "Without explicit NonVacuity witnesses and AdversarialTests refutations of +1 strengthened bounds, a Lean theorem can compile cleanly while asserting nothing.", "pathway": "Require explicit NonVacuity + AdversarialTests modules in every formalization." },
-    { "id": "HOL-06", "class": "hole", "severity": "high", "status": "mitigated_in_0thernes", "domains": ["DOM-COHO", "DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Base-2^20 / base-2^44 Kronecker packing lane overflow hole without explicit carry guard", "summary": "Packed integer arithmetic used for fast Lean kernel reflection would silently corrupt adjacent lanes if weighted incidences ever reached 2^20 (or 2^44).", "pathway": "Include explicit proved carry-free precondition (sum w_j |C_j| < 2^20) inside parity_circuit_packing_lower_bound." },
-    { "id": "HOL-07", "class": "hole", "severity": "medium", "status": "open_local_fix_ready", "domains": ["DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Documentation/boundary desynchronization hole across README, CLAIMS, LIMITATIONS, and ERRATA", "summary": "Updating VERSION and CLAIMS.md in v3.9.0 / v2.3.0 without updating LIMITATIONS.md and ERRATA.md creates internal inconsistency an external referee will immediately flag.", "pathway": "Add cross-file version & theorem-count assertion covering LIMITATIONS.md and ERRATA.md in pytest." },
-    { "id": "HOL-08", "class": "hole", "severity": "medium", "status": "mitigated_in_0thernes", "domains": ["DOM-PHYS"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Unpinned CDN script injection hole in interactive web blueprints and labs", "summary": "Floating MathJax/CDN scripts without Subresource Integrity (SRI) can silently break or compromise GitHub Pages observatories; pauli-doily-bridge eliminated CDNs completely.", "pathway": "Build strictly zero-CDN self-contained HTML observatories (as in site/index.html here) or pin sha384 SRI." },
-    { "id": "HOL-09", "class": "hole", "severity": "medium", "status": "open", "domains": ["DOM-SYMP", "DOM-SAT"], "origins": ["ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-24", "REPO-PCL"], "title": "Unchecked orbit-transitivity assumptions when lifting single-representative bounds", "summary": "Certifying a bound on one canonical configuration (e.g., canonical E'_{0,1,2} or canonical O^*) proves the bound for all isomorphic copies only once explicit symplectic/Clifford transitivity is proved.", "pathway": "Explicitly prove Sp(2N,2) / O+(2N,2) transvection transitivity inside Lean (as done in OctadExact308.lean)." },
-    { "id": "HOL-10", "class": "hole", "severity": "medium", "status": "mitigated_in_0thernes", "domains": ["DOM-SAT", "DOM-LEAN"], "origins": ["ORG-0THERNES"], "sources": ["REPO-KS", "REPO-PDB"], "title": "Unvalidated DIMACS CNF parity-clause encoding hole", "summary": "A single sign flip in 4-clause XOR-to-CNF translation silently invalidates SAT-based contextuality bounds; mitigated in QCB-003 (prove_t4a) and KS brute-force small-instance equivalence tests.", "pathway": "Prove XOR-to-CNF bi-implication as a zero-axiom Lean theorem before generating any SAT instance." },
-
-    { "id": "BLD-01", "class": "blindspot", "severity": "critical", "status": "partially_pierced", "domains": ["DOM-SPEC", "DOM-COHO"], "origins": ["ORG-JONAH", "ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Spectral-floor blindness to F_2 algebraic parity obstructions (+64 on S_B^(4), +48 on Q+\\O)", "summary": "Okumura's cubic-trace spectral floor sees only global eigenvalue moments and completely misses localized F_2 parity obstructions, undershooting S_B^(4) by 64 (59 vs 123) and Q+(7,2)\\O by 48 (204 vs 252).", "pathway": "Combine spectral bounds with F_2 negative-parity-circuit duals and intact anisotropic section covers." },
-    { "id": "BLD-02", "class": "blindspot", "severity": "critical", "status": "pierced_v390", "domains": ["DOM-SYMP", "DOM-COHO"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Pairwise-disjoint Peres-Mermin grid blindness to overlapping parity circuits", "summary": "Restricting dual packings to pairwise-line-disjoint Mermin-Peres 3x3 grids stalled at 87 on K_103 (true 107) and 112 on S_B^(4) (true 123); fractional weighted packings of general negative parity circuits closed all four gaps to 0.", "pathway": "Adopt fractional weighted F_2 parity-circuit LP duality as standard lower-bound engine." },
-    { "id": "BLD-03", "class": "blindspot", "severity": "critical", "status": "pierced_v320", "domains": ["DOM-SPEC"], "origins": ["ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-26", "REPO-PCL"], "title": "Carrier-spectrum blindness to central-Pauli block allocation (Conjecture E mechanism)", "summary": "The global spectrum of section carrier A_sigma discards how eigenvalues split across P_d = +/-1 eigenspaces, making it systematically blind to completion spectrum shifts across all 9 vertex cases for N >= 4.", "pathway": "Track block-resolved moments tr(A^2 P_u) via Theorem 22's universal cubic-trace identity." },
-    { "id": "BLD-04", "class": "blindspot", "severity": "critical", "status": "pierced_v340", "domains": ["DOM-SYMP", "DOM-SPEC"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-17", "MAIL-02", "REPO-PCL"], "title": "Point-hyperplane PG(N-1,2) intuition blindness for N >= 6 qubits", "summary": "Because PG(N-1,2) incidence graphs govern optimal assignments at N=4 and near-optimal at N=5, intuition favored PG(7,2) at N=8; Theorem 24 revealed an algebraic no-go losing by 4.75M contexts.", "pathway": "Search outside PG(N-1,2)-centered basins for all N >= 6 using non-CSS / multi-block ansatze." },
-    { "id": "BLD-05", "class": "blindspot", "severity": "high", "status": "pierced_v380", "domains": ["DOM-SYMP", "DOM-SAT"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-08", "REPO-PDB"], "title": "Single-quadric css_sign basin blindness on multi-quadric unions (1,365 plateau)", "summary": "Heuristics seeded on W(7,2) optima stay locked on css_sign (minimum 1,365 across all 130,560 nonads), blind to L_{1,2}-localized flips that drop to 1,358.", "pathway": "Stratify search moves by S_10 Decad orbits (M, L_{1,2}, L_{3,0}) and marginalized D(O) projections." },
-    { "id": "BLD-06", "class": "blindspot", "severity": "critical", "status": "pierced_lean4_verified", "domains": ["DOM-SYMP", "DOM-COHO"], "origins": ["ORG-0THERNES"], "sources": ["REPO-PCL", "REPO-PDB"], "title": "Complement-decomposition & D(45)-elimination blindness on L_9Q(O): V(L_9Q) = V(W(7,2)) - V(M)", "summary": "PIERCED IN LEAN 4 (NonadComplementBound.lean + KramersAndNonadCerts.lean): Proved exact U-flip conservation, exact D(45) 45-variable closed-form elimination (2^255 -> 2^210), and that flipping ONE SINGLE BIT of cssSign4 at code 17 = IIIY drops L_{1,2} from 483 to 476 yielding 1,358!", "pathway": "Exact 210-variable reduction formalized; apply S_10-symmetric parity-circuit / degree-4 SoS duals to close [1,260, 1,358]." },
-    { "id": "BLD-07", "class": "blindspot", "severity": "high", "status": "pierced_lean4_verified", "domains": ["DOM-SYMP"], "origins": ["ORG-SANIGA", "ORG-0THERNES"], "sources": ["MAIL-07", "REPO-PDB"], "title": "Triality-dual split blindness: 960 spreads of solids of Q+(7,2) unexplored under 2+2 splits", "summary": "PIERCED & CLOSED IN LEAN 4 (SpreadSplitsTriality.lean, [propext] only): Exhaustively classified all 960 Latin and 960 Greek spreads, proving the Exact Affine Conservation Law (2p,9-3p,p) in 1:3:9:27 ratio and Zero-Two Gap [760,192,0,8] survive D_4 triality identically!", "pathway": "Closed in lean/PauliContextualityAtlas/SpreadSplitsTriality.lean and results/q7plus_960_spreads_splits.json." },
-    { "id": "BLD-08", "class": "blindspot", "severity": "high", "status": "pierced_lean4_5q", "domains": ["DOM-SPEC", "DOM-SAT"], "origins": ["ORG-JONAH", "ORG-0THERNES"], "sources": ["LIT-24", "REPO-PCL"], "title": "Unexploited universal 28x28 & 120x120 Kramers-Hermitian block halving on elliptic completions", "summary": "PIERCED IN LEAN 4 (KramersAndNonadCerts.lean): Extended Theorem 30's Kramers-28 halving both to Theorem 28's E'_{0,1,2} (3 Type-A poles {17,35,50} vs 7 Type-B) across all 2^63 masks AND universally to five-qubit Q-(9,2) 120x120 zero-gauge Hermitian blocks across all 2^255 masks!", "pathway": "Deploy Kramers-28 for Theorem 28 19-orbit internalization and Kramers-120 for five-qubit Q-(9,2) SDP attacks." },
-    { "id": "BLD-09", "class": "blindspot", "severity": "high", "status": "open", "domains": ["DOM-PHYS", "DOM-SYMP"], "origins": ["ORG-FOUNDATIONS", "ORG-SANIGA", "ORG-0THERNES"], "sources": ["LIT-20", "LIT-28", "REPO-PCL", "REPO-PDB"], "title": "Blindness to bipartition-dependent entanglement & covariance penalties in finite-geometry games", "summary": "Treating geometric contextuality degree alone as a proxy for GME or VQE shot efficiency misses both 1|3 biseparable degeneracies (O_4) and negative-covariance shot-variance penalties (Heisenberg singlet).", "pathway": "Evaluate contextuality degree alongside full bipartition separability and exact Neyman shot variance." },
-    { "id": "BLD-10", "class": "blindspot", "severity": "critical", "status": "open_active_attack", "domains": ["DOM-SYMP", "DOM-QEC", "DOM-COHO", "DOM-LEAN"], "origins": ["ORG-SANIGA", "ORG-FOUNDATIONS", "ORG-0THERNES"], "sources": ["LIT-08", "LIT-12", "LIT-21", "REPO-PCL", "REPO-PDB", "REPO-QPR", "REPO-WMS", "REPO-CRS"], "title": "Silo blindness separating Pauli polar spaces, CNC Lambda-polytopes, Weyl magic, and secret sharing", "summary": "Symplectic polar-space contextuality (Saniga-Holweck-Muller), CNC phase-space polytopes (Zurel-Okay-Raussendorf), magic-state entropy/mana, and finite-geometry quantum secret sharing (Levay-Saniga 2026) study dual faces of the exact same F_2^2N symplectic phase space without a unified formal ontology.", "pathway": "Unify all four communities via the 6 Escalation Towers and 8 Cross-Domain Bridges in this Atlas." }
+    {
+      "id": "BUG-01",
+      "class": "bug",
+      "severity": "medium",
+      "status": "closed_v2_pushed_to_main",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Stale v3.8.0 claims in pauli-contextuality-lab/LIMITATIONS.md (lines 16, 29)",
+      "summary": "FIXED in pauli-contextuality-lab commit 80fbdd8 (pushed to main): LIMITATIONS.md synced to Theorems 23-30, 37 comparator targets, and exact quasi-quadric closures 55/107/123/127.",
+      "pathway": "Fix in v3.9.1 patch and add automated version/target-count sync check in test_repo_integrity.py."
+    },
+    {
+      "id": "BUG-02",
+      "class": "bug",
+      "severity": "medium",
+      "status": "closed_v2_pushed_to_main",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PDB"
+      ],
+      "title": "Stale v2.2.0 metadata and omitted QCB-010 section in pauli-doily-bridge/LIMITATIONS.md",
+      "summary": "FIXED in pauli-doily-bridge commit 6aeae4d (pushed to main): LIMITATIONS.md synced to v2.3.0 / lab v3.9.0 with dedicated QCB-010 boundary section (15/15 pytest PASS).",
+      "pathway": "Patch LIMITATIONS.md in pauli-doily-bridge v2.3.1 and enforce VERSION parity in pytest."
+    },
+    {
+      "id": "BUG-03",
+      "class": "bug",
+      "severity": "low",
+      "status": "closed_v2_pushed_to_main",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Missing v3.9.0 row in pauli-contextuality-lab/ERRATA.md corrections log",
+      "summary": "FIXED in pauli-contextuality-lab commit 80fbdd8 (pushed to main): added complete v3.9.0 row to ERRATA.md covering Theorems 29-30 and Zenodo DOI 10.5281/zenodo.25225733.",
+      "pathway": "Append v3.9.0 row and update Section 1 DOI note in v3.9.1."
+    },
+    {
+      "id": "BUG-04",
+      "class": "bug",
+      "severity": "high",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-PHYS",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Track 2 independent-readout noise threshold doc bug (22.48%/16.56% vs 6.32%/5.99%)",
+      "summary": "v3.3.0 README/CLAIMS misreported (1-(2/3)^(1/3))/2 = 6.32% and (1-(3/5)^(1/4))/2 = 5.99% as 22.48%/16.56% despite Lean proving the true formula; fixed in v3.4.0 with regression test.",
+      "pathway": "Regression-guarded permanently in tests/test_repo_integrity.py."
+    },
+    {
+      "id": "BUG-05",
+      "class": "bug",
+      "severity": "high",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Unbounded fscanf('%s') heap buffer overflow in legacy-search/geom.h",
+      "summary": "Legacy C witness reader lacked width specifier in fscanf, risking buffer overflow on malformed witness inputs; fixed in v2.7.0 under ASan/UBSan.",
+      "pathway": "Enforce strict -Werror -Wconversion -Wshadow + ASan/UBSan + 100k fuzzing across all C11 engines."
+    },
+    {
+      "id": "BUG-06",
+      "class": "bug",
+      "severity": "high",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-PHYS"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-06",
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Draft PPIG visualizer chord-misalignment bug exposed by Metod Saniga's ppig_bw.pdf",
+      "summary": "Initial browser PPIG layout failed exact Euclidean outer-rim collinearity for Q+(7,2) Singer-cycle points; comparing against Metod's plate exposed the flaw and produced <1e-9 px alignment in v3.5.1.",
+      "pathway": "Automated Node geometry tests (tests/test_web_models.mjs) check exact coordinates."
+    },
+    {
+      "id": "BUG-07",
+      "class": "bug",
+      "severity": "high",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-QEC"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-SCF"
+      ],
+      "title": "Code distance misidentification on Q_3* CSS code (d=2 vs d=3)",
+      "summary": "Early schur-clifford-frontier draft labeled Q_3* over Z_4^3 as [[64,56,3]]_5 before exact weight-2 logical e_0 + e_{(2,2,2)} established true [[64,56,2]]_5.",
+      "pathway": "Always pair CSS code distance claims with exhaustive or LRAT-certified minimum-weight logical checks."
+    },
+    {
+      "id": "BUG-08",
+      "class": "bug",
+      "severity": "medium",
+      "status": "mitigated",
+      "domains": [
+        "DOM-PHYS"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PDB"
+      ],
+      "title": "WASM32 struct-offset ABI coupling in Moonlab state readout",
+      "summary": "Direct HEAPU32[(ptr+8)>>2] readout depends on upstream C struct layout in tsotchke/moonlab; mitigated in v2.0.0 with mandatory 6-probe ABI canary + wrong-offset +12 rejection.",
+      "pathway": "Keep runtime ABI canary mandatory before every WASM measurement replay."
+    },
+    {
+      "id": "BUG-09",
+      "class": "bug",
+      "severity": "medium",
+      "status": "active_mitigation",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "LaTeX \\nolinkurl silently strips internal spaces unless url loaded with obeyspaces before hyperref",
+      "summary": "Code snippets inside AMS-LaTeX manuscripts lose spaces when url package options are omitted; similarly PowerShell treats bracketed paths [Vibe Coded (AI)] as wildcards without -LiteralPath.",
+      "pathway": "Enforce \\usepackage[obeyspaces,spaces]{url} before hyperref and -LiteralPath across all Windows tooling."
+    },
+    {
+      "id": "BUG-10",
+      "class": "bug",
+      "severity": "high",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Masked 300s leanchecker timeout (|| true) in early CI workflow",
+      "summary": "v3.0.0 lean-verify.yml masked a 300s timeout on leanchecker --fresh Evidence with || true, hiding non-completion; fixed in v3.1.0 by removing masking and splitting parallel jobs.",
+      "pathway": "Zero '|| true' masking on any proof checker or linter step in CI."
+    },
+    {
+      "id": "BUG-11",
+      "class": "bug",
+      "severity": "high",
+      "status": "closed_v2_fixed",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "towers_and_bridges.json"
+      ],
+      "title": "Four arithmetic typos in Atlas v1.0.0 degree ladder (S_5/Phi_5, W(13,2), Q^-(11,2))",
+      "summary": "v1.0.0 misstated S_5/Phi_5 lines as 9,920 (exact 10,880 in FlatData.lean), W(13,2) lines as 22,364,595 (exact 22,362,795, Lean-checked in HighDimBoundsAndBridges.lean), W(13,2) spectral floor as 9,007,168 (exact 9,227,609 / Kramers 9,227,612 -> lifted to 9,227,780), and Q^-(11,2) floor as 120,901 (exact Kramers 125,624 -> lifted to 125,648/125,677). All four fixed and kernel-checked in v2.0.0.",
+      "pathway": "Enforce formula-computed line counts and automated cross-checks in verify_atlas_integrity.py."
+    },
+    {
+      "id": "BUG-12",
+      "class": "bug",
+      "severity": "medium",
+      "status": "closed_v2_fixed",
+      "domains": [
+        "DOM-SAT",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "solvers/prove_twospread_and_6q_hexagons.py"
+      ],
+      "title": "Bitmask popcount omission & cross-iteration Q-matrix state-reuse hazards in Pauli verifiers",
+      "summary": "During v2.0.0 solver development, omitting .bit_count() on (z_a & x_b) in a prototype psign helper and allocating an ellipsoid Q-matrix outside an A/B loop produced silent false mismatches before mandatory literal 2^N x 2^N complex matrix cross-checks caught both immediately.",
+      "pathway": "Require literal 2^N x 2^N Kronecker matrix sign cross-checks on N<=3 and fresh per-instance allocations in every solver."
+    },
+    {
+      "id": "ERR-01",
+      "class": "error",
+      "severity": "high",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-02",
+        "REPO-PCL"
+      ],
+      "title": "Misnaming totally isotropic PG(3,2) subspace D_15 as a four-qubit symplectic doily",
+      "summary": "Metod Saniga (25 Nov 2026) caught that D_15 (all-Z/I, 105/105 commuting) is a totally isotropic PG(3,2) whose 15 violated lines form an abstract doily incidence structure, not a symplectic four-qubit doily.",
+      "pathway": "Fixed in v2.7.1; distinguish abstract GQ(2,2) subgraphs from symplectic W(3,2) embeddings in every theorem."
+    },
+    {
+      "id": "ERR-02",
+      "class": "error",
+      "severity": "low",
+      "status": "documented",
+      "domains": [
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-SANIGA"
+      ],
+      "sources": [
+        "MAIL-02"
+      ],
+      "title": "Arithmetic transposition L(Q-(9,2)) = 19,365 instead of 19,635 in correspondence",
+      "summary": "Nov 25 email cited 19,365 lines for five-qubit Q-(9,2); exact count is 19,635 (495 pts, 6,510/19,635 = 62/187).",
+      "pathway": "Verified in HoggarBound.Kramers.five_qubit_elliptic_contexts."
+    },
+    {
+      "id": "ERR-03",
+      "class": "error",
+      "severity": "medium",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Early draft assumed 2-tier {1:1575, 4:3150} line multiplicity on nonad L_9Q(O)",
+      "summary": "Exact Kronecker/Lean enumeration in v3.5.0 corrected this to the true 4-tier multiplicity distribution {1:315, 2:1260, 3:1260, 4:1890} over the 9 ovoid-indexed quadrics.",
+      "pathway": "Kernel-checked in OctadOvoidQuadrics.lean and NonadS10Decad.lean."
+    },
+    {
+      "id": "ERR-04",
+      "class": "error",
+      "severity": "high",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-26",
+        "REPO-PCL"
+      ],
+      "title": "Overstated Theorem 19 prose 'Conjecture E is therefore true' prior to Theorem B4 boundary",
+      "summary": "v3.0.0 prose claimed full Conjecture E without noting that Lean proves strict-law failure for one certified representative per case while whole-case orbit transfer relies on Jonah's Theorem B4 outside Lean.",
+      "pathway": "Narrowed in v3.1.0 + formal IsCaseC1..IsCaseC15 predicates added in v3.2.0."
+    },
+    {
+      "id": "ERR-05",
+      "class": "error",
+      "severity": "medium",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-PHYS",
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Potential misreading of Cl_9 ovoid witness H_O > 2*sqrt(2) as 1|3 genuine multipartite entanglement",
+      "summary": "Explicit analytical 1|3 product eigenstate on O_4 with n_q0 = (-sqrt(3/7), 1/sqrt(7), sqrt(3/7)) achieves <H_O4> = 3.0 identically; H_O > 2*sqrt(2) witnesses simultaneous all-3 2+2 entanglement only.",
+      "pathway": "Documented as Remark in both manuscripts and verified in replay_ovoid_splits_moonlab_wasm.mjs."
+    },
+    {
+      "id": "ERR-06",
+      "class": "error",
+      "severity": "medium",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-QEC"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-NMS"
+      ],
+      "title": "Failure of naive 3-kink concavity envelope beyond M=1 block (Finding H-002)",
+      "summary": "In nonlocal-magic-spectral-frontier, extrapolating the single-block concavity envelope to M >= 2 fails; formalized explicitly as p3_h002_concavity_counterexample.",
+      "pathway": "Never extrapolate single-copy convexity envelopes to multi-copy tensor products without formal Karamata proof."
+    },
+    {
+      "id": "ERR-07",
+      "class": "error",
+      "severity": "low",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "NormPhaseFamily doc-comment overclaiming m=1 contextual (degree is 0 at m=1)",
+      "summary": "Family |Psi_{3m}> is non-closed and floor-attaining for all m >= 1, but strictly contextual only for m >= 2 (degree 0 at m=1); fixed in v3.1.0.",
+      "pathway": "Explicitly state threshold m >= 2 in all statements and summaries."
+    },
+    {
+      "id": "ERR-08",
+      "class": "error",
+      "severity": "low",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Conflating kernel theorem constants with hand-authored declarations in VerifyAll counts",
+      "summary": "v3.0.0 '2,206 theorems' counted all Lean kernel constants including auxiliary _proof_ terms; v3.1.0+ separates 3,361 kernel constants from 1,907 authored declarations and 319 explicit #print axioms.",
+      "pathway": "Report all three counts explicitly in every README and archive entry."
+    },
+    {
+      "id": "ERR-09",
+      "class": "error",
+      "severity": "medium",
+      "status": "resolved_historical",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Unformed '0thernes LLC' legal entity assertion in early v1.x headers",
+      "summary": "Playbook v1.3 Finding 1 identified unformed LLC wording; replaced everywhere with 'Alexander Stephen Donahue, Independent Researcher, Spokane, WA, USA' and enforced by archive pytest firewall.",
+      "pathway": "Automated test_active_archive_headers_and_registries_no_unformed_llc guards all active files."
+    },
+    {
+      "id": "ERR-10",
+      "class": "error",
+      "severity": "medium",
+      "status": "active_watch",
+      "domains": [
+        "DOM-QEC",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-WMO",
+        "REPO-WMS"
+      ],
+      "title": "Prior-art misattribution hazards in finite-field MUB/Alltop/SIC constructions",
+      "summary": "Repeatedly in quantum finite-geometry literature, Alltop (1980), Klappenecker-Rotteler (2004), Megyesi/Ball-Simoens, and Okumura (1974) are rediscovered without attribution; explicit prior-art audits caught each.",
+      "pathway": "Run mandatory pre-release prior-work search (Results Ledger audit.prior_work) for every claim."
+    },
+    {
+      "id": "ERR-11",
+      "class": "error",
+      "severity": "high",
+      "status": "closed_lean4_v2",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-30",
+        "HighDimBoundsAndBridges.lean"
+      ],
+      "title": "Wordson-Savith-Mahibha Open Problem 7 internal oversight (1-line corollary of their own Cor. 3.10(iii) + Thm 5.5)",
+      "summary": "pauli_contextuality.pdf (p. 20 & p. 43) leaves 1/2 - rho(Q^+-) = Omega(2^{-N/2}) as Open Problem 7, overlooking that their own Cor. 3.10(iii) (rho(Q^+-) <= rho(W_N)) plus Thm 5.5 immediately yields 1/2 - rho(Q^+-) >= 1/2 - rho(W_N) = Omega(2^{-N/2}); kernel-proved in HighDimBoundsAndBridges.wsm_open_problem_7_closure plus strengthened constructively on Q^+ via real phase states to 0.409 * 2^{-N/2}.",
+      "pathway": "Communicate closure cleanly in scholarly correspondence and keep cross-multiplied Lean theorem in Solution.lean."
+    },
+    {
+      "id": "ERR-12",
+      "class": "error",
+      "severity": "high",
+      "status": "closed_lean4_v2",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-COHO"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-11",
+        "HexagonDoubleLiftZero.lean"
+      ],
+      "title": "Naive expectation that Metod's 23,814-line 6Q polar-disjoint PG(5,2) double-hexagon core is contextual",
+      "summary": "Because the 23,814 solid-dot-dot lines appear as a symmetric violated core inside W(11,2), it was natural to conjecture positive degree; exact matrix-verified GF(2) elimination and HexagonDoubleLiftZero.lean prove classical H(2) has rank 49/63 with d=0 (witness 0xa0c8e669999ee), forcing EXACT degree 0 on all 23,814 solid-dot-dot + 126 hexagon + 3,969 connecting = 27,909 lines.",
+      "pathway": "Distinguish subgeometry noncontextuality in isolation from nonzero restriction counts under globally optimal W(11,2) valuations."
+    },
+    {
+      "id": "ISS-01",
+      "class": "issue",
+      "severity": "critical",
+      "status": "closed_v2_gmail_audited",
+      "domains": [
+        "DOM-LEAN",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-10"
+      ],
+      "title": "Conversation scratch path symlink blocks run_command (Dec 15-22 Gmail sandbox still pending)",
+      "summary": "CLOSED in v2.0.0: full Gmail CLI audit succeeded across both alexander.s.donahue.87@gmail.com and 0_0@0thernes.art through Dec 22, 2026 (17 threads audited; MAIL-10..12 complete).",
+      "pathway": "Open Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\pauli-contextuality-atlas as active workspace in a fresh session to audit Dec 15-22 Gmail (MAIL-10)."
+    },
+    {
+      "id": "ISS-02",
+      "class": "issue",
+      "severity": "medium",
+      "status": "open_queued",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Software Heritage Save Code Now rate limits delaying v3.9.0 / v2.3.0 / archive SWHIDs",
+      "summary": "SWH anonymous POST limit (2/hr) queued PCL v3.9.0 (#2765480) and PDB v2.3.0 (#2765481) while throttling 0thernes-research-archive; archive currently records verified v3.8.0/v2.2.0 SWHIDs.",
+      "pathway": "Poll #2765480/#2765481 and submit archive Save Code Now once cooldown clears."
+    },
+    {
+      "id": "ISS-03",
+      "class": "issue",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-JONAH"
+      ],
+      "sources": [
+        "LIT-26"
+      ],
+      "title": "Unpublished raw datasets for 3-qubit Conjecture E base pairs in Jonah [J3]",
+      "summary": "Jonah [J3] cites computer-found 3-qubit C1/C3/C6 counterexample datasets that are not publicly archived; our Theorem 17 & Table 6 replaced them with explicit algebraic constructions.",
+      "pathway": "Publish explicit deterministic generators and JSON receipts for every finite witness."
+    },
+    {
+      "id": "ISS-04",
+      "class": "issue",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-SAT",
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-SANIGA"
+      ],
+      "sources": [
+        "LIT-17",
+        "LIT-19"
+      ],
+      "title": "Qontextium C heuristics emit upper-bound assignments without machine-checkable duals",
+      "summary": "QuantCert Qontextium scales to 4-6 qubits rapidly, but produces only heuristic upper bounds (e.g., 1,365 on nonad) without LP/SDP/parity-circuit lower-bound certificates.",
+      "pathway": "Pair Qontextium outputs with our exact parity-circuit packing duals and Kronecker-Cholesky SDP certifiers."
+    },
+    {
+      "id": "ISS-05",
+      "class": "issue",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PDB"
+      ],
+      "title": "pauli-doily-bridge lacks a Zenodo DOI (unlike pauli-contextuality-lab 10.5281/zenodo.25225733)",
+      "summary": "Only pauli-contextuality-lab has active GitHub-Zenodo webhook minting; pauli-doily-bridge v2.3.0 relies on GitHub Release + SLSA + DigiCert TSA + OTS + SWH.",
+      "pathway": "Enable Zenodo GitHub integration for pauli-doily-bridge and pauli-contextuality-atlas."
+    },
+    {
+      "id": "ISS-06",
+      "class": "issue",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Independent human line-by-line statement fidelity sign-off remains unrecorded",
+      "summary": "formalization.yaml records human_line_by_line_review_recorded: false across all theorems despite automated 6-kernel replay and NonVacuity/Adversarial suites.",
+      "pathway": "Solicit line-by-line review from Saniga/Giorgetti/Muller or Lean/Palomar reviewers during joint-paper preparation."
+    },
+    {
+      "id": "ISS-07",
+      "class": "issue",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB",
+        "REPO-WMO",
+        "REPO-CRS"
+      ],
+      "title": "Zero recorded independent third-party human replications (Build Standard B44: partial)",
+      "summary": "All clean-clone replications so far are author-local or automated GitHub Actions CI across 3 OSes; external mathematician reproduction logs are not yet collected.",
+      "pathway": "Include minimal 3-command replication receipts in joint paper and archive external replication PRs."
+    },
+    {
+      "id": "ISS-08",
+      "class": "issue",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-07",
+        "REPO-PCL"
+      ],
+      "title": "Joint Q+(7,2) working-draft skeleton awaiting coauthor consent, scope, and arXiv ESPEJ6 action",
+      "summary": "Metod Saniga agreed in principle (Dec 5) to coauthorship and quant-ph endorsement (ESPEJ6); Axel, Frederic, Colm, and Alain have not yet confirmed coauthorship or scope after the Dec 15 draft.",
+      "pathway": "Check Dec 15-22 Gmail immediately upon shell unblock and incorporate collaborator feedback."
+    },
+    {
+      "id": "ISS-09",
+      "class": "issue",
+      "severity": "low",
+      "status": "open",
+      "domains": [
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-KS"
+      ],
+      "title": "Git object-size cap prevents storing full 83-branch 5D B(5,1) DRAT/LRAT proofs in Git",
+      "summary": "11 cake_lpr proofs across 6 pools run in CI, but multi-GB dim-5 proof logs exceed GitHub's 100 MB file limit.",
+      "pathway": "Archive large LRAT/DRAT proof bundles on Zenodo / OSF with SHA-256 manifests referenced by Git."
+    },
+    {
+      "id": "ISS-10",
+      "class": "issue",
+      "severity": "low",
+      "status": "open",
+      "domains": [
+        "DOM-PHYS"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-WMO",
+        "REPO-WMS",
+        "REPO-QPR"
+      ],
+      "title": "Custom local LLVM Eshkol v1.3.6 compiler absent from cloud GitHub Actions runners",
+      "summary": "Eshkol AD scripts run natively locally and via deterministic Python dual-number mirrors in CI, but lack a portable Linux cloud binary.",
+      "pathway": "Package reproducible Linux Eshkol runner or keep dual-number exact reference oracle in CI."
+    },
+    {
+      "id": "ISS-11",
+      "class": "issue",
+      "severity": "high",
+      "status": "open_external_literature",
+      "domains": [
+        "DOM-LEAN",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS"
+      ],
+      "sources": [
+        "LIT-30",
+        "audit_wordson_savith_mahibha.py"
+      ],
+      "title": "Wordson-Savith-Mahibha 64 native_decide occurrences (Lean.ofReduceBool) & missed Kramers doubling",
+      "summary": "Full audit of doi:10.5281/zenodo.24567331 found 64 native_decide calls pulling Lean.ofReduceBool/Lean.trustCompiler into their TCB (single kernel only), and absence of Kramers antiunitary doubling on elliptic quadrics (leaving Q^-(7,2) at 145/216 vs exact 315 and Q^-(9,2) at 4,873 PDF / 6,501 email vs 6,516 Kramers / 6,549 Fano-flag).",
+      "pathway": "Maintain zero-native_decide multi-kernel Palomar standards across all 0thernes repos and document honest comparison in paper."
+    },
+    {
+      "id": "ISS-12",
+      "class": "issue",
+      "severity": "medium",
+      "status": "open_active_revision",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-10"
+      ],
+      "title": "Joint Q+(7,2) draft manuscript restructuring for Journal of Computational Science & arXiv cs.CG endorsement",
+      "summary": "Metod Saniga's Dec 18 & 20 reviews flagged the 8-page draft as too condensed for a physics journal, advising explicit finite-geometric definitions, shorter abstract, point/line counts in Sec. 2, targeting Journal of Computational Science, and securing arXiv cs.CG endorsement.",
+      "pathway": "Complete coauthor editorial pass with Metod Saniga before external submission."
+    },
+    {
+      "id": "PRB-01",
+      "class": "problem",
+      "severity": "critical",
+      "status": "open_reduced_lean4_v1",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-COHO",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-05",
+        "MAIL-08",
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Exact contextuality degree of the four-qubit hyperbolic nonad L_9Q(O) in [1,260, 1,358]",
+      "summary": "Union of 9 ovoid-indexed Q+(7,2) quadrics in W(7,2) (255 pts, 4,725 lines; missing 630 M-lines). Exact D(45)-elimination (2^255 -> 2^210), U-flip conservation, and the One-Bit IIIY Flip theorem (cssSign4Flip17 -> 1,358) are now Lean 4 verified; 6M reduced SA steps did not beat 1,358.",
+      "pathway": "Lower bound remains 1,260 (gap 98); next target is S_10-symmetric parity-circuit / degree-4 SoS LP on the exact 210-variable reduced problem."
+    },
+    {
+      "id": "PRB-02",
+      "class": "problem",
+      "severity": "critical",
+      "status": "open_kramers120_lean4",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SPEC",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-JONAH",
+        "ORG-LGG",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-17",
+        "LIT-24",
+        "LIT-27",
+        "MAIL-02"
+      ],
+      "title": "Exact contextuality degrees of 5- and 6-qubit polar spaces Q-(9,2), W(9,2), Q+(11,2), Q-(11,2), W(11,2)",
+      "summary": "Current brackets: Q-(9,2) in [6510, 7087], W(9,2) in [28830, 31479], Q+(11,2) in [121086, 132391], Q-(11,2) in [120923, 131700], W(11,2) in [527621, 553140]. Universal zero-gauge 120x120 Kramers-Hermitian block reduction on Q-(9,2) is now proved in Lean 4 across all 2^255 section masks.",
+      "pathway": "Exploit Kramers-120 Hermitian blocks + 31/7 and 21/5 ladder cascades via solvers/attack_5q_ladder_and_hypergrams.py."
+    },
+    {
+      "id": "PRB-03",
+      "class": "problem",
+      "severity": "high",
+      "status": "closed_lean4_verified",
+      "domains": [
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-07",
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Complete 960-spread balanced 2+2 split classification of Q+(7,2) (D_4 triality vs Zero-Two Gap)",
+      "summary": "CLOSED IN LEAN 4 (SpreadSplitsTriality.lean, [propext] only): All 960 Latin and 960 Greek spreads obey the Exact Affine Conservation Law (#Doily,#Hyperplane,#Product)=(2p,9-3p,p) in 1:3:9:27 ratio, preserving the Zero-Two Gap [760,192,0,8] and 13 B_4^+-orbits identically under D_4 triality!",
+      "pathway": "Closed and verified in lean/PauliContextualityAtlas/SpreadSplitsTriality.lean and results/q7plus_960_spreads_splits.json."
+    },
+    {
+      "id": "PRB-04",
+      "class": "problem",
+      "severity": "high",
+      "status": "open_active_attack",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-QEC"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-21",
+        "REPO-PCL"
+      ],
+      "title": "Five-qubit Q+(9,2) subgeometry degrees and 2+3 / 3+4 secret-sharing decompositions",
+      "summary": "Q+(9,2) admits no ovoids; determining exact degrees of spread deletions, Q(8,2) parabolic deletions, maximal partial ovoid deletions, and Levay-Saniga 2026 2+3 / 3+4 pentagon/heptagon factorizations remains open.",
+      "pathway": "Combine Kramers-block inequalities, double-counting over Q+(7,2) sections, and parity-circuit packings."
+    },
+    {
+      "id": "PRB-05",
+      "class": "problem",
+      "severity": "high",
+      "status": "open",
+      "domains": [
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-23",
+        "LIT-25",
+        "REPO-PCL"
+      ],
+      "title": "Classification of all non-closed spectral-floor-saturating Pauli configurations",
+      "summary": "Known non-closed floor-saturating configurations: S_B (N=4, d=75), Cieslinski S_5 & Phi_5 (N=5, d=480), Phi_7 (N=7, d=729344), and infinite 3m-qubit |Psi_{3m}>. Full classification (especially odd-N infinite families) is open.",
+      "pathway": "Classify flat pure states via (2^N-1)|S| = square and algebraic cubic-phase forms on F_2^N."
+    },
+    {
+      "id": "PRB-06",
+      "class": "problem",
+      "severity": "high",
+      "status": "partially_closed_lean4_v2",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-02",
+        "MAIL-04",
+        "REPO-PCL"
+      ],
+      "title": "Contextuality degree of six-qubit polar-disjoint PG(5,2) hexagons (23,814 lines) & N=7,8 upper bounds",
+      "summary": "PARTIALLY CLOSED IN LEAN 4 (HexagonDoubleLiftZero.lean + HighDimBoundsAndBridges.lean): Metod's 23,814-line (27,909 extended) 6Q polar-disjoint PG(5,2) double-hexagon geometry has EXACT degree 0 (via classical H(2) witness 0xa0c8e669999ee); W(13,2) >= 9,227,780, W(15,2) >= 156,705,871, W(19,2) <= 43,457,010,784 (beating WSM by 311.46M), W(21,2) <= 708,102,473,824, W(23,2) <= 11,466,450,204,256 proved; improving W(11,2)/W(13,2)/W(15,2) upper bounds remains open.",
+      "pathway": "Apply fiber-flip / non-PG(N-1,2) tabu search and double-counting lower bounds."
+    },
+    {
+      "id": "PRB-07",
+      "class": "problem",
+      "severity": "critical",
+      "status": "open",
+      "domains": [
+        "DOM-QEC",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-11",
+        "LIT-12",
+        "REPO-QPR"
+      ],
+      "title": "All-n Zurel-Okay-Raussendorf Lambda-polytope CNC Conjectures 1 & 2 (n >= 3 qubits)",
+      "summary": "Whether every extremal vertex of Lambda_n is a closed noncontextual (CNC) phase-point operator and max_{X in Lambda_n} Tr(X^2) = 2 for all n >= 3 qubits (degree-2 RLT+SOS fails per quantum-phasespace-rigidity T3d).",
+      "pathway": "Bridge CNC face structure directly to Pauli contextuality degree d(S) via degree-4 SoS / parity-circuit cuts."
+    },
+    {
+      "id": "PRB-08",
+      "class": "problem",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-COHO"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-14",
+        "LIT-18",
+        "REPO-PDB"
+      ],
+      "title": "Exhaustive N >= 5 quadratic doily multiplicity census & minimal-qubit hypergram realizability",
+      "summary": "QCB-006 proved the 4Q {10,12} lacunary gap across all 1,462,272 4Q doilies and found N=5 witnesses at n^-=10 and anti-doily 12; full 5Q spectrum and polynomial hypergram embedding bounds (arXiv:2410.14463) remain open.",
+      "pathway": "Use Sp(10,2) orbit representatives + Muller-Giorgetti hypergram rank criteria."
+    },
+    {
+      "id": "PRB-09",
+      "class": "problem",
+      "severity": "high",
+      "status": "open",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-COHO"
+      ],
+      "origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-25",
+        "REPO-PCL"
+      ],
+      "title": "Exact asymptotic decay exponent of 1/2 - d(W(2N-1,2))/L(W(2N-1,2)) as N -> infinity",
+      "summary": "Spectral floor gives 1/2 - d/L <= O(2^{-N/2}) (Lean AuditUpgrades.lean), while empirical upper bounds at N=4..8 sit strictly above the floor; whether the true scaling is Theta(2^{-N/2}) or strictly faster is open.",
+      "pathway": "Compare random-code / Max-3-XOR covering radius asymptotics against symplectic Pauli product structure."
+    },
+    {
+      "id": "PRB-10",
+      "class": "problem",
+      "severity": "medium",
+      "status": "partially_closed_lean4_v2",
+      "domains": [
+        "DOM-PHYS",
+        "DOM-COHO"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-20",
+        "LIT-22",
+        "LIT-28",
+        "REPO-PCL"
+      ],
+      "title": "Sharp depolarizing & readout noise-robustness thresholds across doily-like and hypergram nonlocal games",
+      "summary": "PARTIALLY CLOSED IN LEAN 4 (HighDimBoundsAndBridges.lean, Theorem 18): formalized universal hypergram nonlocal-game classical value omega_c = 1 - d/(3|L|) and depolarizing visibility threshold v_crit = 1 - 2d/|L| with strict density monotonicity and exact benchmark ladder fractions (3/5, 7/17); hardware-specific readout models remain open.",
+      "pathway": "Unify hypergram contextuality degree d(H) with depolarizing visibility threshold v_crit(H) in Lean 4."
+    },
+    {
+      "id": "PRB-11",
+      "class": "problem",
+      "severity": "high",
+      "status": "open_new_saniga_dec2026",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-10"
+      ],
+      "title": "Metod Saniga's Dec 18-20 Q^-(9,2) deletion triad (19,634 / 19,630 / 19,470 lines)",
+      "summary": "Metod posed three structured deletions from Q^-(9,2) (19,635 lines, ub 7,087): removing the unique *a-g-a line (19,634 lines, ub 7,086), removing a 5-line doily spread (19,630 lines, ub 7,082), and removing a 165-line full spread of Q^-(9,2) (19,470 lines, ub 6,922). Exact lower bounds & gap closures remain open.",
+      "pathway": "Combine Kramers-120 block compression with Fano-flag deletion bounds and exact spread-deletion incidence transfers."
+    },
+    {
+      "id": "PRB-12",
+      "class": "problem",
+      "severity": "high",
+      "status": "open_tight_gap2",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "PointDeletionTower.lean",
+        "prove_point_deletion_tower.py"
+      ],
+      "title": "Five-qubit Octad analogue d(Q^+(9,2)\\{p}) in [6,930, 6,932] (gap 2) & W(7,2)\\Q^+- asymmetry",
+      "summary": "Extending the W(5,2) census to 61 orbits (n<=93) proved d(Q^-(7,2)\\{p})=306 -> d(W(7,2)\\{p})=1,554 -> d(Q^+(9,2)\\{p}) in [6,930, 6,932] (gap 2!). Separately, W(7,2)\\Q^-(7,2) (4,284 lines) achieves 1,260 = 1,575-315 whereas W(7,2)\\Q^+(7,2) (3,780 lines) drops sharply to <= 1,100 (160 below 1,260). Closing gap 2 on Q^+(9,2)\\{p} and proving the exact W(7,2)\\Q^+- degrees remain open.",
+      "pathway": "Attack the 2-context gap on Q^+(9,2)\\{p} via parity-modulo-4 obstructions or 240-section rigidity; study Q^+(9,2)\\Q(8,2) (witness 5,400)."
+    },
+    {
+      "id": "CON-01",
+      "class": "concern",
+      "severity": "high",
+      "status": "mitigated_in_0thernes",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-LGG",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-27",
+        "LIT-29",
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Single-kernel monoculture across most Lean 4 mathematical formalizations",
+      "summary": "Relying solely on the official Lean C++ kernel leaves formal proofs vulnerable to subtle typechecker bugs or soundness regressions; 0thernes mitigates via 6-kernel Palomar Comparator + tamper gates.",
+      "pathway": "Mandate multi-kernel replay (lean, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) for every release."
+    },
+    {
+      "id": "CON-02",
+      "class": "concern",
+      "severity": "high",
+      "status": "active_watch",
+      "domains": [
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-JONAH"
+      ],
+      "sources": [
+        "LIT-24",
+        "LIT-25",
+        "LIT-26"
+      ],
+      "title": "Unreviewed and AI-refereed preprint chain for spectral floors and Conjecture E",
+      "summary": "Jonah's foundational Oct 2026 Zenodo deposits (23510634, 23538829, 23524332) are unreviewed and AI-refereed; citing any unformalized step (such as Theorem B4) inherits external review risk.",
+      "pathway": "Internalize Theorem B4 transitivity directly in Lean 4 and verify every cited lemma independently."
+    },
+    {
+      "id": "CON-03",
+      "class": "concern",
+      "severity": "high",
+      "status": "mitigated_in_0thernes",
+      "domains": [
+        "DOM-SAT",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Floating-point rounding invalidity in SDP / eigenvalue lower-bound claims",
+      "summary": "Standard interior-point SDP solvers (MOSEK, SCS, CVXPY) return float64 duals whose tiny feasibility violations can flip integer ceilings by +/-1; only zero-float integer Cholesky + Gershgorin margins are sound.",
+      "pathway": "Enforce strict integer LDL^T / Kronecker Gaussian-integer Cholesky + Gershgorin checks on every SDP bound."
+    },
+    {
+      "id": "CON-04",
+      "class": "concern",
+      "severity": "high",
+      "status": "active_watch",
+      "domains": [
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-SANIGA"
+      ],
+      "sources": [
+        "LIT-17",
+        "MAIL-08",
+        "REPO-PDB"
+      ],
+      "title": "Heuristic local-minimum trapping mistaken for global optimality",
+      "summary": "Axel's July 2024 Qontextium run hit 1,365 on L_9Q(O) because css_sign sits in a deep basin across all 130,560 nonads, yet nineQuadricsOptFn breaks it to 1,358; likewise W(11,2)=553,140 has +199 single-flip barrier.",
+      "pathway": "Always distinguish heuristic upper bounds from certified optima and publish lower-bound gaps explicitly."
+    },
+    {
+      "id": "CON-05",
+      "class": "concern",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-SAT",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-KS"
+      ],
+      "title": "Incomplete HOL4 cake_lpr replay on 3 largest KS pools & 82 of 83 dim-5 branches",
+      "summary": "kochen-specker-extremal-lab v2.3.0 runs cake_lpr on 11 proofs across 6 pools, leaving B(3,4), U(3,18), U(3,24), and 82 branches of B(5,1) checked only by custom drup_check.c.",
+      "pathway": "Batch-convert remaining DRUP proofs via drat-trim -> LRAT -> cake_lpr on cloud runner."
+    },
+    {
+      "id": "CON-06",
+      "class": "concern",
+      "severity": "medium",
+      "status": "closed_v2_full_audit",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-30",
+        "REPO-PCL"
+      ],
+      "title": "Uncompared overlap with concurrent Zenodo deposit 10.5281/zenodo.24567331",
+      "summary": "CLOSED in v2.0.0: full 51-page line-by-line audit of Wordson, Savith A, and C. Jerin Mahibha (doi:10.5281/zenodo.24567331) completed (solvers/audit_wordson_savith_mahibha.py): exposed 64 native_decide occurrences, missed Kramers doubling, closed their Open Problem 7 in 1 line + Lean 4, confirmed prior solution of Open Problem 3 & Conj. 8.10-8.11, found non-monotonicity on Q^-(11,2) testing Conj. 6.10, and beat their N=10 upper bound by 311,463,056 contexts.",
+      "pathway": "Audit public Zenodo deposit metadata & theorems to document exact precedence and technical differences."
+    },
+    {
+      "id": "CON-07",
+      "class": "concern",
+      "severity": "medium",
+      "status": "mitigated_in_0thernes",
+      "domains": [
+        "DOM-PHYS"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PDB",
+        "REPO-WMO",
+        "REPO-WMS"
+      ],
+      "title": "Conflating classical CPU WASM/PRNG simulation with physical quantum hardware",
+      "summary": "Moonlab WASM, QGTL, and deterministic quantum_rng mixers execute on classical CPUs and cannot certify physical device noise or quantum entropy.",
+      "pathway": "Keep explicit Real-vs-Metaphor tables and numerical_approximation tags on every simulator receipt."
+    },
+    {
+      "id": "CON-08",
+      "class": "concern",
+      "severity": "medium",
+      "status": "documented",
+      "domains": [
+        "DOM-PHYS",
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PDB"
+      ],
+      "title": "Circuit-count optimal Pauli spreads can worsen Neyman shot variance",
+      "summary": "On the 4-spin AF Heisenberg singlet, 2-circuit Bell-bond cliques yield worse Neyman variance (48.0 vs 32.0) and more CNOTs (4 vs 0) than 3-circuit QWC due to negative bond covariance.",
+      "pathway": "Benchmark both circuit count and exact covariance-aware Neyman variance before claiming VQE advantage."
+    },
+    {
+      "id": "CON-09",
+      "class": "concern",
+      "severity": "high",
+      "status": "mitigated_in_0thernes",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Specification drift and vacuous hypotheses in AI-assisted formalization",
+      "summary": "LLMs can produce compiling Lean proofs of weakened or vacuous statements (e.g., empty domains, division-by-zero junk) that fail to match the mathematical paper.",
+      "pathway": "Mandate isolated Challenge.lean, NonVacuity witnesses, AdversarialTests refutations, and STATEMENT_FIDELITY.md."
+    },
+    {
+      "id": "CON-10",
+      "class": "concern",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-LEAN",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Kernel reduction scaling wall for decide +kernel beyond 4 qubits (N >= 5)",
+      "summary": "Finite reflection in Lean's kernel scales cleanly at N=4 (135/255 pts, 1,575/5,355 lines) using base-2^20/2^44 packing, but hits memory/time ceilings on 5-qubit 19,635-line or 86,955-line spaces.",
+      "pathway": "Use algebraic symmetry reduction (Sp(2N,2) orbits, Kramers blocks) + sharded LRAT/Cholesky kernel checkers."
+    },
+    {
+      "id": "CON-11",
+      "class": "concern",
+      "severity": "medium",
+      "status": "open_counterexample_evidence",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-QEC"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-30",
+        "audit_wordson_savith_mahibha.py"
+      ],
+      "title": "L^1 magic vs violation-count non-monotonicity on Q^-(11,2) challenging WSM Conjecture 6.10",
+      "summary": "While L^1-maximal magic states match known minima on W(2N-1,2) for N=2..6, explicit numerical optimization on Q^-(11,2) found a state with L^1=219.00439 yielding 139,896 violations versus a lower-L^1 state (218.89593) yielding 139,888 violations \u2014 warning against assuming strict monotonicity on elliptic quadrics.",
+      "pathway": "Test exact global L^1 maximizer vs sign-rounding violation minima across Q^-(2N-1,2) for N=4,5,6."
+    },
+    {
+      "id": "CON-12",
+      "class": "concern",
+      "severity": "medium",
+      "status": "mitigated_attribution_firewall",
+      "domains": [
+        "DOM-LEAN",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "pauli-contextuality-lab"
+      ],
+      "title": "Untracked local frontier draft boundary (tracks/spectral-bounds/frontier/fano-and-nonad/) vs published commits",
+      "summary": "A local untracked draft directory in pauli-contextuality-lab (Dec 20, 2026) contains provisional bounds (Nonad 1,323, Q^-(9,2) 6,549, Q^-(11,2) 125,677) with CRLF endings that are NOT part of released commit 80fbdd8. Must never be conflated with released Lean theorems or accidentally committed into sibling repos.",
+      "pathway": "Keep strict provenance separation: cite released commits vs independently re-verified zero-float rational Atlas v2.0.0 theorems."
+    },
+    {
+      "id": "DIL-01",
+      "class": "dilemma",
+      "severity": "medium",
+      "status": "dual_resolved",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Zero-Mathlib constructive minimal TCB vs. Mathlib real/complex spectral machinery",
+      "summary": "Zero-Mathlib (pauli-doily-bridge) achieves 0 Classical.choice and 60s cold builds, while spectral/Kramers/asymptotic proofs (pauli-contextuality-lab) genuinely need Mathlib matrices, eigenvalues, and filters.",
+      "pathway": "Maintain the two-repo split: prove finite/combinatorial/parity-circuit theorems choice-free in PDB and spectral/analytic theorems in PCL."
+    },
+    {
+      "id": "DIL-02",
+      "class": "dilemma",
+      "severity": "medium",
+      "status": "open_design",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-07",
+        "REPO-PCL"
+      ],
+      "title": "Single 4-thread joint Q+(7,2) paper vs. splitting 960-ovoid AG(2,3) from contextuality degrees",
+      "summary": "Combining triality deletions, octad/quasi-quadrics, 960-ovoid AG(2,3) splits, and nonad/Kramers-28 creates a dense panorama; splitting may yield cleaner, sharper journal refereeing.",
+      "pathway": "Decide jointly with Metod, Axel, Frederic, Colm, and Alain using the attached 8-page draft outline."
+    },
+    {
+      "id": "DIL-03",
+      "class": "dilemma",
+      "severity": "medium",
+      "status": "open_design",
+      "domains": [
+        "DOM-SAT",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-LGG",
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-24",
+        "LIT-27",
+        "REPO-PCL"
+      ],
+      "title": "Opaque SAT+DRAT/cake_lpr proofs vs. structured algebraic/Kramers-SDP orbit certificates",
+      "summary": "SAT+symmetry-breaking+DRAT (Li-Gupta-Ganesh) scales mechanically to hard instances, whereas 28x28 Kramers-Hermitian + parity-circuit certificates expose geometric structure and generalize across N.",
+      "pathway": "Bridge both: use SAT+LRAT for exhaustive orbit censuses and Kramers-Cholesky/parity-circuits for conceptual duals."
+    },
+    {
+      "id": "DIL-04",
+      "class": "dilemma",
+      "severity": "medium",
+      "status": "open_design",
+      "domains": [
+        "DOM-LEAN",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-WMS"
+      ],
+      "title": "Internalizing multi-million-case orbit censuses in Lean vs. fast 6-kernel CI replay",
+      "summary": "Replaying 17.6M W(5,2) classes (Theorem 30) or 1.54M F_7 orbits (weyl-magic-stabilizer) inside Lean's kernel bloats build time and RAM, whereas keeping them in C11/Rust leaves an external TCB boundary.",
+      "pathway": "Run heavy orbit verification in dedicated parallel CI jobs (like VerifyQ7Minus42) while keeping fast Comparator targets lean."
+    },
+    {
+      "id": "DIL-05",
+      "class": "dilemma",
+      "severity": "medium",
+      "status": "open_design",
+      "domains": [
+        "DOM-COHO",
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-18",
+        "REPO-PCL"
+      ],
+      "title": "Abstract hypergram generality (Muller-Giorgetti) vs. Pauli-specific D_4/S_10 symmetry",
+      "summary": "Hypergrams characterize contextuality degree purely from incidence + anticommutation graphs, but lose direct access to D_4 triality, S_10 Decads, and Kramers antiunitary operators.",
+      "pathway": "Formalize hypergram invariance as the general base layer, then instantiate with Pauli-specific symmetries."
+    },
+    {
+      "id": "DIL-06",
+      "class": "dilemma",
+      "severity": "low",
+      "status": "open_design",
+      "domains": [
+        "DOM-PHYS",
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PDB"
+      ],
+      "title": "Minimum circuit count (spread clique cover) vs. minimum Neyman variance in Pauli measurement",
+      "summary": "Spreads achieve optimal 15x/7x/3x basis reduction on Q+(7,2)/W(5,2)/W(3,2), but can degrade shot variance on antiferromagnetic spin Hamiltonians.",
+      "pathway": "Use covariance-weighted adaptive grouping rather than unweighted clique covers for Hamiltonian estimation."
+    },
+    {
+      "id": "DIL-07",
+      "class": "dilemma",
+      "severity": "medium",
+      "status": "open_design",
+      "domains": [
+        "DOM-COHO",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Parity-circuit LP packing vs. degree-2/4 SoS + metric-triangle SDP duals",
+      "summary": "Parity-circuit LPs closed K_95, K_103, S_B^(4), S_B^+ sharply where spectral floors failed by +64, yet on dense 4,725-line L_9Q(O) column generation over negative circuits grows exponentially.",
+      "pathway": "Use hybrid decomposition: exact complement identity + section/orbit SDP + targeted parity-circuit cuts."
+    },
+    {
+      "id": "DIL-08",
+      "class": "dilemma",
+      "severity": "low",
+      "status": "active_policy",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Rapid open GitHub/Zenodo release velocity vs. arXiv endorsement and journal pacing",
+      "summary": "Fast iterative releases (v3.4 -> v3.9) rapidly resolve collaborator questions with live Zenodo DOIs, but risk overwhelming collaborators or fragmenting citations before journal submission.",
+      "pathway": "Batch major milestones for email outreach and keep a single canonical Zenodo Concept DOI (10.5281/zenodo.24618607)."
+    },
+    {
+      "id": "DIL-09",
+      "class": "dilemma",
+      "severity": "low",
+      "status": "active_policy",
+      "domains": [
+        "DOM-PHYS"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-WMS",
+        "REPO-WMO"
+      ],
+      "title": "Deterministic PRNG reproducibility vs. true quantum entropy sampling",
+      "summary": "Deterministic SplitMix64/ChaCha20 seeds guarantee bit-exact cross-OS CI reproducibility, while physical QRNG experiments cannot be deterministically replayed in CI.",
+      "pathway": "Keep deterministic CI seeds clearly labeled as classical PRNGs; archive physical transcripts separately if ever collected."
+    },
+    {
+      "id": "DIL-10",
+      "class": "dilemma",
+      "severity": "low",
+      "status": "active_policy",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Publishing open brackets honestly ([1,260, 1,358]) vs. withholding until exact closure",
+      "summary": "Publishing rigorous partial lifts (+137 contexts + exact d(E')=252) immediately invites collaboration and priority while preserving strict honesty that the exact value remains open.",
+      "pathway": "Always publish certified lifts with explicit [OPEN] tags and exact falsification thresholds."
+    },
+    {
+      "id": "DIL-11",
+      "class": "dilemma",
+      "severity": "high",
+      "status": "open_structural_barrier",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "PRB-01"
+      ],
+      "title": "Single-elliptic-quadric LP ceiling on PRB-01 (6m - A = 1,323 tight on BOTH Type A & Type B) vs coupled multi-quadric SDP",
+      "summary": "Extending the W(5,2) census to 61 orbits (n<=93) and probing linear combinations a*m - b*A revealed that the single-elliptic-quadric polytope has an exact tight face 6m - A = 1,323 connecting Type-A extremum (m=252, A=189) and Type-B extremum (m=270, A=297) with slope 108/18 = 6. Breaking 1,323 requires coupling >=2 elliptic quadrics or bounding v_1 (DUU failures, SA min ~423 vs block floor 315).",
+      "pathway": "Either prove v_1 > 315 directly on the 1,575 DUU lines or lift ellipsoid search to pairs of overlapping elliptic quadrics."
+    },
+    {
+      "id": "DIL-12",
+      "class": "dilemma",
+      "severity": "medium",
+      "status": "open_coauthor_decision",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-PHYS"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-10"
+      ],
+      "title": "Publication venue split for joint Q+(7,2) paper: condensed physics letter vs full finite-geometry JCS monograph",
+      "summary": "Metod Saniga's Dec 18 feedback highlighted the tension between a dense 8-page physics preprint and a self-contained finite-geometry + computational verification paper in Journal of Computational Science with full definitions and arXiv cs.CG endorsement.",
+      "pathway": "Follow Metod Saniga's JCS + cs.CG plan while keeping the Atlas v2.0.0 monograph as the overarching synthesis."
+    },
+    {
+      "id": "CNF-01",
+      "class": "conflict",
+      "severity": "high",
+      "status": "resolved_by_proof",
+      "domains": [
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-26",
+        "REPO-PCL"
+      ],
+      "title": "Jonah's strict completion-spectrum law hypothesis vs. universal 9-case failure (N >= 4)",
+      "summary": "The naive expectation that carrier spectrum determines completion spectrum fails across all 9 vertex cases for every N >= 4 (Theorems 17, 19, 22; binary optima 368 vs 344 in C3).",
+      "pathway": "Closed in Lean 4 (ConjectureE.lean, C3ExactOptima.lean); only Theorem B4 whole-case transitivity remains external."
+    },
+    {
+      "id": "CNF-02",
+      "class": "conflict",
+      "severity": "high",
+      "status": "resolved_by_proof",
+      "domains": [
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-02",
+        "MAIL-03",
+        "REPO-PCL"
+      ],
+      "title": "D_4 triality equivalence of spreads and ovoids vs. Pauli contextuality split (210 != 252)",
+      "summary": "D_4 triality maps a 9-solid spread S of Q+(7,2) to a 9-point ovoid O (both delete 315 lines leaving 1,260 contexts), yet contextuality degree breaks triality: d(Q+\\S)=210 != 252=d(Q+\\O).",
+      "pathway": "Explained by Theorem 23: deleting solids preserves all 135 points allowing 36 DW(5,2) cores to absorb 105 deleted lines, whereas deleting an ovoid uniformly removes 63 lines from every DW(5,2)."
+    },
+    {
+      "id": "CNF-03",
+      "class": "conflict",
+      "severity": "high",
+      "status": "resolved_by_proof",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-04",
+        "MAIL-03",
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Identical (135, 71/63) quasi-quadric intersection numbers vs. +64 floor-saturation rupture on S_B^(4)",
+      "summary": "S_B saturates its spectral floor (d=75), whereas 4-fiber-flip S_B^(4) shares identical (135, 71/63) two-character hyperplane cardinalities yet has exact degree 123 (+64 above spectral floor 59).",
+      "pathway": "Closed by Theorem 29 & QCB-010; proves two-character hyperplane regularity alone does not imply flat-state saturation."
+    },
+    {
+      "id": "CNF-04",
+      "class": "conflict",
+      "severity": "high",
+      "status": "resolved_by_proof",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-08",
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Global optimality of css_sign on W(7,2) (1,575) vs. strict suboptimality on L_9Q(O) (1,365 > 1,358)",
+      "summary": "css_sign achieves the exact global minimum 1,575 on W(7,2), yet hits a universal 1,365 barrier across all 130,560 hyperbolic nonads, beaten by nineQuadricsOptFn (1,358) strictly on L_{1,2} (476 < 483).",
+      "pathway": "Closed in NonadS10Decad.lean (QCB-009); explains Axel Muller's July 2024 Qontextium 1,365 output."
+    },
+    {
+      "id": "CNF-05",
+      "class": "conflict",
+      "severity": "high",
+      "status": "resolved_by_proof",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-17",
+        "MAIL-02",
+        "REPO-PCL"
+      ],
+      "title": "PG(N-1,2) point-hyperplane optimality at N=4,5 vs. provable 4.75M-context failure at N=8",
+      "summary": "PG(N-1,2)-centered assignments dominate at N=4 (exact 1,575) and sit near-optimal at N=5, yet Theorem 24 proves every PG(7,2)-centered completion violates >=166,115,415 contexts on W(15,2), losing to witness 161,360,335 by 4,755,080.",
+      "pathway": "Explained by skew-symmetric imaginary operator rigidity P_+ T P_+ = 0 (PGRigidity.lean)."
+    },
+    {
+      "id": "CNF-06",
+      "class": "conflict",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-SAT",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-17",
+        "LIT-24",
+        "MAIL-02"
+      ],
+      "title": "Widening upper-vs-lower bound chasm at N=5,6 (e.g., 28,830 vs 31,479 on W(9,2); 527,621 vs 553,140 on W(11,2))",
+      "summary": "At N >= 5, spectral/ladder lower bounds and Qontextium/tabu heuristic upper bounds diverge by 5-9%, leaving unclear whether the true degrees sit near the upper heuristics or lower spectral ladders.",
+      "pathway": "Target Q-(9,2) [6,510, 7,087] first via Kramers-block SDP + parity-circuit cuts (PRB-02)."
+    },
+    {
+      "id": "CNF-07",
+      "class": "conflict",
+      "severity": "medium",
+      "status": "documented",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-30",
+        "LIT-32",
+        "REPO-PCL",
+        "REPO-KS"
+      ],
+      "title": "Priority and formalization-overlap boundaries with concurrent Nov 2026 Lean deposits",
+      "summary": "Zenodo 24567331 (26 Nov 2026) overlaps spectral floors/degree 480, and Kernaghan arXiv:2603.16988v10 (23 Nov 2026) proves B(3,2)=31 and U(3,6)=33 in Lean after kochen-specker-extremal-lab v1.0.0 (10 Nov 2026).",
+      "pathway": "Anchor priority transparently on RFC 3161 TSA, Bitcoin OTS, GitHub release timestamps, and Zenodo DOIs without overclaiming."
+    },
+    {
+      "id": "CNF-08",
+      "class": "conflict",
+      "severity": "medium",
+      "status": "resolved_by_proof",
+      "domains": [
+        "DOM-PHYS"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Simultaneous 2+2 entanglement witness H_O > 2*sqrt(2) vs. 1|3 biseparable attainment <H_O4> = 3.0",
+      "summary": "Naively treating all-three-2+2-split violation as genuine 4-qubit multipartite entanglement fails on O_4 because a 1|3 product eigenstate saturates the maximum eigenvalue +3.",
+      "pathway": "Explicitly separate balanced 2+2 entanglement witnesses from full GME witnesses across all 7 bipartitions."
+    },
+    {
+      "id": "CNF-09",
+      "class": "conflict",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-QEC",
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-13",
+        "REPO-KS",
+        "REPO-PCL"
+      ],
+      "title": "Ray-based Kochen-Specker minimality vs. observable-based Pauli contextuality degree",
+      "summary": "Ray-based KS sets minimize vertex count (18 in 4D, 31 in 3D integer pools) with 0/1 orthogonality colorings, whereas Pauli observable contextuality minimizes violated commuting triples over {+1,-1} with non-trivial product signs.",
+      "pathway": "Build explicit functorial translation mapping Pauli contextuality proofs into KS ray/projector sets and comparing resource overhead."
+    },
+    {
+      "id": "CNF-10",
+      "class": "conflict",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-QEC"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-12",
+        "REPO-QPR",
+        "REPO-PCL"
+      ],
+      "title": "Continuous spherical/degree-2 RLT+SOS relaxation vs. discrete binary/CNC optima",
+      "summary": "Both in C3 completion (347 vs 368; 315 vs 344) and Zurel-Okay-Raussendorf Lambda-polytopes (T3d degree-2 RLT+SOS barrier > 2^n), degree-2 relaxations systematically miss binary/CNC integrality gaps.",
+      "pathway": "Upgrade systematically to metric-triangle cuts (MET-SDP), parity-circuit LPs, and degree-4 SoS."
+    },
+    {
+      "id": "CNF-11",
+      "class": "conflict",
+      "severity": "medium",
+      "status": "open_active_conflict",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-QEC"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-30",
+        "LIT-37"
+      ],
+      "title": "Stabilizer L^1 magic maximization (Conj. 6.10) vs quadric violation minimization",
+      "summary": "On full W(2N-1,2), stabilizer-magic extremal states (Hoggar, Ohta-Sakurai 15,360 3Q states) align with minimal violation witnesses, but on elliptic quadrics Q^-(11,2) higher L^1 can yield strictly MORE violations \u2014 exposing a sharp conflict between global L^1 geometry and restricted-quadric contextuality.",
+      "pathway": "Separate full-space magic conjectures from restricted-quadric sign-rounding conjectures."
+    },
+    {
+      "id": "CNF-12",
+      "class": "conflict",
+      "severity": "low",
+      "status": "resolved_scope_clarified",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-COHO"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "HighDimBoundsAndBridges.lean",
+        "LIT-09"
+      ],
+      "title": "Disjoint union-of-line-sets (GAP-07, exact degree 3k) vs induced commuting collinearity in W(4k-1,2)",
+      "summary": "Embedding k copies of W(3,2) in disjoint 2-qubit tensor slots yields exact degree 3k on the union of their 15k doily lines (Lean-proved in Theorem 17), whereas the full induced collinearity inside W(4k-1,2) adds cross-commuting lines between factors (echoing HOL-01 / CON-01).",
+      "pathway": "Always distinguish union-of-contexts degree from induced-subgeometry degree explicitly in theorem statements."
+    },
+    {
+      "id": "GAP-01",
+      "class": "gap",
+      "severity": "high",
+      "status": "open",
+      "domains": [
+        "DOM-LEAN",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-24",
+        "REPO-PCL"
+      ],
+      "title": "External C11 42-orbit W(5,2) (n <= 92) census in Theorem 30 (Q-(7,2) = 315)",
+      "summary": "Theorem 30 kernel-verifies all 42/42 orbit completion lower bounds (>= 315) in Lean 4, but the Sp(6,2) exhaustive enumeration reducing arbitrary valuations to those 42 orbit representatives remains in w52_census_verify.c.",
+      "pathway": "Formalize an executable Sp(6,2) canonical-orbit reduction or verified LRAT completeness certificate in Lean 4."
+    },
+    {
+      "id": "GAP-02",
+      "class": "gap",
+      "severity": "high",
+      "status": "typeA_kramers28_lean4",
+      "domains": [
+        "DOM-LEAN",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "External 19-orbit / 18,240-matrix zero-float SDP verifier in Theorem 28 (d(E') = 252)",
+      "summary": "KramersAndNonadCerts.lean now proves the exact 3 Type-A ({17,35,50}) vs 7 Type-B pole dichotomy on E'_{0,1,2}, establishing exact gauged 28x28 Kramers-Hermitian block reduction across all 2^63 section masks (zero gauge at pole 17=IIIY); internalizing the 19-orbit Cholesky certificates themselves remains next.",
+      "pathway": "Use the Lean-verified 28x28 Kramers-Hermitian block reduction at pole 17 (IIIY) to internalize the 19-orbit integer Cholesky proofs."
+    },
+    {
+      "id": "GAP-03",
+      "class": "gap",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-LEAN",
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-26",
+        "REPO-PCL"
+      ],
+      "title": "Unformalized single-orbit transitivity step (Jonah Theorem B4) in Conjecture E",
+      "summary": "Lean proves formal geometric membership (IsCaseC1..IsCaseC15), strict-law failure for one representative per case, and signed-Clifford transport, leaving only Witt/symplectic single-orbit transitivity (Theorem B4) cited outside Lean.",
+      "pathway": "Formalize Witt's theorem / symplectic transvection transitivity on the 9 hyperplane types in Lean 4."
+    },
+    {
+      "id": "GAP-04",
+      "class": "gap",
+      "severity": "high",
+      "status": "closed_lean4_verified",
+      "domains": [
+        "DOM-COHO",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-18",
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "No Lean 4 formalization bridging Muller-Giorgetti hypergrams (arXiv:2410.14463) to parity-circuit duality",
+      "summary": "CLOSED IN LEAN 4 (ParityCircuitDuality.lean, leanchecker PASS): Proved universal coboundary-class invariance, negative-parity-circuit soundness, and fractional weighted parity-circuit packing lower bounds across arbitrary finite signed 3-uniform hypergraphs.",
+      "pathway": "Closed in lean/PauliContextualityAtlas/ParityCircuitDuality.lean."
+    },
+    {
+      "id": "GAP-05",
+      "class": "gap",
+      "severity": "high",
+      "status": "closed_lean4_verified",
+      "domains": [
+        "DOM-COHO",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-08",
+        "LIT-09",
+        "LIT-10"
+      ],
+      "title": "Missing formal bridge between contextuality degree d(G) and Abramsky-Raussendorf H^1 cohomology",
+      "summary": "CLOSED IN LEAN 4 (ParityCircuitDuality.lean, solve_coboundary_degree_transfer in [Quot.sound]): Formally proved violation-spectrum and contextuality-degree invariance across every coboundary coset [s] = s + im(delta^0) in H^1(G, Z_2), paired with fractional 1-cycle packing duality.",
+      "pathway": "Closed in lean/PauliContextualityAtlas/ParityCircuitDuality.lean."
+    },
+    {
+      "id": "GAP-06",
+      "class": "gap",
+      "severity": "high",
+      "status": "closed_lean4_v2",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-QEC"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-21",
+        "REPO-PDB"
+      ],
+      "title": "Unbridged link between Levay-Saniga 2026 secret-sharing factorizations (arXiv:2602.08410) and UniversalRealSolids",
+      "summary": "CLOSED IN LEAN 4 (HighDimBoundsAndBridges.lean, Theorem 17): verified Levay-Saniga's (3,5) pentagon [[5,1,3]] stabilizer solid <XZZXI, IXZZX, XIXZZ, ZXIXZ> in Q+(9,2) (15 pts, 35 +1 lines, real Paulis, q_L = q_R identically on 2+3 split with 6/15 odd-Y splits), bridging directly to QCB-007 UniversalRealSolids.",
+      "pathway": "Map pentagon (3,5) and heptagon (4,7) stabilizer subspaces into UniversalRealSolids.lean."
+    },
+    {
+      "id": "GAP-07",
+      "class": "gap",
+      "severity": "low",
+      "status": "closed_lean4_v2",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-22",
+        "REPO-PCL"
+      ],
+      "title": "Missing explicit Pauli coordinates for k-copy disjoint doily stacks in Track 2",
+      "summary": "CLOSED IN LEAN 4 (HighDimBoundsAndBridges.lean, Theorem 17): constructed explicit 2k-qubit disjoint-factor embedding of k copies of W(3,2) (15k union-of-doilies lines) and kernel-proved exact contextuality degree 3k for every k : Nat.",
+      "pathway": "Construct explicit tensor-product 2k-qubit Pauli realization of k disjoint W(3,2) doilies in SeedSupport.lean."
+    },
+    {
+      "id": "GAP-08",
+      "class": "gap",
+      "severity": "medium",
+      "status": "closed_lean4_v2_analytical_sos",
+      "domains": [
+        "DOM-PHYS",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PDB",
+        "REPO-PCL"
+      ],
+      "title": "2+2 separable ceiling 2*sqrt(2) on Type G ovoid splits verified numerically, not in Lean",
+      "summary": "CLOSED ANALYTICALLY IN LEAN 4 (OvoidSeparableCeiling.lean, Theorem 13): proved exact Tr(M_B)=0, Tr(M_B^2)=12||a||^4, exact 3-term polynomial SOS nonnegativity of p(+-2*sqrt(2)(R^2+r^2)) >= 0 via all-positive discriminant 2048 R^5 r^5 (8R^6+7R^5r+8R^4r^2+26R^3r^3+8R^2r^4+7Rr^5+8r^6), strict monotonicity above 2*sqrt(2)||a||^2, and exact Z[sqrt(2)] sharpness witness <a* x b* | H_O | a* x b*> = 128*sqrt(2).",
+      "pathway": "Prove analytically via Tsirelson/SVD bound on the 9x9 real orthogonal correlation matrix of two commuting Peres-Mermin grids."
+    },
+    {
+      "id": "GAP-09",
+      "class": "gap",
+      "severity": "low",
+      "status": "open",
+      "domains": [
+        "DOM-SAT",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Eight-qubit witness counts 161,360,335 (W(15,2)) and 38,088,999 (Q+(15,2)) sit outside Lean",
+      "summary": "Theorem 24 proves the unconditional PG(7,2) no-go floor 166,115,415 inside Lean, while exact witness verification over 357.8M contexts runs in C11 ASan/UBSan + Python.",
+      "pathway": "Keep exact C11/Rust dual verification with SHA-256 receipts, or compress witness to algebraic formula over F_2^8."
+    },
+    {
+      "id": "GAP-10",
+      "class": "gap",
+      "severity": "high",
+      "status": "open",
+      "domains": [
+        "DOM-QEC",
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-12",
+        "REPO-QPR",
+        "REPO-PCL",
+        "REPO-WMS",
+        "REPO-CRS"
+      ],
+      "title": "Unconnected formal bridge across 0thernes's 9 quantum repos (Contextuality <-> CNC <-> Magic <-> Clifford-Radon)",
+      "summary": "Each of the 9 repos is 6-kernel verified independently, yet no single unified Lean/graph module formally connects Pauli contextuality degree d(S), CNC maximal noncontextual sets, stabilizer mana/SRE, and Clifford-Radon transforms.",
+      "pathway": "This Atlas repository establishes the unified knowledge graph, bridge definitions, and Lean bridge package."
+    },
+    {
+      "id": "GAP-11",
+      "class": "gap",
+      "severity": "high",
+      "status": "closed_lean4_v2",
+      "domains": [
+        "DOM-COHO",
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-11",
+        "TwoSpreadConjecture.lean"
+      ],
+      "title": "Metod Saniga's unpublished Two-Spread Conjecture (insert4.tex: d(T) = 1 for all N >= 2 doilies)",
+      "summary": "CLOSED IN LEAN 4 (TwoSpreadConjecture.lean, Theorems 10 & 11): closed-form rank-10 GF(2) coboundary inverse on GQ(2,2) proves EVERY two-spread T = D\\S of EVERY N-qubit doily (linear or quadratic, all N >= 2) has exact degree 1 AND satisfies universal doily-spread negative-line parity duality.",
+      "pathway": "Share Lean 4 proof and parity duality corollary directly with Metod Saniga."
+    },
+    {
+      "id": "GAP-12",
+      "class": "gap",
+      "severity": "critical",
+      "status": "closed_v2_12_world_records",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "HighDimBoundsAndBridges.lean",
+        "prove_highdim_mod32_lp_bounds.py"
+      ],
+      "title": "Zero lower bounds beating pure Kramers spectral floors for N = 7, 8, 9, 10 polar spaces",
+      "summary": "CLOSED IN v2.0.0: Exact zero-float rational rank-2 mod-32 affine + (a_u == a_0 mod 4) + (sum a_u = 0) shared-slope LP + shifted cubic tail established 12 brand-new all-time world-record lower bounds across Q^-(2N-1,2), W(2N-1,2), and Q^+(2N+1,2) for N=7, 8, 9, 10 (up to +10,255 contexts on Q^+(21,2) >= 172,066,802,805), with exact transfers Lean-verified in Theorem 16.",
+      "pathway": "Extend to N >= 11 or sharpen via higher-order Walsh constraints."
+    },
+    {
+      "id": "HOL-01",
+      "class": "hole",
+      "severity": "high",
+      "status": "active_field_hole",
+      "domains": [
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-SANIGA"
+      ],
+      "sources": [
+        "LIT-17",
+        "LIT-19"
+      ],
+      "title": "Zero certified lower bounds in heuristic-only contextuality search pipelines",
+      "summary": "Pure heuristic solvers (simulated annealing, tabu, Qontextium heuristics) cannot distinguish an exact optimum from a local-minimum plateau, creating an unclosed soundness hole for equality claims.",
+      "pathway": "Require dual certificates (parity-circuit packing, integer SDP, or verified LRAT UNSAT) for every exactness claim."
+    },
+    {
+      "id": "HOL-02",
+      "class": "hole",
+      "severity": "high",
+      "status": "active_field_hole",
+      "domains": [
+        "DOM-SAT",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-LGG",
+        "ORG-AI-ATP"
+      ],
+      "sources": [
+        "LIT-27",
+        "REPO-KS"
+      ],
+      "title": "Unverified symmetry-breaking clause soundness in SAT+CAS pipelines",
+      "summary": "While DRAT/LRAT + cake_lpr verifies UNSAT of the symmetry-broken CNF, any bug in the external symmetry-breaking generator or CNF encoder invalidates the theorem unless formally verified.",
+      "pathway": "Verify CNF encoder equivalence on small instances AND formalize symmetry-breaking soundness in Lean 4."
+    },
+    {
+      "id": "HOL-03",
+      "class": "hole",
+      "severity": "high",
+      "status": "mitigated_in_0thernes",
+      "domains": [
+        "DOM-SAT",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL"
+      ],
+      "title": "Unrounded float64 SDP/eigenvalue solvers silently violating PSD constraints",
+      "summary": "Accepting lambda_max or dual PSD matrices from floating-point LAPACK/MOSEK without exact rational/integer Gershgorin margins is a classic proof hole.",
+      "pathway": "Mandate exact-integer LDL^T or Kronecker Gaussian-integer Cholesky + strict diagonal-dominance margin > 0."
+    },
+    {
+      "id": "HOL-04",
+      "class": "hole",
+      "severity": "critical",
+      "status": "mitigated_in_0thernes",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-29",
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "native_decide / Lean.trustCompiler / custom axiom bypass in un-audited Lean proofs",
+      "summary": "Using native_decide adds Lean.ofReduceBool / Lean.trustCompiler (trusting the entire C++ compiler & codegen), breaking kernel soundness.",
+      "pathway": "Enforce VerifyAxioms.lean strictly within [propext, Classical.choice, Quot.sound] (or [propext, Quot.sound]) + live CI tamper gate."
+    },
+    {
+      "id": "HOL-05",
+      "class": "hole",
+      "severity": "high",
+      "status": "mitigated_in_0thernes",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-AI-ATP",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Vacuously true Lean theorems from contradictory or uninhabited hypotheses",
+      "summary": "Without explicit NonVacuity witnesses and AdversarialTests refutations of +1 strengthened bounds, a Lean theorem can compile cleanly while asserting nothing.",
+      "pathway": "Require explicit NonVacuity + AdversarialTests modules in every formalization."
+    },
+    {
+      "id": "HOL-06",
+      "class": "hole",
+      "severity": "high",
+      "status": "mitigated_in_0thernes",
+      "domains": [
+        "DOM-COHO",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Base-2^20 / base-2^44 Kronecker packing lane overflow hole without explicit carry guard",
+      "summary": "Packed integer arithmetic used for fast Lean kernel reflection would silently corrupt adjacent lanes if weighted incidences ever reached 2^20 (or 2^44).",
+      "pathway": "Include explicit proved carry-free precondition (sum w_j |C_j| < 2^20) inside parity_circuit_packing_lower_bound."
+    },
+    {
+      "id": "HOL-07",
+      "class": "hole",
+      "severity": "medium",
+      "status": "open_local_fix_ready",
+      "domains": [
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Documentation/boundary desynchronization hole across README, CLAIMS, LIMITATIONS, and ERRATA",
+      "summary": "Updating VERSION and CLAIMS.md in v3.9.0 / v2.3.0 without updating LIMITATIONS.md and ERRATA.md creates internal inconsistency an external referee will immediately flag.",
+      "pathway": "Add cross-file version & theorem-count assertion covering LIMITATIONS.md and ERRATA.md in pytest."
+    },
+    {
+      "id": "HOL-08",
+      "class": "hole",
+      "severity": "medium",
+      "status": "mitigated_in_0thernes",
+      "domains": [
+        "DOM-PHYS"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Unpinned CDN script injection hole in interactive web blueprints and labs",
+      "summary": "Floating MathJax/CDN scripts without Subresource Integrity (SRI) can silently break or compromise GitHub Pages observatories; pauli-doily-bridge eliminated CDNs completely.",
+      "pathway": "Build strictly zero-CDN self-contained HTML observatories (as in site/index.html here) or pin sha384 SRI."
+    },
+    {
+      "id": "HOL-09",
+      "class": "hole",
+      "severity": "medium",
+      "status": "open",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-24",
+        "REPO-PCL"
+      ],
+      "title": "Unchecked orbit-transitivity assumptions when lifting single-representative bounds",
+      "summary": "Certifying a bound on one canonical configuration (e.g., canonical E'_{0,1,2} or canonical O^*) proves the bound for all isomorphic copies only once explicit symplectic/Clifford transitivity is proved.",
+      "pathway": "Explicitly prove Sp(2N,2) / O+(2N,2) transvection transitivity inside Lean (as done in OctadExact308.lean)."
+    },
+    {
+      "id": "HOL-10",
+      "class": "hole",
+      "severity": "medium",
+      "status": "mitigated_in_0thernes",
+      "domains": [
+        "DOM-SAT",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-KS",
+        "REPO-PDB"
+      ],
+      "title": "Unvalidated DIMACS CNF parity-clause encoding hole",
+      "summary": "A single sign flip in 4-clause XOR-to-CNF translation silently invalidates SAT-based contextuality bounds; mitigated in QCB-003 (prove_t4a) and KS brute-force small-instance equivalence tests.",
+      "pathway": "Prove XOR-to-CNF bi-implication as a zero-axiom Lean theorem before generating any SAT instance."
+    },
+    {
+      "id": "HOL-11",
+      "class": "hole",
+      "severity": "high",
+      "status": "closed_v2_exact_rational",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "solvers/prove_highdim_mod32_lp_bounds.py"
+      ],
+      "title": "Floating-point LP truncation hole on unbounded mod-32 residue lattices k = R + 32j",
+      "summary": "A naive finite-grid float LP over k = R + 32j missed an off-grid minimizer at N=8 when sum(a_u)=0 was added; CLOSED by combining cutting-plane discovery with an exact analytical convex tail bound (proving exact global optimality over ALL integers j >= 0 for lam <= 1/2) verified purely in fractions.Fraction + math.isqrt.",
+      "pathway": "Mandate exact analytical tail bounds + zero-float Fraction/isqrt verification for all spectral-LP lower bounds."
+    },
+    {
+      "id": "HOL-12",
+      "class": "hole",
+      "severity": "medium",
+      "status": "closed_lean4_v2",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "HighDimBoundsAndBridges.lean",
+        "audit_wordson_savith_mahibha.py"
+      ],
+      "title": "Suboptimal N = 10 tensor-product upper bound (43,768,473,840) & missing N = 11, 12 upper bounds",
+      "summary": "CLOSED IN v2.0.0: Applying WSM's exact trace-product identity tau(h_1 x h_2) = tau(h_1)*tau(h_2) with PCL's sharper N=7 witness tau_7(9,406,024) = 21,353,632 yields W(19,2) <= 43,457,010,784 (crushing WSM by 311,463,056 contexts!), W(21,2) <= 708,102,473,824, and W(23,2) <= 11,466,450,204,256 (all Lean-checked in Theorem 16).",
+      "pathway": "Combine future N=8/9 witness improvements directly into the multiplicative tau_N table."
+    },
+    {
+      "id": "BLD-01",
+      "class": "blindspot",
+      "severity": "critical",
+      "status": "partially_pierced",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-COHO"
+      ],
+      "origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Spectral-floor blindness to F_2 algebraic parity obstructions (+64 on S_B^(4), +48 on Q+\\O)",
+      "summary": "Okumura's cubic-trace spectral floor sees only global eigenvalue moments and completely misses localized F_2 parity obstructions, undershooting S_B^(4) by 64 (59 vs 123) and Q+(7,2)\\O by 48 (204 vs 252).",
+      "pathway": "Combine spectral bounds with F_2 negative-parity-circuit duals and intact anisotropic section covers."
+    },
+    {
+      "id": "BLD-02",
+      "class": "blindspot",
+      "severity": "critical",
+      "status": "pierced_v390",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-COHO"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Pairwise-disjoint Peres-Mermin grid blindness to overlapping parity circuits",
+      "summary": "Restricting dual packings to pairwise-line-disjoint Mermin-Peres 3x3 grids stalled at 87 on K_103 (true 107) and 112 on S_B^(4) (true 123); fractional weighted packings of general negative parity circuits closed all four gaps to 0.",
+      "pathway": "Adopt fractional weighted F_2 parity-circuit LP duality as standard lower-bound engine."
+    },
+    {
+      "id": "BLD-03",
+      "class": "blindspot",
+      "severity": "critical",
+      "status": "pierced_v320",
+      "domains": [
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-26",
+        "REPO-PCL"
+      ],
+      "title": "Carrier-spectrum blindness to central-Pauli block allocation (Conjecture E mechanism)",
+      "summary": "The global spectrum of section carrier A_sigma discards how eigenvalues split across P_d = +/-1 eigenspaces, making it systematically blind to completion spectrum shifts across all 9 vertex cases for N >= 4.",
+      "pathway": "Track block-resolved moments tr(A^2 P_u) via Theorem 22's universal cubic-trace identity."
+    },
+    {
+      "id": "BLD-04",
+      "class": "blindspot",
+      "severity": "critical",
+      "status": "pierced_v340",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SPEC"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-17",
+        "MAIL-02",
+        "REPO-PCL"
+      ],
+      "title": "Point-hyperplane PG(N-1,2) intuition blindness for N >= 6 qubits",
+      "summary": "Because PG(N-1,2) incidence graphs govern optimal assignments at N=4 and near-optimal at N=5, intuition favored PG(7,2) at N=8; Theorem 24 revealed an algebraic no-go losing by 4.75M contexts.",
+      "pathway": "Search outside PG(N-1,2)-centered basins for all N >= 6 using non-CSS / multi-block ansatze."
+    },
+    {
+      "id": "BLD-05",
+      "class": "blindspot",
+      "severity": "high",
+      "status": "pierced_v380",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-08",
+        "REPO-PDB"
+      ],
+      "title": "Single-quadric css_sign basin blindness on multi-quadric unions (1,365 plateau)",
+      "summary": "Heuristics seeded on W(7,2) optima stay locked on css_sign (minimum 1,365 across all 130,560 nonads), blind to L_{1,2}-localized flips that drop to 1,358.",
+      "pathway": "Stratify search moves by S_10 Decad orbits (M, L_{1,2}, L_{3,0}) and marginalized D(O) projections."
+    },
+    {
+      "id": "BLD-06",
+      "class": "blindspot",
+      "severity": "critical",
+      "status": "pierced_lean4_verified",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-COHO"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Complement-decomposition & D(45)-elimination blindness on L_9Q(O): V(L_9Q) = V(W(7,2)) - V(M)",
+      "summary": "PIERCED IN LEAN 4 (NonadComplementBound.lean + KramersAndNonadCerts.lean): Proved exact U-flip conservation, exact D(45) 45-variable closed-form elimination (2^255 -> 2^210), and that flipping ONE SINGLE BIT of cssSign4 at code 17 = IIIY drops L_{1,2} from 483 to 476 yielding 1,358!",
+      "pathway": "Exact 210-variable reduction formalized; apply S_10-symmetric parity-circuit / degree-4 SoS duals to close [1,260, 1,358]."
+    },
+    {
+      "id": "BLD-07",
+      "class": "blindspot",
+      "severity": "high",
+      "status": "pierced_lean4_verified",
+      "domains": [
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "MAIL-07",
+        "REPO-PDB"
+      ],
+      "title": "Triality-dual split blindness: 960 spreads of solids of Q+(7,2) unexplored under 2+2 splits",
+      "summary": "PIERCED & CLOSED IN LEAN 4 (SpreadSplitsTriality.lean, [propext] only): Exhaustively classified all 960 Latin and 960 Greek spreads, proving the Exact Affine Conservation Law (2p,9-3p,p) in 1:3:9:27 ratio and Zero-Two Gap [760,192,0,8] survive D_4 triality identically!",
+      "pathway": "Closed in lean/PauliContextualityAtlas/SpreadSplitsTriality.lean and results/q7plus_960_spreads_splits.json."
+    },
+    {
+      "id": "BLD-08",
+      "class": "blindspot",
+      "severity": "high",
+      "status": "pierced_lean4_5q",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-SAT"
+      ],
+      "origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-24",
+        "REPO-PCL"
+      ],
+      "title": "Unexploited universal 28x28 & 120x120 Kramers-Hermitian block halving on elliptic completions",
+      "summary": "PIERCED IN LEAN 4 (KramersAndNonadCerts.lean): Extended Theorem 30's Kramers-28 halving both to Theorem 28's E'_{0,1,2} (3 Type-A poles {17,35,50} vs 7 Type-B) across all 2^63 masks AND universally to five-qubit Q-(9,2) 120x120 zero-gauge Hermitian blocks across all 2^255 masks!",
+      "pathway": "Deploy Kramers-28 for Theorem 28 19-orbit internalization and Kramers-120 for five-qubit Q-(9,2) SDP attacks."
+    },
+    {
+      "id": "BLD-09",
+      "class": "blindspot",
+      "severity": "high",
+      "status": "open",
+      "domains": [
+        "DOM-PHYS",
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-FOUNDATIONS",
+        "ORG-SANIGA",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-20",
+        "LIT-28",
+        "REPO-PCL",
+        "REPO-PDB"
+      ],
+      "title": "Blindness to bipartition-dependent entanglement & covariance penalties in finite-geometry games",
+      "summary": "Treating geometric contextuality degree alone as a proxy for GME or VQE shot efficiency misses both 1|3 biseparable degeneracies (O_4) and negative-covariance shot-variance penalties (Heisenberg singlet).",
+      "pathway": "Evaluate contextuality degree alongside full bipartition separability and exact Neyman shot variance."
+    },
+    {
+      "id": "BLD-10",
+      "class": "blindspot",
+      "severity": "critical",
+      "status": "open_active_attack",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-QEC",
+        "DOM-COHO",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-SANIGA",
+        "ORG-FOUNDATIONS",
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "LIT-08",
+        "LIT-12",
+        "LIT-21",
+        "REPO-PCL",
+        "REPO-PDB",
+        "REPO-QPR",
+        "REPO-WMS",
+        "REPO-CRS"
+      ],
+      "title": "Silo blindness separating Pauli polar spaces, CNC Lambda-polytopes, Weyl magic, and secret sharing",
+      "summary": "Symplectic polar-space contextuality (Saniga-Holweck-Muller), CNC phase-space polytopes (Zurel-Okay-Raussendorf), magic-state entropy/mana, and finite-geometry quantum secret sharing (Levay-Saniga 2026) study dual faces of the exact same F_2^2N symplectic phase space without a unified formal ontology.",
+      "pathway": "Unify all four communities via the 6 Escalation Towers and 8 Cross-Domain Bridges in this Atlas."
+    },
+    {
+      "id": "BLD-11",
+      "class": "blindspot",
+      "severity": "critical",
+      "status": "closed_v2_exploited",
+      "domains": [
+        "DOM-SPEC",
+        "DOM-SYMP"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "HighDimBoundsAndBridges.lean",
+        "prove_highdim_mod32_lp_bounds.py"
+      ],
+      "title": "Universal a_u == a_0 (mod 4) Walsh congruence + sum(a_u) = 0 on totally singular K-spaces PG(K-1,2)",
+      "summary": "Prior rank-2 compression only used mod-32 residues of outer norms k_u; noticing that every hyperplane of PG(K-1,2) (K>=2) has even size 2^{K-1} forces a_u == a_0 (mod 4) for ALL u (Lean-proved in walsh_diff_mod4) alongside sum(a_u)=0, immediately unlocking all 12 world-record lower bounds across N = 7, 8, 9, 10.",
+      "pathway": "Investigate additional Bent/Reed-Muller Walsh constraints on a_u for further N >= 6 lifts."
+    },
+    {
+      "id": "BLD-12",
+      "class": "blindspot",
+      "severity": "high",
+      "status": "closed_v2_exploited",
+      "domains": [
+        "DOM-SYMP",
+        "DOM-SAT",
+        "DOM-LEAN"
+      ],
+      "origins": [
+        "ORG-0THERNES"
+      ],
+      "sources": [
+        "PointDeletionTower.lean",
+        "prove_point_deletion_tower.py"
+      ],
+      "title": "61-orbit W(5,2) (n <= 93) census unlocks the entire N = 2..5 Point-Deletion Tower",
+      "summary": "Extending the classic 42-orbit (n<=92) W(5,2) census by just ONE step to 61 orbits (n<=93, 30,473,920 classes) via 23 H-orbits unlocked exact d(Q^-(7,2)\\{p}) = 306 (0/3,416 low-case counterexamples + high-case 16v1+20v2 >= 6,016 & v1 >= 36 -> 308), which cascaded immediately to exact d(W(7,2)\\{p}) = 1,554 and d(Q^+(9,2)\\{p}) in [6,930, 6,932].",
+      "pathway": "Apply the same +1 census-step paradigm to 2-point and line deletions on Q^-(7,2)."
+    }
   ]
 }

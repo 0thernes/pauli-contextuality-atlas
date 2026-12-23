@@ -1,154 +1,194 @@
-# Escalation Towers, Interconnected Pathways, Cross-Domain Bridges & AI Breakthrough Synthesis
+# Escalation Towers, Interconnected Pathways, Cross-Domain Bridges & AI Breakthrough Synthesis (v2.0.0)
 
 **Author:** Alexander Stephen Donahue (`Alexander S. Donahue`), Independent Researcher, Spokane, WA, USA (`ORCID: 0009-0006-8168-9648`)
-**Machine-Readable Sources:** [`data/towers_and_bridges.json`](../data/towers_and_bridges.json) · [`data/knowledge_graph.json`](../data/knowledge_graph.json) · [`data/literature_and_repo_corpus.json`](../data/literature_and_repo_corpus.json)
+**Machine-Readable Sources:** [`data/towers_and_bridges.json`](../data/towers_and_bridges.json) · [`data/knowledge_graph.json`](../data/knowledge_graph.json) (`74` nodes, `86` edges) · [`data/literature_and_repo_corpus.json`](../data/literature_and_repo_corpus.json)
 
 ---
 
-## 1. Global Architecture: 6 Origin Lineages × 6 Escalation Towers × 8 Bridges
+## 1. Global Architecture: 6 Origin Lineages × 8 Escalation Towers × 11 Bridges
 
 ```mermaid
 flowchart TB
-    subgraph Origins["6 Research Origin Lineages"]
-        O1["ORG-SANIGA<br/>Saniga · Holweck · Muller<br/>Kelleher · Giorgetti · Levay"]
-        O2["ORG-JONAH<br/>B. W. Jonah<br/>Spectral & Completion Corpus"]
-        O3["ORG-LGG<br/>Li · Gupta · Ganesh · Bright<br/>SAT+CAS & DRAT/cake_lpr"]
-        O4["ORG-FOUNDATIONS<br/>Abramsky · Raussendorf · Okay<br/>Zurel · Bodor · Cieslinski"]
-        O5["ORG-AI-ATP<br/>AlphaEvolve · SATLUTION<br/>6-Kernel Palomar · Moonlab"]
-        O6["ORG-0THERNES<br/>9 Verified Quantum Repos<br/>133 Audited Results"]
+    subgraph Origins["6 Research Origin Lineages + Audited External Corpus"]
+        O1["ORG-SANIGA<br/>Saniga · Holweck · Muller · Kelleher · Giorgetti · Levay"]
+        O2["ORG-JONAH<br/>B. W. Jonah Spectral & Completion Corpus"]
+        O3["ORG-LGG<br/>Li · Gupta · Ganesh · Bright (DRAT/cake_lpr)"]
+        O4["ORG-FOUNDATIONS<br/>Abramsky · Raussendorf · Frembs · Wordson-Savith-Mahibha"]
+        O5["ORG-AI-ATP<br/>AlphaEvolve · SATLUTION · 6-Kernel Palomar · Moonlab"]
+        O6["ORG-0THERNES<br/>9 Verified Quantum Repos · 18 Atlas Lean 4 Theorems"]
     end
-
-    subgraph Towers["6 Escalation Towers"]
-        T1["Tower I<br/>N=2..8 Degree Ladder"]
-        T2["Tower II<br/>Q+(7,2) Triality, Ovoids & Nonad"]
-        T3["Tower III<br/>Doily Cohomology & Zero-Cone"]
-        T4["Tower IV<br/>Lower-Bound Engines"]
-        T5["Tower V<br/>7-Level Assurance Hierarchy"]
-        T6["Tower VI<br/>Physical, QEC & QSS Resources"]
+    subgraph Towers["8 Escalation Towers"]
+        T1["Tower I: N=2..12 Polar-Space Ladder"]
+        T2["Tower II: Q+(7,2) Triality, Ovoids & Nonad"]
+        T3["Tower III: Doily Cohomology, Two-Spreads & Zero-Cone"]
+        T4["Tower IV: Lower-Bound Engines (Spectral -> Kramers -> Mod-32 LP)"]
+        T5["Tower V: 7-Level Assurance Hierarchy"]
+        T6["Tower VI: Physical, QEC, QSS & Nonlocal Games"]
+        T7["Tower VII: Point-Deletion & Quadric-Deletion Tower (N=2..5)"]
+        T8["Tower VIII: High-Dim Mod-32 + mod-4 Walsh & Trace-Product (N=6..12)"]
     end
-
-    subgraph Bridges["8 Cross-Domain Bridges"]
-        B1["BRG-01: Hypergrams <-> H^1 <-> Parity Circuits"]
-        B2["BRG-02: Kramers-28 <-> E'=252 <-> Q-(9,2)"]
-        B3["BRG-03: Complement V(L_9Q) = V(W) - V(M)"]
-        B4["BRG-04: D_4 Triality 960 Ovoids <-> 960 Spreads"]
-        B5["BRG-05: Pauli Degree <-> Ray-KS Pools"]
-        B6["BRG-06: Pauli Degree <-> CNC Lambda-Polytopes"]
-        B7["BRG-07: Real Solids <-> 2+3/3+4 Secret Sharing"]
-        B8["BRG-08: AI Discovery <-> 6-Kernel Palomar Gate"]
+    subgraph Bridges["11 Cross-Domain Bridges"]
+        B1["BRG-01..04: Parity Duality, Kramers-120, Nonad Flip, D4 Triality"]
+        B2["BRG-05..08: Ray-KS Pools, CNC Polytopes, QSS Pentagon, Palomar Gate"]
+        B3["BRG-09: Two-Spread Conjecture d=1 (All N>=2) & Parity Duality"]
+        B4["BRG-10: Split Cayley H(2)=0 <-> 6Q Double-Hexagon 27,909 Lines = 0"]
+        B5["BRG-11: Type-G Ovoid Polar 3-Term SOS Ceiling 2*sqrt(2)"]
     end
-
-    O1 --> T2 & T3
+    O1 --> T2 & T3 & B3 & B4
     O2 --> T1 & T4
     O3 --> T1 & T5
-    O4 --> T6
-    O5 --> T5 & B8
-    O6 --> T5
-
-    T1 --> B2 & B3
-    T2 --> B3 & B4
-    T3 --> B1 & B7
-    T4 --> B1 & B2
-    T5 --> B5 & B8
-    T6 --> B6 & B7
+    O4 --> T6 & T8
+    O5 --> T5 & B2
+    O6 --> T5 & T7 & T8
+    T1 --> T7 & T8
+    T2 --> B1 & B5
+    T3 --> B1 & B3
+    T4 --> T8 & B1
+    T6 --> B2
 ```
 
 ---
 
-## 2. The Complete `N = 2..8` Polar-Space & Subgeometry Degree Ladder (31 Configurations)
+## 2. Complete `N = 2..12` Polar-Space, Point-Deletion & Subgeometry Degree Ladder (53 Configurations)
 
-| $N$ | Configuration | Points | Lines $L$ | Spectral Floor | Lower Bound | Upper Bound | Exact? | Verification & Status |
+| $N$ | Configuration | Points | Lines $L$ | Spectral / Kramers Floor | Lower Bound | Upper Bound | Exact? | Verification & Status |
 |---:|---|---:|---:|---:|---:|---:|:---:|---|
-| 2 | $Q^+(3,2)$ (Peres–Mermin grid) | 9 | 6 | 1 | **1** | **1** | Yes | Lean 4 (PCL + PDB `QCB-004`) |
-| 2 | $W(3,2)=GQ(2,2)$ (Doily) | 15 | 15 | 2 | **3** | **3** | Yes | Lean 4 choice-free (PDB `QCB-004`, 640 optima) |
-| 3 | $Q^-(5,2)$ (3Q Elliptic) | 27 | 45 | 9 | **9** | **9** | Yes | Lean 4 Kramers (PCL) |
-| 3 | $Q^+(5,2)$ (3Q Hyperbolic) | 35 | 105 | 21 | **21** | **21** | Yes | Lean 4 (PCL `OctadExact308`) |
-| 3 | $W(5,2)$ (3Q Full / Troily) | 63 | 315 | 63 | **63** | **63** | Yes | Lean 4 Hoggar saturation (PCL) |
-| 4 | $K_{95} = S_B \cap Q^+(7,2)$ | 95 | 635 | 39 | **55** | **55** | Yes | Lean 4 parity-circuit (PCL Thm 29 + PDB `QCB-010`) |
-| 4 | $K_{103} = K_{95} \cup \mathrm{red}_8(\mathrm{XIXX})$ | 103 | 759 | 65 | **107** | **107** | Yes | Lean 4 parity-circuit (PCL Thm 29 + PDB `QCB-010`) |
-| 4 | $S_B$ (4Q Quasi-Quadric) | 135 | 1,095 | 75 | **75** | **75** | Yes | Lean 4 saturated (PCL `VerifyStandalone`) |
-| 4 | $S_B^{(4)}$ (4-Fiber Flip) | 135 | 1,063 | 59 | **123** | **123** | Yes | Lean 4 parity-circuit ($+64$ above floor; Thm 29 / `QCB-010`) |
-| 4 | $S_B^+$ (Saniga Augmented) | 143 | 1,219 | 95 | **127** | **127** | Yes | Lean 4 parity-circuit ($75+52$; Thm 29 / `QCB-010`) |
-| 4 | $Q^+(7,2)\setminus S$ (Spread) | 135 | 1,260 | 168 | **210** | **210** | Yes | Lean 4 universal (PCL Thm 23) |
-| 4 | $Q^+(7,2)\setminus Q(6,2)$ | 135 | 1,260 | 252 | **252** | **252** | Yes | Lean 4 Kramers (PCL Thm 23) |
-| 4 | $Q^+(7,2)\setminus O$ (Ovoid) | 126 | 1,260 | 204 | **252** | **252** | Yes | Lean 4 ($+48$ above floor, breaks $D_4$ triality; Thm 23) |
-| 4 | $E'_T = Q^-(7,2)\cap \mathcal{L}_{9Q}(O)$ | 119 | 945 | 216 | **252** | **252** | Yes | Lean 4 bridge + dual int-SDP 18,240 mats (PCL Thm 28) |
-| 4 | Octad of 8 Troilies $= Q^+(7,2)\setminus\{p\}$ | 134 | 1,540 | 303 | **308** | **308** | Yes | Lean 4 pure-algebraic universal (PCL Thm 26a) |
-| 4 | $Q^+(7,2)$ (4Q Hyperbolic) | 135 | 1,575 | 315 | **315** | **315** | Yes | Lean 4 + DRAT/`cake_lpr` (Li–Gupta–Ganesh + PCL) |
-| 4 | $Q^-(7,2)$ (4Q Elliptic) | 119 | 1,071 | 291 | **315** | **315** | Yes | Lean 4 42/42 orbits (PCL Thm 30) + C11 / Jonah / LGG |
-| 4 | $\mathcal{L}_{9Q}(O)$ (Hyperbolic Nonad) | 255 | 4,725 | 1,123 | 1,260 | 1,358 | **OPEN** | **Gap 98 (`PRB-01`); `css_sign` barrier 1,365** |
-| 4 | $W(7,2)$ (4Q Full) | 255 | 5,355 | 1,451 | **1,575** | **1,575** | Yes | Lean 4 ladder from $Q^-(7,2)=315$ (Jonah / LGG / PCL Thm 30) |
-| 5 | $S_5 / \Phi_5$ (5Q Flat States) | 496 | 9,920 | 480 | **480** | **480** | Yes | Lean 4 saturated (Cieśliński + PCL `VerifyStandalone`) |
-| 5 | $Q^+(9,2)$ (5Q Hyperbolic) | 527 | 23,715 | 6,426 | **6,975** | **6,975** | Yes | Lean 4 ladder from $W(7,2)=1{,}575$ (Jonah / PCL) |
-| 5 | $Q^-(9,2)$ (5Q Elliptic) | 495 | 19,635 | 6,501 | 6,510 | 7,087 | **OPEN** | **Gap 577 (`PRB-02` keystone)** |
-| 5 | $W(9,2)$ (5Q Full) | 1,023 | 86,955 | 28,786 | 28,830 | 31,479 | **OPEN** | **Gap 2,649 (`PRB-02`; $31/7$ ladder)** |
-| 6 | $|\Psi_6\rangle$ (Pure CCZ Non-Closed) | 1,008 | 15,120 | 2,016 | **2,016** | **2,016** | Yes | Lean 4 all-$m$ family (PCL `NormPhaseFamily`) |
-| 6 | $Q^+(11,2)$ (6Q Hyperbolic) | 2,079 | 365,211 | 120,901 | 121,086 | 132,391 | **OPEN** | **Gap 11,305 (`PRB-02`; $21/5$ ladder)** |
-| 6 | $Q^-(11,2)$ (6Q Elliptic) | 2,015 | 332,475 | 120,901 | 120,923 | 131,700 | **OPEN** | **Gap 10,777 (`PRB-02`)** |
-| 6 | $W(11,2)$ (6Q Full) | 4,095 | 1,396,395 | 527,621 | 527,621 | 553,140 | **OPEN** | **Gap 25,519 (`PRB-02` / M2)** |
-| 7 | $\Phi_7$ (7Q Phase Flat State) | 8,128 | 3,706,368 | 729,344 | **729,344** | **729,344** | Yes | Lean 4 CI audited (PCL `VerifyPhaseSeven`) |
-| 7 | $W(13,2)$ (7Q Full) | 16,383 | 22,364,595 | 9,007,168 | 9,007,168 | 9,406,024 | **OPEN** | Beats product witness `9,641,268` (`PRB-06`) |
-| 8 | $Q^+(15,2)$ (8Q Hyperbolic) | 32,895 | 90,516,075 | 37,349,846 | 37,349,846 | 38,088,999 | **OPEN** | Within $1.98\%$ of floor (`w15_verify.c`; `PRB-06`) |
-| 8 | $W(15,2)$ (8Q Full) | 65,535 | 357,886,635 | 156,705,492 | 156,705,492 | 161,360,335 | **OPEN** | Beats $PG(7,2)$ no-go `166,115,415` by `4,755,080` (Thm 24) |
+| 2 | Q+(3,2) (Peres-Mermin grid) | 9 | 6 | 1 | **1** | **1** | **Yes** | Lean 4 (PCL + PDB QCB-004) |
+| 2 | T_k = W(3,2) \ S_k (All-N Doily Two-Spread) | 15 | 10 | 1 | **1** | **1** | **Yes** | Lean 4 universal ALL N>=2 linear & quadratic (TwoSpreadConjecture Thms 10-11; closes insert4.tex Conjecture) |
+| 2 | W(3,2) \ {p} (Punctured Doily) | 14 | 12 | 2 | **2** | **2** | **Yes** | Lean 4 exact 4-grid D=2 packing + witness 0x1094 (PointDeletionTower Thm 14) |
+| 2 | W(3,2) = GQ(2,2) (Doily) | 15 | 15 | 2 | **3** | **3** | **Yes** | Lean 4 zero-choice (PDB QCB-004, 640 optima) |
+| 3 | Q-(5,2) \ {p} (Punctured 3Q Elliptic) | 26 | 40 | 8 | **8** | **8** | **Yes** | Exact Kramers floor 7.243->8 + witness 0xea02a20e8a320200 (prove_point_deletion_tower.py) |
+| 3 | Q-(5,2) (3Q Elliptic) | 27 | 45 | 9 | **9** | **9** | **Yes** | Lean 4 Kramers (PCL) |
+| 3 | H(2) (Classical Split Cayley Hexagon in W(5,2)) | 63 | 63 | 0 | **0** | **0** | **Yes** | Lean 4 exact witness 0xa0c8e669999ee (GF(2) rank 49/63; HexagonDoubleLiftZero Thm 12) |
+| 3 | Q+(5,2) \ {p} (Punctured 3Q Hyperbolic) | 34 | 96 | 18 | **18** | **18** | **Yes** | Lean 4 exact transfer (16*3+12*2)/4=18 + CCZ witness (PointDeletionTower Thm 14) |
+| 3 | Q+(5,2) (3Q Hyperbolic / Klein) | 35 | 105 | 21 | **21** | **21** | **Yes** | Lean 4 (PCL OctadExact308) |
+| 3 | W(5,2) \ {p} (Punctured 3Q Full) | 62 | 300 | 60 | **60** | **60** | **Yes** | Lean 4 exact transfer (16*9+12*8)/4=60 + witness (PointDeletionTower Thm 14) |
+| 3 | W(5,2) (3Q Full / Troily) | 63 | 315 | 63 | **63** | **63** | **Yes** | Lean 4 Hoggar saturation (PCL) |
+| 4 | K_95 = S_B cap Q+(7,2) | 95 | 635 | 39 | **55** | **55** | **Yes** | Lean 4 parity-circuit (PCL Thm 29 + PDB QCB-010) |
+| 4 | K_103 = K_95 U red_8(XIXX) | 103 | 759 | 65 | **107** | **107** | **Yes** | Lean 4 parity-circuit (PCL Thm 29 + PDB QCB-010) |
+| 4 | E'_T = Q-(7,2) cap L_9Q(O) | 119 | 945 | 216 | **252** | **252** | **Yes** | Lean 4 bridge + dual int-SDP 18,240 mats (PCL Thm 28) |
+| 4 | Q-(7,2) \ {p} (Punctured 4Q Elliptic) | 118 | 1,044 | 284 | **306** | **306** | **Yes** | EXACT BRAND-NEW: 61-orbit n<=93 census (3,416 ellipsoid matrices, 0 hits) + high-case 308>306 |
+| 4 | S_B^(4) (4-Fiber Flip) | 135 | 1,063 | 59 | **123** | **123** | **Yes** | Lean 4 parity-circuit (+64 above floor; Thm 29 / QCB-010) |
+| 4 | Q-(7,2) (4Q Elliptic) | 119 | 1,071 | 291 | **315** | **315** | **Yes** | Lean 4 42/42 orbits (PCL Thm 30) + C11 census / Jonah / LGG |
+| 4 | S_B (4Q Quasi-Quadric) | 135 | 1,095 | 75 | **75** | **75** | **Yes** | Lean 4 saturated (PCL VerifyStandalone) |
+| 4 | S_B^+ (Saniga Augmented) | 143 | 1,219 | 95 | **127** | **127** | **Yes** | Lean 4 parity-circuit (75+52; Thm 29 / QCB-010) |
+| 4 | Q+(7,2) \ O (9-Point Ovoid) | 126 | 1,260 | 204 | **252** | **252** | **Yes** | Lean 4 (+48 above floor, splits D_4 triality; Thm 23) |
+| 4 | Q+(7,2) \ Q(6,2) (Parabolic) | 135 | 1,260 | 252 | **252** | **252** | **Yes** | Lean 4 Kramers (PCL Thm 23) |
+| 4 | Q+(7,2) \ S (9-Solid Spread) | 135 | 1,260 | 168 | **210** | **210** | **Yes** | Lean 4 universal (PCL Thm 23) |
+| 4 | Octad of 8 Troilies = Q+(7,2)\{p} | 134 | 1,540 | 303 | **308** | **308** | **Yes** | Lean 4 pure-algebraic universal (PCL Thm 26a) |
+| 4 | Q+(7,2) (4Q Hyperbolic) | 135 | 1,575 | 315 | **315** | **315** | **Yes** | Lean 4 + DRAT/cake_lpr (Li-Gupta-Ganesh 2610.26465 + PCL) |
+| 4 | L_9Q(O) (9-Ovoid-Quadric Nonad) | 255 | 4,725 | 1,123 | **1,260** | **1,358** | **OPEN** | OPEN [1,260, 1,358] (gap 98; PRB-01; css_sign barrier 1,365) |
+| 4 | W(7,2) \ {p} (Punctured 4Q Full) | 254 | 5,292 | 1,433 | **1,554** | **1,554** | **Yes** | EXACT BRAND-NEW: Lean 4 transfer (64*315+56*306)/24=1,554 + cssSign4\{17} witness (PointDeletionTower Thm 15) |
+| 4 | W(7,2) (4Q Full) | 255 | 5,355 | 1,451 | **1,575** | **1,575** | **Yes** | Lean 4 ladder from Q-(7,2)=315 (Jonah / LGG / PCL Thm 30) |
+| 5 | S_5 / Phi_5 (5Q Flat States) | 496 | 10,880 | 480 | **480** | **480** | **Yes** | Lean 4 saturated (Cieslinski + PCL VerifyStandalone) |
+| 5 | Q-(9,2) (5Q Elliptic) | 495 | 19,635 | 6,501 | **6,510** | **7,087** | **OPEN** | OPEN [6,510, 7,087] (gap 577; PRB-02) |
+| 5 | Q+(9,2) \ {p} (5Q Octad Analogue) | 526 | 23,580 | 6,389 | **6,930** | **6,932** | **OPEN** | OPEN [6,930, 6,932] (gap 2! Lean 4 transfer (256*1575+240*1554)/112=6,930 + cssSign5 witness; PRB-12) |
+| 5 | Q+(9,2) (5Q Hyperbolic) | 527 | 23,715 | 6,426 | **6,975** | **6,975** | **Yes** | Lean 4 ladder from W(7,2)=1575 (uncond. 6444; Jonah / PCL) |
+| 5 | W(9,2) (5Q Full) | 1,023 | 86,955 | 28,786 | **28,830** | **31,479** | **OPEN** | OPEN [28,830, 31,479] (gap 2,649; PRB-02; 31/7 ladder) |
+| 6 | \|Psi_6> (Pure CCZ Non-Closed) | 1,008 | 15,120 | 2,016 | **2,016** | **2,016** | **Yes** | Lean 4 all-m family (PCL NormPhaseFamily) |
+| 6 | H_A boxplus H_B (Saniga 6Q Polar-Disjoint Hexagons) | 4,095 | 23,814 | 0 | **0** | **0** | **Yes** | EXACT ZERO IN LEAN 4 (23,814 SDD / 27,909 extended lines; HexagonDoubleLiftZero Thm 12; closes PRB-06 core) |
+| 6 | Q-(11,2) (6Q Elliptic) | 2,015 | 332,475 | 125,624 | **125,648** | **131,700** | **OPEN** | OPEN [125,648, 131,700] (exact zero-float Atlas v2.0.0 +24 over Kramers 125,624; PRB-02) |
+| 6 | Q+(11,2) (6Q Hyperbolic) | 2,079 | 365,211 | 120,901 | **121,086** | **132,391** | **OPEN** | OPEN [121,086, 132,391] (gap 11,305; PRB-02; 21/5 ladder) |
+| 6 | W(11,2) (6Q Full) | 4,095 | 1,396,395 | 527,621 | **527,722** | **553,140** | **OPEN** | OPEN [527,722, 553,140] (exact Atlas v2.0.0 transfer +101 over Kramers 527,621; PRB-02) |
+| 7 | Phi_7 (7Q Phase Flat State) | 8,128 | 3,706,368 | 729,344 | **729,344** | **729,344** | **Yes** | Lean 4 CI audited (PCL VerifyPhaseSeven) |
+| 7 | Q-(13,2) (7Q Elliptic) | 8,127 | 5,461,347 | 2,252,409 | **2,252,450** | **—** | **OPEN** | WORLD RECORD +41 over Kramers 2,252,409 (exact zero-float rational mod-32+mod4 LP; Atlas v2.0.0) |
+| 7 | Q+(13,2) (7Q Hyperbolic) | 8,255 | 5,720,715 | 2,161,542 | **2,161,958** | **2,270,600** | **OPEN** | OPEN (exact Atlas v2.0.0 transfer 2,161,958, +413 over Kramers 2,161,545; local draft reaches 2,162,458) |
+| 7 | W(13,2) (7Q Full) | 16,383 | 22,362,795 | 9,227,609 | **9,227,780** | **9,406,024** | **OPEN** | OPEN [9,227,780, 9,406,024] (WORLD RECORD +168 over Kramers 9,227,612; Lean Thm 16; PRB-06) |
+| 8 | Q-(15,2) (8Q Elliptic) | 32,639 | 88,450,599 | 38,715,475 | **38,715,568** | **—** | **OPEN** | WORLD RECORD +93 over Kramers 38,715,475 (exact zero-float rational mod-32+mod4 LP; Atlas v2.0.0) |
+| 8 | Q+(15,2) (8Q Hyperbolic) | 32,895 | 90,516,075 | 37,349,846 | **37,350,539** | **38,088,999** | **OPEN** | OPEN [37,350,539, 38,088,999] (WORLD RECORD +680 over Kramers 37,349,859; Lean Thm 16) |
+| 8 | W(15,2) (8Q Full) | 65,535 | 357,886,635 | 156,705,492 | **156,705,871** | **161,360,335** | **OPEN** | OPEN [156,705,871, 161,360,335] (WORLD RECORD +376 over Kramers 156,705,495; beats PG(7,2) floor 166,115,415) |
+| 9 | Q-(17,2) (9Q Elliptic) | 130,815 | 1,426,157,859 | 648,897,192 | **648,897,238** | **—** | **OPEN** | WORLD RECORD +46 over Kramers 648,897,192 (exact zero-float rational mod-32+mod4 LP; Atlas v2.0.0) |
+| 9 | Q+(17,2) (9Q Hyperbolic) | 131,327 | 1,442,670,555 | 630,523,669 | **630,525,198** | **—** | **OPEN** | WORLD RECORD +1,513 over Kramers 630,523,685 (Lean 4 transfer Thm 16; Atlas v2.0.0) |
+| 9 | W(17,2) (9Q Full) | 262,143 | 5,726,578,695 | 2,610,917,046 | **2,610,917,234** | **—** | **OPEN** | WORLD RECORD +185 over Kramers 2,610,917,049 (Lean 4 transfer Thm 16; Atlas v2.0.0) |
+| 10 | Q-(19,2) (10Q Elliptic) | 523,775 | 22,863,396,135 | 10,706,922,704 | **10,706,923,342** | **—** | **OPEN** | WORLD RECORD +638 over Kramers 10,706,922,704 (exact zero-float rational mod-32+mod4 LP; Atlas v2.0.0) |
+| 10 | Q+(19,2) (10Q Hyperbolic) | 524,799 | 22,995,497,691 | 10,474,384,855 | **10,474,385,610** | **—** | **OPEN** | WORLD RECORD +742 over Kramers 10,474,384,868 (Lean 4 transfer Thm 16; Atlas v2.0.0) |
+| 10 | W(19,2) (10Q Full) | 1,048,575 | 91,625,532,075 | 42,953,654,609 | **42,953,657,173** | **43,457,010,784** | **OPEN** | DOUBLE WORLD RECORD: LB +2,560 over Kramers AND UB beats WSM (43,768,473,840) by 311,463,056 via tau_7*tau_3 (Lean Thm 16)! |
+| 11 | Q+(21,2) (11Q Hyperbolic) | 2,098,175 | 367,205,348,283 | 172,066,792,533 | **172,066,802,805** | **—** | **OPEN** | WORLD RECORD +10,255 over Kramers 172,066,792,550 (Lean 4 transfer Thm 16; Atlas v2.0.0) |
+| 11 | W(21,2) (11Q Full) | 4,194,303 | 1,466,013,756,075 | — | **—** | **708,102,473,824** | **OPEN** | First explicit 11Q tensor-product upper bound via tau_7*tau_4 (Lean 4 Thm 16) |
+| 12 | W(23,2) (12Q Full) | 16,777,215 | 23,456,241,068,715 | — | **—** | **11,466,450,204,256** | **OPEN** | First explicit 12Q tensor-product upper bound via tau_7*tau_5 (Lean 4 Thm 16) |
 
 ---
 
-## 3. Detailed Anatomy of the 6 Escalation Towers
+## 3. All 8 Escalation Towers
 
-### Tower I (`TWR-1`) — Multi-Qubit Polar-Space Degree & Double-Counting Ladder ($N=2\to\infty$)
-Every step from $N=4$ upward obeys exact double-counting ladders:
-- $Q^-(7,2)=315 \xrightarrow{\times 120/24 = 5} W(7,2)=1{,}575 \xrightarrow{\times 496/112 = 31/7} Q^+(9,2)=6{,}975$.
-- $Q^-(9,2) \ge d_- \implies W(9,2) \ge \lceil \frac{31}{7} d_- \rceil$ and $Q^+(11,2) \ge \lceil \frac{21}{5} d(W(9,2)) \rceil$.
-- **Keystone bottleneck:** `Q^-(9,2)` (`PRB-02`). Every `+1` increase in the lower bound on $Q^-(9,2)$ cascades algebraically to $W(9,2)$ ($\times 4.43$) and $Q^+(11,2)$ ($\times 18.6$).
+### TWR-1: Tower I — Multi-Qubit Polar-Space Degree & Double-Counting Ladder (N = 2 to 8)
+- L1 (N=2): Q+(3,2)=1, W(3,2)=3 (640 optima, zero-choice Lean)
+- L2 (N=3): Q-(5,2)=9, Q+(5,2)=21, W(5,2)=63 (Hoggar saturation, hexagons govern 3Q)
+- L3 (N=4): Q+(7,2)=315 (240 DW(5,2)), Q-(7,2)=315 (42/42 Kramers-28 Lean), W(7,2)=1,575 (120/24 ladder)
+- L4 (N=5): Q+(9,2)=6,975 (496/112 ladder), Q-(9,2) in [6510, 7087], W(9,2) in [28830, 31479] (31/7 ladder)
+- L5 (N=6): Q+(11,2) in [121086, 132391] (21/5 ladder), W(11,2) in [527621, 553140], PG(5,2) hexagons (23,814 lines)
+- L6 (N=7..8): Phi_7=729,344 exact; W(13,2)<=9,406,024; W(15,2)<=161,360,335 beating PG(7,2) no-go 166,115,415
+- L7 (N->inf): Two-sided limit d/L -> 1/2 proved in Lean (AuditUpgrades.lean); exact convergence rate OPEN (PRB-09)
 
-### Tower II (`TWR-2`) — Four-Qubit $Q^+(7,2)$ Triality, Quasi-Quadric, Ovoid & Nonad Anatomy
-Unifies Metod Saniga's entire four-qubit program:
-1. Base quadric $Q^+(7,2)$ ($d=315$, 240 $DW(5,2)$ optima, Plate 1 Singer-cycle PPIG).
-2. Triality 315-line deletions (Theorem 23): $DW(5,2)\to 0$, Spread $S\to 210$, Parabolic $Q(6,2)\to 252$, Ovoid $O\to 252$ (triality split $210 \ne 252$).
-3. Octad of 8 Troilies $= Q^+(7,2)\setminus\{p\}$ (Theorem 26a): exact universal degree $308$.
-4. Desargues $(10_3)$ & Quasi-Quadrics (Theorems 25, 29, `QCB-010`): exact closures $S_B=75$, $K_{95}=55$, $K_{103}=107$, $S_B^{(4)}=123$ ($+64$ above spectral floor), $S_B^+=127$.
-5. 960-Ovoid Balanced $2+2$ Splits (Theorem 27, `QCB-008`): 13 $B_4$-orbits, Zero-Two Gap `[760, 192, 0, 8]`, 216 $AG(2,3)$, $Cl_9$ operator $H_O^2 = 9I$.
-6. **CLOSED IN LEAN 4 (`PRB-03` / `BRG-04`, strictly `[propext]`):** All `960` Latin and `960` Greek spreads of $Q^+(7,2)$ obey the Exact Affine Conservation Law $(\#\text{Doily}, \#\text{Hyp}, \#\text{Prod}) = (2p, 9-3p, p)$ in `1:3:9:27` ratio, preserving the Zero-Two Gap `[760, 192, 0, 8]` and `13` $B_4^+$-orbits identically under $D_4$ triality (`SpreadSplitsTriality.lean`).
-7. **Reduced in Lean 4 (`PRB-01` / `BRG-03`):** Hyperbolic Nonad $\mathcal{L}_{9Q}(O) \in [1{,}260,\, 1{,}358]$: exact $D(45)$-elimination ($2^{255}\to 2^{210}$), $U$-flip conservation, and the One-Bit `IIIY` (`code 17`) Flip Theorem ($1{,}365 \to 1{,}358$, `[propext]`) verified in Lean 4 (`NonadComplementBound.lean`, `KramersAndNonadCerts.lean`).
+### TWR-2: Tower II — Four-Qubit Q+(7,2) Triality, Quasi-Quadric, Ovoid & Nonad Anatomy
+- L1: Base quadric Q+(7,2) (135 pts, 1,575 lines, d=315, 240 DW(5,2) optima, Plate 1 Singer-cycle PPIG)
+- L2: 315-line Triality Residuals (Thm 23): DW(5,2)->0, Spread S->210, Q(6,2)->252, Ovoid O->252 (triality split!)
+- L3: Octad of 8 Troilies = Q+(7,2)\{p} (Thm 26a): 134 pts, 1,540 lines, exact universal degree 308
+- L4: Desargues (10_3) & Quasi-Quadric Closures (Thm 25, 29, QCB-010): S_B=75, K_95=55, K_103=107, S_B^(4)=123, S_B^+=127
+- L5: 960-Ovoid Balanced 2+2 Splits (Thm 27, QCB-008): 13 B_4-orbits, Zero-Two Gap [760,192,0,8], 216 AG(2,3), Cl_9 H_O^2=9I
+- L6: CLOSED IN LEAN 4 (PRB-03 / BRG-04, [propext]): All 960 Latin + 960 Greek spreads obey (2p,9-3p,p) in 1:3:9:27, preserving Zero-Two Gap [760,192,0,8] & 13 B_4^+-orbits!
+- L7: Hyperbolic Nonad L_9Q(O) (PRB-01 / BRG-03): Exact D(45)-elimination (2^255->2^210) & One-Bit IIIY Flip (1,365->1,358) proved in Lean 4; exact degree OPEN [1,260, 1,358]
 
-### Tower III (`TWR-3`) — Multi-Qubit Doily Cohomology, Real-Solid Factorization & Lacunary Gaps
-From $W(3,2)$ (`d=3, 640 optima`) through All-$N$ Linear Parity Lock (`n^- in {3,5,7,9,11}`), the All-$N$ Quadratic-Twist Coboundary Law $\nu_Q = \nu_L \oplus \delta(s_{q,p})$, the 1,462,272-doily 4Q `{10,12}` lacunary gap, the 8Q 35-cut census `{0:1, 2:18, 4:16}`, and the All-$n$ Zero-Cone Theorem (`QCB-007`) to the open $N\ge 5$ quadratic doily census (`PRB-08`).
+### TWR-3: Tower III — Multi-Qubit Doily Cohomology, Real-Solid Factorization & Lacunary Gaps
+- L1: 2Q canonical doily W(3,2) = GQ(2,2): d=3, 640 optimal sheets, 10 odd Peres-Mermin grids (QCB-004)
+- L2: All-N linear doily rigidity (d=3, 640 optima) & All-N Linear Parity Lock n^- in {3,5,7,9,11} (QCB-006 T6b)
+- L3: All-N quadratic-twist coboundary law nu_Q = nu_L xor delta(s_{q,p}) & 3Q/4Q exhaustive censuses (1,462,272 4Q doilies -> {10,12} lacunary gap)
+- L4: 8Q real-solid 35-cut census {0:1, 2:18, 4:16} & 12-grid / 4-ovoid quadric isometry (QCB-002, QCB-005)
+- L5: All-n Universal Real-Solid Factorization & All-n Zero-Cone Theorem (QCB-007 T7a-T7b)
+- L6: 5Q quadratic doily witnesses (n^-=10, anti-doily 12) & open full N>=5 multiplicity spectrum (PRB-08)
 
-### Tower IV (`TWR-4`) — Lower-Bound Engine Escalation
-```mermaid
-flowchart LR
-    L1["L1: Spectral Floor<br/>Okumura / Jonah<br/>(59 on S_B^(4))"] --> L2["L2: Kramers Doubling<br/>Antiunitary Pairing<br/>(291 on Q-(7,2))"]
-    L2 --> L3["L3: Disjoint PM Grids<br/>Mermin-Peres Packings<br/>(87 on K_103, 112 on S_B^(4))"]
-    L3 --> L4["L4: F_2 Parity-Circuit LP<br/>Weighted Overlapping Duals<br/>(EXACT 55, 107, 123, 127!)"]
-    L4 --> L5["L5: Kramers-28 + MET-SDP<br/>Gaussian-Int Cholesky<br/>(EXACT 42/42 Q-(7,2)=315!)"]
-    L5 --> L6["L6: Complement + S_10 LP<br/>+ Degree-4 SoS / LRAT<br/>(Attacking L_9Q & Q-(9,2))"]
-```
+### TWR-4: Tower IV — Lower-Bound Engines: Spectral -> Kramers -> Disjoint Grids -> Parity Circuits -> MET-SDP
+- L1: Okumura / Jonah universal cubic-trace spectral floor (exact on W(5,2), Q+(7,2), S_B, |Psi_{3m}>; blind on S_B^(4) by -64)
+- L2: Kramers antiunitary doubling floor (n=D/2: exact on Q-(5,2)=9, Q+(7,2)\Q(6,2)=252; lifts Q-(7,2)->291, Q-(9,2)->6501)
+- L3: Pairwise-line-disjoint Peres-Mermin grid packings (24-uniform 210 on Q+\S; stalls at 87 on K_103 and 112 on S_B^(4))
+- L4: Weighted F_2 negative-parity-circuit packing duality (closes K_95=55, K_103=107, S_B^(4)=123, S_B^+=127 with 0 gap!)
+- L5: Universal 28x28 Kramers-Hermitian Kronecker Gaussian-integer Cholesky + frustrated-triangle MET-SDP (closes C3 368/344 & all 42/42 Q-(7,2) orbits >= 315)
+- L6: Hybrid Complement + S_10 Symmetry + Parity-Circuit + Degree-4 SoS / LRAT (attack frontier for PRB-01 & PRB-02)
 
-### Tower V (`TWR-5`) — 7-Level Formal Verification & Proof-Assurance Hierarchy
-Moves strictly monotonically from **L1** (Heuristic search — zero lower-bound soundness) → **L2** (Float64 SDP) → **L3** (Zero-float C11/Rust/Python) → **L4** (DRAT/LRAT + HOL4 `cake_lpr`) → **L5** (Single-kernel Lean 4 + Mathlib) → **L6** (6-kernel Palomar Comparator + live tamper gates) → **L7** (Zero-Mathlib, zero-`Classical.choice` `[propext, Quot.sound]` + RFC 3161 TSA + Bitcoin OTS + SLSA + SWHID + Zenodo DOI).
+### TWR-5: Tower V — Verification & Proof-Assurance Trust Hierarchy
+- L1: Heuristic upper-bound search (Qontextium SA/tabu — fast, no lower-bound soundness: HOL-01)
+- L2: Floating-point SDP / eigenvalue relaxations (subject to rounding holes: CON-03, HOL-03)
+- L3: Zero-float exact-integer C11 ASan/UBSan + Safe Rust + arbitrary-precision Python differential oracles
+- L4: Certified SAT/MaxSAT DRAT -> drat-trim -> LRAT -> HOL4 formally verified cake_lpr (Li-Gupta-Ganesh, KS-Lab)
+- L5: Single-kernel Lean 4 + Mathlib (VerifyAll.lean 3,361 constants, VerifyQ7Minus42 42/42 orbits, Batteries 0-error linter)
+- L6: Six-kernel Palomar Comparator inside bubblewrap + live tamper gates (37 PCL + 43 PDB targets; lean, paranoid, lean4lean, nanoda, con-leche, con-ron)
+- L7: Zero-Mathlib, Zero-Classical.choice constructive proofs strictly in [propext, Quot.sound] + RFC 3161 TSA + Bitcoin OTS + SLSA + SWHID + Zenodo DOI
 
-### Tower VI (`TWR-6`) — Physical & Quantum-Information Resource Applications
-Bridges observable contextuality (`d(G)`) across sequential betting-tree martingales (`Track 3`), $k$-copy disjoint Mermin stacking with $k$-independent readout thresholds `6.32%/5.99%` (`Track 2`), doily-like nonlocal games (`Bodor et al. arXiv:2612.12092`, `Kelleher–Holweck`), covariance-aware Pauli grouping, Lévay–Saniga `(3,5)`/`(4,7)` secret-sharing breaking (`arXiv:2602.08410`), and CNC $\Lambda$-polytope / Weyl-Heisenberg magic simulation barriers.
+### TWR-6: Tower VI — Physical & Quantum-Information Resource Applications
+- L1: Observable-based noncontextual inequality violations & sequential betting-tree martingales (PCL Track 3)
+- L2: k-copy disjoint Mermin stacking (eps_k -> 1) & k-independent readout-noise thresholds 6.32%/5.99% (PCL Track 2)
+- L3: Doily-like nonlocal games (Eloily / Bodor et al. arXiv:2612.12092) & simultaneous 2+2 ovoid Cl_9 entanglement witnesses (PDB QCB-008)
+- L4: Spread-optimal commuting Pauli clique covers vs. covariance-aware Neyman variance for VQE/QGT spectroscopy (PDB QCB-007)
+- L5: Pentagon (3,5) & Heptagon (4,7) quantum secret-sharing breaking via 2+3/3+4 polar-space factorizations (Levay-Saniga 2602.08410)
+- L6: CNC Lambda-polytope classical simulation boundary, Weyl-Heisenberg magic, Clifford-Radon & Schur Clifford ceilings (0thernes QPR/WMS/WMO/CRS/SCF/NMS)
+
+### TWR-7: Tower VII — Multi-Qubit Point-Deletion & Quadric-Deletion Tower (N = 2 to 5)
+- N=2: d(W(3,2)\{p}) = 2 (Lean 4 4-grid D=2 packing + witness 0x1094)
+- N=3: d(Q^-(5,2)\{p}) = 8, d(Q^+(5,2)\{p}) = 18, d(W(5,2)\{p}) = 60 (Lean 4 transfers + witnesses)
+- N=4: d(Q^+(7,2)\{p}) = 308 (Octad), d(Q^-(7,2)\{p}) = 306 (61-orbit census n<=93 + high-case 308), d(W(7,2)\{p}) = 1,554 (Lean 4 transfer + cssSign4\{17})
+- N=5: d(Q^+(9,2)\{p}) in [6,930, 6,932] (5Q Octad analogue, gap 2; Lean 4 transfer)
+- Quadric deletions: W(7,2)\Q^-(7,2) <= 1,260 vs W(7,2)\Q^+(7,2) <= 1,100; Q^+(9,2)\Q(8,2) <= 5,400
+
+### TWR-8: Tower VIII — High-Dimensional Rank-2 Mod-32 + mod-4 Walsh Compression & Trace-Product Tower (N = 6 to 12)
+- Universal Walsh congruence a_u == a_0 (mod 4) + sum(a_u) = 0 on PG(K-1,2) (Lean 4 walsh_diff_mod4)
+- Mod-32 affine residue law + analytical convex tail over ALL j >= 0 (100% zero-float Fraction/isqrt)
+- 12 world-record lower bounds across N = 7..10: Q^-(13,2)>=2,252,450 ... Q^+(21,2)>=172,066,802,805 (+10,255)
+- Multiplicative trace-product upper bounds: W(19,2) <= 43,457,010,784 (-311.46M vs WSM), W(21,2) <= 708.10B, W(23,2) <= 11.47T
 
 ---
 
-## 4. The 8 Cross-Domain Bridges & Active Open-Problem Attack Pathways
+## 4. All 11 Cross-Domain Bridges
 
-| Bridge | Connects | Core Mathematical Mechanism | Ready Deliverable in This Repo |
+| ID | Bridge | Domains | Summary |
 |---|---|---|---|
-| **`BRG-01`** | `DOM-COHO` ↔ `DOM-SYMP` ↔ `DOM-LEAN` | **Lean 4 + `leanchecker` VERIFIED:** Proves that $d(G)$ is invariant across $[s] \in H^1(G, \mathbb{Z}_2)$ (`[Quot.sound]`), captures Muller–Giorgetti hypergram invariance, and yields fractional negative-parity-circuit packing lower bounds. | `lean/PauliContextualityAtlas/ParityCircuitDuality.lean` |
-| **`BRG-02`** | `DOM-SPEC` ↔ `DOM-SAT` ↔ `DOM-LEAN` | **Lean 4 + `leanchecker` VERIFIED:** Proves the `3` Type-A (`{17,35,50}`) vs `7` Type-B Kramers-28 dichotomy on $E'_{0,1,2}$ across all $2^{63}$ masks (zero gauge at pole `17=IIIY`) AND universal zero-gauge `120 × 120` Kramers–Hermitian halving on five-qubit $Q^-(9,2)$ across all $2^{255}$ masks. | `lean/PauliContextualityAtlas/KramersAndNonadCerts.lean` + `results/*kramers*.json` |
-| **`BRG-03`** | `DOM-SYMP` ↔ `DOM-COHO` ↔ `DOM-SAT` | **Lean 4 + `leanchecker` VERIFIED:** Proves exact $U$-flip conservation, exact closed-form $D(45)$-variable elimination ($2^{255}\to 2^{210}$), and the One-Bit `IIIY` (`code 17`) Flip Theorem dropping `cssSign4` from `1,365` to `1,358` (`[propext]`). | `lean/PauliContextualityAtlas/NonadComplementBound.lean` + `KramersAndNonadCerts.lean` + `results/nonad_attack_report.json` |
-| **`BRG-04`** | `DOM-SYMP` ↔ `DOM-PHYS` | **CLOSED IN LEAN 4 (`PRB-03`, strictly `[propext]`):** Exhaustively classifies all `960` Latin and `960` Greek spreads of $Q^+(7,2)$, proving Exact Affine Conservation `(2p, 9-3p, p)` (`1:3:9:27`) and Zero-Two Gap `[760, 192, 0, 8]` survive $D_4$ triality identically! | `lean/PauliContextualityAtlas/SpreadSplitsTriality.lean` + `results/q7plus_960_spreads_splits.json` |
-| **`BRG-05`** | `PCL/PDB` ↔ `KS-Lab` | Bridges `{+1,-1}` Pauli observable contextuality degrees to `0/1` orthogonal-ray Kochen–Specker pools (`B(3,2)=31`, `B(4,1)=18`) and shared DRAT/LRAT/`cake_lpr` checking. | Mapped in `data/knowledge_graph.json` |
-| **`BRG-06`** | `PCL/PDB` ↔ `QPR/WMS/WMO/NMS` | Identifies CNC maximal noncontextual sets ($d(S)=0$, closed under commuting products) with vertices of Zurel–Okay–Raussendorf $\Lambda_n$ polytopes, unifying contextuality degree with magic-state classical simulation barriers. | Mapped in `data/knowledge_graph.json` |
-| **`BRG-07`** | `PDB QCB-007` ↔ `Lévay–Saniga 2026` | Maps `UniversalRealSolids` Zero-Cone factorization ($\Omega_L=\Omega_R, q_L=q_R$) directly onto `2+3` pentagon `(3,5)` and `3+4` heptagon `(4,7)` quantum secret-sharing codes (`arXiv:2602.08410`). | Mapped in `data/towers_and_bridges.json` |
-| **`BRG-08`** | `AI Discovery` ↔ `6-Kernel Palomar` | Establishes the zero-trust AI-for-Mathematics pipeline: untrusted discovery (`AlphaEvolve`, `SATLUTION`, `Qontextium`, LLM agents) proposes algebraic constructions, parity circuits, and Gaussian-integer Cholesky factors; strictly separated 6-kernel Lean 4 + `cake_lpr` + exact C11/Rust verify every claim. | Operational across all 9 `0thernes` repos + this Atlas |
-
----
-
-## 5. AI Breakthrough Synthesis in Contextuality & Formal Mathematics (2025–2026)
-
-1. **SAT+CAS + Formal Proof Checking (`Li–Gupta–Ganesh`, `arXiv:2610.26465v2`; `SATLUTION` / `AlphaMapleSAT`):** Proved that combining canonical symmetry breaking with DRAT/`cake_lpr` and Lean 4 bridges the scaling gap between human finite geometry and four-qubit polar spaces ($Q^+(7,2)=315$, $Q^-(7,2)=315$, $W(7,2)=1{,}575$). **Remaining blindspot (`HOL-02`, `DIL-03`):** symmetry-breaking clause soundness outside Lean and lack of reusable algebraic duals.
-2. **Evolutionary / LLM Algorithm & Construction Synthesis (`AlphaEvolve`, `Qontextium`, Agentic Lean 4 Provers):** Excels at finding unexpected non-symmetric witnesses (such as `nineQuadricsOptFn` beating `css_sign`'s `1,365` barrier to `1,358`, `W(15,2)` beating the `PG(7,2)` floor by `4.75M`, and compact fractional parity-circuit packings closing $S_B^{(4)}$ by $+64$). **Required safeguard (`HOL-04`, `HOL-05`, `CON-09`):** strict zero-trust separation (`BRG-08`) enforced by 6 independent Lean kernels, `NonVacuity`, `AdversarialTests`, and `STATEMENT_FIDELITY.md`.
-3. **Zero-Float Integer Certificates as the Universal Lingua Franca:** Across all 6 towers, pure-integer certificates (packed $\mathbb{F}_2$ parity-circuit duals, base-$2^{44}$ Kronecker Gaussian-integer Cholesky factors, exact Walsh–Hadamard spectra, and LRAT proofs) allow untrusted AI/numerical solvers to communicate with minimal-TCB proof kernels at zero floating-point risk (`CON-03`, `HOL-03`).
+| `BRG-01` | **Hypergrams <-> Cech/Group Cohomology H^1 <-> F_2 Negative-Parity-Circuit Duality** |  |  |
+| `BRG-02` | **Kramers 28x28 Block Reduction <-> Theorem 28 Punctured Elliptic E' <-> 5-Qubit Q-(9,2) Kramers-120** |  |  |
+| `BRG-03` | **Complement Decomposition V(L_9Q) = V(W(7,2)) - V(M), D(45)-Elimination & One-Bit IIIY Flip** |  |  |
+| `BRG-04` | **D_4 Triality Split Bridge: 960 Ovoids <-> 960+960 Spreads of Solids (PRB-03 CLOSED)** |  |  |
+| `BRG-05` | **Observable Pauli Contextuality <-> Ray-Based Kochen-Specker Pools (PCL/PDB <-> KS-Lab)** |  |  |
+| `BRG-06` | **Pauli Contextuality Degree <-> Zurel-Okay-Raussendorf CNC Lambda-Polytopes & Magic (PCL <-> QPR/WMS/WMO/NMS)** |  |  |
+| `BRG-07` | **UniversalRealSolids & Ovoids <-> Levay-Saniga 2026 Pentagon/Heptagon Quantum Secret Sharing** |  |  |
+| `BRG-08` | **AI Discovery (AlphaEvolve / SATLUTION / Qontextium / Antigravity) <-> 6-Kernel Palomar Gate** |  |  |
+| `BRG-09` | **Doily Two-Spread Conjecture <-> Rank-10 GQ(2,2) Coboundary Inverse & Spread-Parity Duality** | `DOM-COHO`, `DOM-SYMP`, `DOM-LEAN` | Closes Metod Saniga's unpublished insert4.tex Two-Spread Conjecture for ALL N >= 2 linear and quadratic doilies (d(T_k) = 1) and proves universal opposite negative-line parity between D and every spread S_k (TwoSpreadConjecture.lean, Thms 10-11). |
+| `BRG-10` | **Split Cayley Hexagon H(2) Noncontextuality <-> 6Q Polar-Disjoint Double-Lift Degree Zero** | `DOM-SYMP`, `DOM-COHO`, `DOM-LEAN` | Lifts classical H(2) consistency (rank 49/63, witness 0xa0c8e669999ee) via tensor XOR f(a x b) = f_H(a) ^ f_H(b) to prove exact degree 0 across all 23,814 solid-dot-dot + 126 hexagon + 3,969 connecting = 27,909 lines of Metod Saniga's 6Q double-hexagon configuration (HexagonDoubleLiftZero.lean, Thm 12). |
+| `BRG-11` | **Type-G Ovoid M_B(a) Polar Invariants <-> Exact 3-Term SOS Ceiling 2*sqrt(2) & Z[sqrt(2)] Sharpness** | `DOM-SPEC`, `DOM-PHYS`, `DOM-LEAN` | Transforms the 4x4 real symmetric Bob-operator M_B(a) into cylindrical polar coordinates (R, r, 3*alpha, 3*t), collapsing det(M_B) and Tr(M_B^3) into an exact 3-term polynomial SOS with all-positive discriminant 2048 R^5 r^5 (8R^6+7R^5r+8R^4r^2+26R^3r^3+8R^2r^4+7Rr^5+8r^6), analytically closing GAP-08 in Lean 4 (OvoidSeparableCeiling.lean, Thm 13). |

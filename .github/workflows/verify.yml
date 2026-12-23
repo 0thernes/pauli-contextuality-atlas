@@ -1,4 +1,4 @@
-name: Verify Atlas, Solvers & Lean 4 Proofs
+name: Verify Atlas v2.0.0, Solvers & 18 Lean 4 Proofs
 
 on:
   push:
@@ -14,9 +14,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install numerical dependencies for exact LP solver
+        run: python3 -m pip install --quiet numpy scipy
       - name: Verify SHA-256 release artifact manifest
         run: sha256sum --strict -c CHECKSUMS.sha256
-      - name: Run Atlas integrity gate
+      - name: Run Atlas v2.0.0 integrity gate
         run: python3 solvers/verify_atlas_integrity.py
       - name: Run PRB-03 960+960 spreads split classifier
         run: python3 solvers/attack_q7plus_960_spreads_splits.py
@@ -24,6 +26,14 @@ jobs:
         run: python3 solvers/attack_nonad_19orbit_kramers28.py
       - name: Run PRB-02 5Q Q-(9,2) Kramers-120 verifier
         run: python3 solvers/attack_5q_ladder_and_hypergrams.py
+      - name: Run Two-Spread & 6Q Double-Hexagon matrix verifier
+        run: python3 solvers/prove_twospread_and_6q_hexagons.py
+      - name: Run High-Dim N=7..12 zero-float exact-rational LP verifier
+        run: python3 solvers/prove_highdim_mod32_lp_bounds.py
+      - name: Run Point-Deletion Tower N=2..5 verifier
+        run: python3 solvers/prove_point_deletion_tower.py
+      - name: Run Wordson-Savith-Mahibha audit verifier
+        run: python3 solvers/audit_wordson_savith_mahibha.py
 
   lean4-verify:
     runs-on: ubuntu-latest
@@ -41,13 +51,20 @@ jobs:
           lake build PauliContextualityAtlas.SpreadSplitsLatin
           lake build PauliContextualityAtlas.SpreadSplitsGreek
           lake build
-      - name: Audit #print axioms (strictly standard Lean axioms, zero sorry/native_decide)
+      - name: Audit #print axioms on all 18 exported theorems (zero sorry/native_decide)
         working-directory: lean
         run: |
           out=$(lake env lean VerifyAxioms.lean)
           echo "$out"
           echo "$out" | grep -q "solve_spreads_960_triality_taxonomy' depends on axioms: \[propext\]"
           echo "$out" | grep -q "solve_one_bit_iiiy_flip_1358' depends on axioms: \[propext\]"
+          echo "$out" | grep -q "solve_six_qubit_double_hexagon_zero' depends on axioms: \[propext, Quot.sound\]"
+          echo "$out" | grep -q "solve_point_deletion_n4_n5_tower' depends on axioms: \[propext, Quot.sound\]"
+          echo "$out" | grep -q "solve_two_spread_universal_degree_one' depends on axioms:"
+          echo "$out" | grep -q "solve_ovoid_separable_ceiling' depends on axioms:"
+          echo "$out" | grep -q "solve_highdim_world_records_and_wsm_op7' depends on axioms:"
+          echo "$out" | grep -q "solve_pentagon_real_solid_and_doily_stack' depends on axioms:"
+          echo "$out" | grep -q "solve_hypergram_game_and_visibility' depends on axioms:"
           ! echo "$out" | grep -E "sorryAx|ofReduceBool|trustCompiler"
       - name: Independent kernel verification via leanchecker --fresh
         working-directory: lean

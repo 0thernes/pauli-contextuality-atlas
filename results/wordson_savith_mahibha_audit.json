@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.0.0",
+  "target_paper": {
+    "authors": [
+      "Wordson",
+      "Savith A",
+      "C. Jerin Mahibha"
+    ],
+    "title": "Almost half wrong: the contextuality degree of multi-qubit Pauli configurations",
+    "doi": "10.5281/zenodo.24567331",
+    "github": "https://github.com/WordsonRobert/pauli_contextuality",
+    "pages": 51
+  },
+  "open_problem_7_closure": {
+    "status": "CLOSED_1_LINE_COROLLARY_AND_CONSTRUCTIVE_STRENGTHENING",
+    "one_line_proof": "WSM Cor. 3.10(iii) gives rho(Q^+-) <= rho(W_N); WSM Thm 5.5 gives 1/2 - rho(W_N) = Omega(2^{-N/2}); hence 1/2 - rho(Q^+-) >= 1/2 - rho(W_N) = Omega(2^{-N/2}) immediately (also Lean-checked in HighDimBoundsAndBridges.wsm_open_problem_7_closure).",
+    "constructive_qplus_constant": 0.410379,
+    "asymptotic_2_over_pi_3_2": 0.507949
+  },
+  "trust_and_technical_gaps_identified": [
+    "Lean formalization relies on 64 native_decide occurrences (Lean.ofReduceBool / Lean.trustCompiler) and a single kernel (vs 0thernes 6-kernel zero-native_decide Palomar stack).",
+    "Misses Kramers antiunitary doubling on elliptic quadrics: stuck at d(Q^-(7,2)) >= 145/216 (actual exact 315) and d(Q^-(9,2)) >= 4,873 in PDF / 6,501 in Dec 20 email (vs our Kramers 6,516 and Fano-flag 6,549).",
+    "Open Problem 3 (explicit flat-state families) was already solved prior to their Nov 26 deposit by pauli-contextuality-lab v3.0.0 (closed-form Phi_5 and infinite 3m-qubit family |Psi_{3m}>).",
+    "Conjectures 8.10-8.11 (deg Q^-(7,2) = 315, deg W(7,2) = 1,575, deg Q^+(9,2) = 6,975) were already proved via the 42-orbit W(5,2) census (Jonah Oct 2026 & pauli-contextuality-lab v3.9.0 Thm 30).",
+    "Conjecture 6.10 (L^1 magic vs violation monotonicity): counterexample non-monotonicity observed on Q^-(11,2) where L^1 = 219.00439 gives 139,896 violations while L^1 = 218.89593 gives 139,888 violations."
+  ],
+  "upper_bound_domination_n10": {
+    "wsm_w19_ub": 43768473840,
+    "atlas_w19_ub": 43457010784,
+    "improvement_contexts": 311463056,
+    "factorization": "tau_7(9,406,024) * tau_3(63) = 21,353,632 * 1,324 = 28,272,208,768"
+  }
+}

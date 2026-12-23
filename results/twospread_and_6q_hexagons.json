@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "two_spread_conjecture": {
+    "status": "PROVED_UNIVERSAL_ALL_N_GE_2_LEAN4",
+    "canonical_spreads": [
+      {
+        "spread_index": 0,
+        "spread_line_indices": [
+          0,
+          7,
+          10,
+          12,
+          13
+        ],
+        "spread_negative_lines": 2,
+        "two_spread_negative_lines": 1,
+        "exact_degree": 1,
+        "witness_mask_hex": "0x0"
+      },
+      {
+        "spread_index": 1,
+        "spread_line_indices": [
+          0,
+          8,
+          9,
+          11,
+          14
+        ],
+        "spread_negative_lines": 0,
+        "two_spread_negative_lines": 3,
+        "exact_degree": 1,
+        "witness_mask_hex": "0xc4"
+      },
+      {
+        "spread_index": 2,
+        "spread_line_indices": [
+          1,
+          3,
+          6,
+          10,
+          14
+        ],
+        "spread_negative_lines": 0,
+        "two_spread_negative_lines": 3,
+        "exact_degree": 1,
+        "witness_mask_hex": "0x8c"
+      },
+      {
+        "spread_index": 3,
+        "spread_line_indices": [
+          1,
+          4,
+          5,
+          8,
+          12
+        ],
+        "spread_negative_lines": 2,
+        "two_spread_negative_lines": 1,
+        "exact_degree": 1,
+        "witness_mask_hex": "0x0"
+      },
+      {
+        "spread_index": 4,
+        "spread_line_indices": [
+          2,
+          3,
+          5,
+          9,
+          13
+        ],
+        "spread_negative_lines": 2,
+        "two_spread_negative_lines": 1,
+        "exact_degree": 1,
+        "witness_mask_hex": "0x0"
+      },
+      {
+        "spread_index": 5,
+        "spread_line_indices": [
+          2,
+          4,
+          6,
+          7,
+          11
+        ],
+        "spread_negative_lines": 0,
+        "two_spread_negative_lines": 3,
+        "exact_degree": 1,
+        "witness_mask_hex": "0x4c"
+      }
+    ],
+    "cohomology_rank_gq22": 10,
+    "all_N_degree": 1
+  },
+  "prb06_six_qubit_double_hexagon": {
+    "status": "EXACT_DEGREE_ZERO_LEAN4",
+    "h2_points": 63,
+    "h2_lines": 63,
+    "h2_negative_lines": 24,
+    "h2_planar_points": 63,
+    "h2_gf2_rank": 49,
+    "h2_witness_mask_hex": "0xa0c8e669999ee",
+    "h2_degree": 0,
+    "six_qubit_sdd_lines": 23814,
+    "six_qubit_extended_lines": 27909,
+    "six_qubit_sdd_left_violations": 0,
+    "six_qubit_sdd_right_violations": 0,
+    "six_qubit_connecting_violations": 0,
+    "six_qubit_exact_degree": 0
+  },
+  "gap08_ovoid_separable_ceiling": {
+    "status": "PROVED_ANALYTICALLY_SOS_LEAN4",
+    "entangled_ceiling": 3.0,
+    "separable_2plus2_ceiling": 2.8284271247461903,
+    "witness_expectation": 2.8284271247461903,
+    "gap_3_minus_2sqrt2": 0.1715728752538097
+  }
+}
