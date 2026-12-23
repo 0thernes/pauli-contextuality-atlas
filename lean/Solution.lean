@@ -4,9 +4,9 @@
 import Challenge
 
 /-!
-# Constructive Solutions (`Solution.lean`, v3.0.0 — 24 Machine-Checked Theorems)
+# Constructive Solutions (`Solution.lean`, v4.0.0 — 30 Machine-Checked Theorems)
 
-Discharges all twenty-four `Challenge.lean` theorems strictly within Lean's standard axioms
+Discharges all thirty `Challenge.lean` theorems strictly within Lean's standard axioms
 `[propext, Classical.choice, Quot.sound]` (zero `sorry`, zero `admit`, zero `native_decide`,
 zero custom axioms; `solve_regular_gf1024_spread_theorem` depends on ZERO axioms `∅`, while
 `solve_one_bit_iiiy_flip_1358` & `solve_spreads_960_triality_taxonomy` depend strictly on `[propext]`,
@@ -28,6 +28,10 @@ open PauliContextualityAtlas.HighDimBoundsAndBridges
 open PauliContextualityAtlas.FiveQubitAndEvenNBounds
 open PauliContextualityAtlas.HyperbolicNoGoAndParabolicBridge
 open PauliContextualityAtlas.SanigaDeletionTriadAndFanoCert
+open PauliContextualityAtlas.InfiniteEvenNKramersSeparation
+open PauliContextualityAtlas.DoilyCompleteSpectrumAllN
+open PauliContextualityAtlas.SkewHexagonDichotomyAnd6Q
+open PauliContextualityAtlas.CubicKramersComplementAndSteane
 open PauliContextualityAtlas.Challenge
 
 theorem solve_coboundary_degree_transfer : Challenge_CoboundaryDegreeTransfer :=
@@ -121,5 +125,36 @@ theorem solve_regular_gf1024_spread_theorem : Challenge_RegularGF1024SpreadTheor
 
 theorem solve_five_qubit_fano_and_coset_reduction : Challenge_FiveQubitFanoAndCosetReduction :=
   prb02_n5_fano_4orbit_and_coset_30vec_reduction
+
+theorem solve_infinite_even_n_kramers_separation : Challenge_InfiniteEvenNKramersSeparation :=
+  ⟨even_n_mod8_mode_gap,
+   discrete_markov_good_modes,
+   infinite_even_n_exponential_kramers_separation,
+   highdim_n14_to_n20_records_and_n14_bracket.1,
+   highdim_n14_to_n20_records_and_n14_bracket.2.1,
+   highdim_n14_to_n20_records_and_n14_bracket.2.2.1,
+   highdim_n14_to_n20_records_and_n14_bracket.2.2.2.1,
+   highdim_n14_to_n20_records_and_n14_bracket.2.2.2.2⟩
+
+theorem solve_doily_cohomology_and_linear_odd_parity_all_N :
+    Challenge_DoilyCohomologyAndLinearOddParityAllN :=
+  ⟨doily_cohomology_spectrum_exact,
+   doily_universal_neg_bounds,
+   linear_doily_odd_parity_all_N⟩
+
+theorem solve_doily_full_spectrum_realization : Challenge_DoilyFullSpectrumRealization :=
+  doily_full_spectrum_realization_n4_linear_n5_quadratic
+
+theorem solve_skew_hexagon_dichotomy_and_6q_collapse :
+    Challenge_SkewHexagonDichotomyAnd6QCollapse :=
+  skew_vs_classical_hexagon_complete_dichotomy
+
+theorem solve_cubic_kramers_quadric_complement_bounds :
+    Challenge_CubicKramersQuadricComplementBounds :=
+  cubic_kramers_quadric_complement_bounds
+
+theorem solve_steane_713_real_solid_3plus4_bridge :
+    Challenge_Steane713RealSolid3Plus4Bridge :=
+  steane_713_real_solid_3plus4_bridge
 
 end PauliContextualityAtlas.Solution

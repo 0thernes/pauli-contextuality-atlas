@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """
-Zero-dependency repository integrity & cross-file consistency verifier for pauli-contextuality-atlas (v3.0.0).
+Zero-dependency repository integrity & cross-file consistency verifier for pauli-contextuality-atlas (v4.0.0).
 STATUS: VERIFIED (zero-dependency local & CI integrity gate).
 
 Checks:
-1. All JSON registries parse cleanly and satisfy exact v3.0.0 counts:
+1. All JSON registries parse cleanly and satisfy exact v4.0.0 counts:
    - 120 findings = 10x12 across 10 diagnostic classes
    - 204 domain-tag incidences, 77 multi-domain findings
    - Severity distribution: 13 critical / 47 high / 47 medium / 13 low
-   - 61 degree-ladder rows (N=2..13), 8 escalation towers, 14 bridges
+   - 82 degree-ladder rows (N=2..21), 8 escalation towers, 17 bridges
    - 50 literature refs, 12 audited email threads, 9 0thernes repos
-   - 83 KG nodes, 104 directed KG edges
+   - 92 KG nodes, 122 directed KG edges
 2. Zero dangling edges or duplicate IDs in knowledge_graph.json, and exact node/edge parity with
    graphs/atlas_knowledge_graph.dot and graphs/atlas_knowledge_graph.graphml.
 3. Zero unformed "0thernes LLC" strings anywhere in repository files.
 4. Zero `sorry`, `admit`, or `native_decide` in any `.lean` file.
-5. Every referenced v3.0.0 repository deliverable exists on disk (including all 15 Lean library modules,
-   11 solver scripts, 10 JSON result reports, arXiv license notice, and frozen PDF/tarball).
+5. Every referenced v4.0.0 repository deliverable exists on disk (including all 19 Lean library modules,
+   12 solver scripts, 11 JSON result reports, arXiv license notice, and frozen PDF/tarball).
 """
 from __future__ import annotations
 
@@ -57,6 +57,7 @@ REQUIRED_FILES = [
     "solvers/audit_wordson_savith_mahibha.py",
     "solvers/prove_n5_exact_finite_and_spectral_obstructions.py",
     "solvers/prove_prb11_triad_and_prb04_bridges.py",
+    "solvers/prove_v4_infinite_doily_skew_cubic_steane.py",
     "solvers/verify_atlas_integrity.py",
     "lean/lean-toolchain",
     "lean/lakefile.toml",
@@ -76,6 +77,10 @@ REQUIRED_FILES = [
     "lean/PauliContextualityAtlas/FiveQubitAndEvenNBounds.lean",
     "lean/PauliContextualityAtlas/HyperbolicNoGoAndParabolicBridge.lean",
     "lean/PauliContextualityAtlas/SanigaDeletionTriadAndFanoCert.lean",
+    "lean/PauliContextualityAtlas/InfiniteEvenNKramersSeparation.lean",
+    "lean/PauliContextualityAtlas/DoilyCompleteSpectrumAllN.lean",
+    "lean/PauliContextualityAtlas/SkewHexagonDichotomyAnd6Q.lean",
+    "lean/PauliContextualityAtlas/CubicKramersComplementAndSteane.lean",
     "lean/Challenge.lean",
     "lean/Solution.lean",
     "lean/VerifyAxioms.lean",
@@ -89,6 +94,7 @@ REQUIRED_FILES = [
     "results/wordson_savith_mahibha_audit.json",
     "results/n5_exact_finite_and_spectral_obstructions.json",
     "results/prb11_triad_and_prb04_bridges.json",
+    "results/v4_breakthroughs_report.json",
     ".github/workflows/verify.yml",
     "site/index.html",
     "paper/main.tex",
@@ -107,8 +113,8 @@ def main() -> int:
             errors.append(f"MISSING FILE: {rel}")
 
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    if version != "3.0.0":
-        errors.append(f"Expected VERSION == 3.0.0, found {version!r}")
+    if version != "4.0.0":
+        errors.append(f"Expected VERSION == 4.0.0, found {version!r}")
 
     # Load JSON files
     corpus = json.loads((ROOT / "data/literature_and_repo_corpus.json").read_text(encoding="utf-8"))
@@ -136,12 +142,12 @@ def main() -> int:
         errors.append(f"Expected 77 multi-domain findings, found {multi_domain}")
 
     # 2. Towers, bridges, ladder, corpus checks
-    if len(tb_doc["degree_ladder"]) != 61:
-        errors.append(f"Expected 61 ladder rows, found {len(tb_doc['degree_ladder'])}")
+    if len(tb_doc["degree_ladder"]) != 82:
+        errors.append(f"Expected 82 ladder rows, found {len(tb_doc['degree_ladder'])}")
     if len(tb_doc["towers"]) != 8:
         errors.append(f"Expected 8 towers, found {len(tb_doc['towers'])}")
-    if len(tb_doc["bridges"]) != 14:
-        errors.append(f"Expected 14 bridges, found {len(tb_doc['bridges'])}")
+    if len(tb_doc["bridges"]) != 17:
+        errors.append(f"Expected 17 bridges, found {len(tb_doc['bridges'])}")
     if len(corpus["literature_corpus"]) != 50:
         errors.append(f"Expected 50 literature entries, found {len(corpus['literature_corpus'])}")
     if len(corpus["email_correspondence_threads"]) != 12:
@@ -151,12 +157,12 @@ def main() -> int:
 
     # 3. Knowledge graph integrity + DOT/GraphML parity
     node_ids = [n["id"] for n in kg_doc["nodes"]]
-    if len(node_ids) != len(set(node_ids)) or len(node_ids) != 83:
-        errors.append(f"Expected 83 unique KG nodes, found {len(node_ids)} ({len(set(node_ids))} unique)")
+    if len(node_ids) != len(set(node_ids)) or len(node_ids) != 92:
+        errors.append(f"Expected 92 unique KG nodes, found {len(node_ids)} ({len(set(node_ids))} unique)")
     node_set = set(node_ids)
     edges = kg_doc["edges"]
-    if len(edges) != 104:
-        errors.append(f"Expected 104 KG edges, found {len(edges)}")
+    if len(edges) != 122:
+        errors.append(f"Expected 122 KG edges, found {len(edges)}")
     for e in edges:
         if e["source"] not in node_set or e["target"] not in node_set:
             errors.append(f"Dangling KG edge: {e}")
@@ -199,9 +205,9 @@ def main() -> int:
         return 1
 
     print(
-        "ALL ATLAS v3.0.0 INTEGRITY CHECKS PASSED: "
+        "ALL ATLAS v4.0.0 INTEGRITY CHECKS PASSED: "
         f"120 findings (10x12), 204 domain incidences (77 multi-domain), 50 literature refs, "
-        f"12 email threads, 9 repos, 61 ladder rows (N=2..13), 8 towers, 14 bridges, "
+        f"12 email threads, 9 repos, 82 ladder rows (N=2..21), 8 towers, 17 bridges, "
         f"{len(node_ids)} KG nodes, {len(edges)} KG edges, 0 sorry/admit/native_decide."
     )
     return 0

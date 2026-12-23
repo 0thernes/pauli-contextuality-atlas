@@ -1,0 +1,297 @@
+{
+  "schema_version": "4.0.0",
+  "infinite_even_n_separation": {
+    "universal_floor_ES": "3/256",
+    "universal_margin": "97409 > 86016",
+    "closed_form_theorem": "For all m >= 4 (even N = 2m >= 8), d(Q^-(4m-1,2)) >= v_Kramers(2m) + 2^{3m-11}",
+    "concrete_even_records_N8_to_N20": [
+      {
+        "m": 4,
+        "N": 8,
+        "closed_form_floor_gain": 2,
+        "exact_3_over_256_gain": 2,
+        "Q_minus_kramers": 38715475,
+        "Q_minus_lb": 38715477,
+        "W_kramers_transfer": 156705495,
+        "W_lb": 156705503,
+        "W_gain": 8,
+        "Q_plus_next_kramers_transfer": 630523685,
+        "Q_plus_next_lb": 630523717,
+        "Q_plus_next_gain": 32
+      },
+      {
+        "m": 5,
+        "N": 10,
+        "closed_form_floor_gain": 16,
+        "exact_3_over_256_gain": 18,
+        "Q_minus_kramers": 10706922704,
+        "Q_minus_lb": 10706922722,
+        "W_kramers_transfer": 42953654613,
+        "W_lb": 42953654685,
+        "W_gain": 72,
+        "Q_plus_next_kramers_transfer": 172066792550,
+        "Q_plus_next_lb": 172066792838,
+        "Q_plus_next_gain": 288
+      },
+      {
+        "m": 6,
+        "N": 12,
+        "closed_form_floor_gain": 128,
+        "exact_3_over_256_gain": 146,
+        "Q_minus_kramers": 2838356823881,
+        "Q_minus_lb": 2838356824027,
+        "W_kramers_transfer": 11361750922574,
+        "W_lb": 11361750923158,
+        "W_gain": 584,
+        "Q_plus_next_kramers_transfer": 45463655010652,
+        "Q_plus_next_lb": 45463655012989,
+        "Q_plus_next_gain": 2337
+      },
+      {
+        "m": 7,
+        "N": 14,
+        "closed_form_floor_gain": 1024,
+        "exact_3_over_256_gain": 1173,
+        "Q_minus_kramers": 738737573797180,
+        "Q_minus_lb": 738737573798353,
+        "W_kramers_transfer": 2955491494876484,
+        "W_lb": 2955491494881177,
+        "W_gain": 4693,
+        "Q_plus_next_kramers_transfer": 11823048444953944,
+        "Q_plus_next_lb": 11823048444972718,
+        "Q_plus_next_gain": 18774
+      },
+      {
+        "m": 8,
+        "N": 16,
+        "closed_form_floor_gain": 8192,
+        "exact_3_over_256_gain": 9387,
+        "Q_minus_kramers": 190643690853856546,
+        "Q_minus_lb": 190643690853865933,
+        "W_kramers_transfer": 762609673448543536,
+        "W_lb": 762609673448581086,
+        "W_gain": 37550,
+        "Q_plus_next_kramers_transfer": 3050508514925811024,
+        "Q_plus_next_lb": 3050508514925961227,
+        "Q_plus_next_gain": 150203
+      },
+      {
+        "m": 9,
+        "N": 18,
+        "closed_form_floor_gain": 65536,
+        "exact_3_over_256_gain": 75097,
+        "Q_minus_kramers": 48998604288647615727,
+        "Q_minus_lb": 48998604288647690824,
+        "W_kramers_transfer": 195996660166917707020,
+        "W_lb": 195996660166918007411,
+        "W_gain": 300391,
+        "Q_plus_next_kramers_transfer": 783991126709438272848,
+        "Q_plus_next_lb": 783991126709439474419,
+        "Q_plus_next_gain": 1201571
+      },
+      {
+        "m": 10,
+        "N": 20,
+        "closed_form_floor_gain": 524288,
+        "exact_3_over_256_gain": 600780,
+        "Q_minus_kramers": 12568345705551926613127,
+        "Q_minus_lb": 12568345705551927213907,
+        "W_kramers_transfer": 50273526656058378245308,
+        "W_lb": 50273526656058380648435,
+        "W_gain": 2403127,
+        "Q_plus_next_kramers_transfer": 201094394292209198388528,
+        "Q_plus_next_lb": 201094394292209208001050,
+        "Q_plus_next_gain": 9612522
+      }
+    ],
+    "N14_two_sided_W27_bracket": {
+      "lines": 6004799391312555,
+      "lower_bound": 2955491494881177,
+      "upper_bound_tau7_sq": 2964401629465856
+    }
+  },
+  "prb08_all_N_doily_spectrum": {
+    "cohomology_class_size": 1024,
+    "universal_all_N_weight_enumerator": [
+      [
+        3,
+        20
+      ],
+      [
+        4,
+        60
+      ],
+      [
+        5,
+        72
+      ],
+      [
+        6,
+        120
+      ],
+      [
+        7,
+        240
+      ],
+      [
+        8,
+        240
+      ],
+      [
+        9,
+        120
+      ],
+      [
+        10,
+        72
+      ],
+      [
+        11,
+        60
+      ],
+      [
+        12,
+        20
+      ]
+    ],
+    "forbidden_all_N": [
+      0,
+      1,
+      2,
+      13,
+      14,
+      15
+    ],
+    "linear_odd_parity_all_N": "256/256 maps satisfy Phi(pi) = 2*(Omega_2 ^ Omega_4) mod 4 => n^- odd for all linear doilies in all N >= 2",
+    "linear_4q_realized": [
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "quadratic_5q_realized": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "prb06_skew_hexagon_dichotomy": {
+    "H_class_2": {
+      "lines": 63,
+      "planar_points": 63,
+      "degree": 0,
+      "complement_degree": 0,
+      "complement_witness": "0x8002040e10325400"
+    },
+    "H_skew_2": {
+      "lines": 63,
+      "planar_points": 15,
+      "non_planar_points": 48,
+      "negative_lines": 20,
+      "degree": 0,
+      "witness": "0x9147c8965d283bc6",
+      "complement_degree": 24,
+      "disjoint_mermin_grids": 24,
+      "complement_witness": "0x240c000a440050c8"
+    },
+    "six_qubit_W11_2_triple_pairing_lines": 35847,
+    "six_qubit_pairings_exact_zero": [
+      "classical x classical",
+      "classical x skew",
+      "skew x skew"
+    ]
+  },
+  "cubic_kramers_and_steane_bridge": {
+    "pure_kramers_Tr_AB2_ladder_N3_to_N9": [
+      {
+        "N": 3,
+        "space": "W(5,2) \\ Q^-(5,2)",
+        "lines": 270,
+        "pure_kramers_lb": 54
+      },
+      {
+        "N": 4,
+        "space": "W(7,2) \\ Q^-(7,2)",
+        "lines": 4284,
+        "pure_kramers_lb": 1161
+      },
+      {
+        "N": 5,
+        "space": "W(9,2) \\ Q^-(9,2)",
+        "lines": 67320,
+        "pure_kramers_lb": 22286
+      },
+      {
+        "N": 6,
+        "space": "W(11,2) \\ Q^-(11,2)",
+        "lines": 1063920,
+        "pure_kramers_lb": 401997
+      },
+      {
+        "N": 7,
+        "space": "W(13,2) \\ Q^-(13,2)",
+        "lines": 16904160,
+        "pure_kramers_lb": 6975201
+      },
+      {
+        "N": 8,
+        "space": "W(15,2) \\ Q^-(15,2)",
+        "lines": 269467584,
+        "pure_kramers_lb": 117990017
+      },
+      {
+        "N": 9,
+        "space": "W(17,2) \\ Q^-(17,2)",
+        "lines": 4303290240,
+        "pure_kramers_lb": 1962019855
+      }
+    ],
+    "cubic_kramers_tightened": {
+      "W(7,2)\\Q^-(7,2)": {
+        "mu1_cert": "3523/125",
+        "new_lb": 1184,
+        "v3_lb": 857,
+        "gain": 327,
+        "ub": 1260
+      },
+      "Q^+(9,2)\\Q(8,2)": {
+        "bridge": "56-fold",
+        "new_lb": 5075,
+        "v3_lb": 3673,
+        "gain": 1402,
+        "ub": 5400
+      },
+      "W(9,2)\\Q^-(9,2)": {
+        "mu1_cert": "2152/25",
+        "new_lb": 22298,
+        "pure_lb": 22286,
+        "gain": 12
+      },
+      "Q^+(7,2)\\Q(6,2)": {
+        "exact_degree": 252,
+        "lines": 1260
+      },
+      "W(5,2)\\Q^+(5,2)": {
+        "exact_degree": 42,
+        "lines": 210
+      }
+    },
+    "steane_713_real_solid_bridge": {
+      "points": 63,
+      "lines": 651,
+      "degree": 0,
+      "cuts_3plus4_total": 35,
+      "all_35_cuts_qL_eq_qR": true,
+      "non_fano_bijections_W52": 28,
+      "fano_collapses_W32": 7
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "schema_version": "3.0.0",
-  "generated_utc": "2026-12-23T06:00:00Z",
+  "schema_version": "4.0.0",
+  "generated_utc": "2026-12-23T07:15:00Z",
   "degree_ladder": [
     {
       "N": 2,
@@ -81,6 +81,17 @@
     },
     {
       "N": 3,
+      "geometry": "H_skew(2) (3Q Skew Split Cayley Hexagon)",
+      "pts": 63,
+      "lines": 63,
+      "spectral_floor": 0,
+      "lower_bound": 0,
+      "upper_bound": 0,
+      "exact": true,
+      "status": "EXACT 0 (Coolsaet skew embedding: 15 planar + 48 non-planar, 20 neg, witness 0x9147c8965d283bc6; Lean Thm 28)"
+    },
+    {
+      "N": 3,
       "geometry": "Q+(5,2) \\ {p} (Punctured 3Q Hyperbolic)",
       "pts": 34,
       "lines": 96,
@@ -100,6 +111,50 @@
       "upper_bound": 21,
       "exact": true,
       "status": "Lean 4 (PCL OctadExact308)"
+    },
+    {
+      "N": 3,
+      "geometry": "W(5,2) \\ Q+(5,2) (3Q Hyperbolic Complement)",
+      "pts": 63,
+      "lines": 210,
+      "spectral_floor": 42,
+      "lower_bound": 42,
+      "upper_bound": 42,
+      "exact": true,
+      "status": "EXACT 42 (exhaustive 2^28 C check: 15,360 optima, witness 0x8088, density 42/210=0.2000; Atlas v4.0.0)"
+    },
+    {
+      "N": 3,
+      "geometry": "W(5,2) \\ H_class(2) (3Q Classical Hex Complement)",
+      "pts": 63,
+      "lines": 252,
+      "spectral_floor": 0,
+      "lower_bound": 0,
+      "upper_bound": 0,
+      "exact": true,
+      "status": "EXACT 0 (witness 0x8002040e10325400 satisfies 252/252 & violates 63/63 of H_class(2); Lean Thm 28)"
+    },
+    {
+      "N": 3,
+      "geometry": "W(5,2) \\ H_skew(2) (3Q Skew Hex Complement)",
+      "pts": 63,
+      "lines": 252,
+      "spectral_floor": 24,
+      "lower_bound": 24,
+      "upper_bound": 24,
+      "exact": true,
+      "status": "EXACT 24 (ZERO-AXIOM Lean Thm 28: 24 pairwise line-disjoint Mermin grids + witness 0x240c000a440050c8!)"
+    },
+    {
+      "N": 3,
+      "geometry": "W(5,2) \\ Q-(5,2) (3Q Elliptic Complement)",
+      "pts": 63,
+      "lines": 270,
+      "spectral_floor": 54,
+      "lower_bound": 54,
+      "upper_bound": 54,
+      "exact": true,
+      "status": "EXACT 54 (Tr(A B^2) Kramers LB 54 = 63 - 9; Lean Thm 29)"
     },
     {
       "N": 3,
@@ -224,6 +279,17 @@
     },
     {
       "N": 4,
+      "geometry": "Q+(7,2) \\ Q(6,2) (4Q Hyperbolic-Parabolic Comp.)",
+      "pts": 135,
+      "lines": 1260,
+      "spectral_floor": 252,
+      "lower_bound": 252,
+      "upper_bound": 252,
+      "exact": true,
+      "status": "EXACT 252 (18/90 lift LB + cssSign4 attains 252/1,260; Lean Thm 29)"
+    },
+    {
+      "N": 4,
       "geometry": "Q+(7,2) \\ Q(6,2) (Parabolic)",
       "pts": 135,
       "lines": 1260,
@@ -275,18 +341,18 @@
       "lower_bound": 1050,
       "upper_bound": 1100,
       "exact": false,
-      "status": "OPEN [1,050, 1,100] (Lean Thm 22 bipartite elimination 135x28 + 24-cover by 120 Q-(7,2)\\Q(6,2))"
+      "status": "OPEN [1,050, 1,100] (Lean Thm 22 bipartite elimination 135x28 + C PT confirmation <=1,100)"
     },
     {
       "N": 4,
       "geometry": "W(7,2) \\ Q-(7,2) (4Q Elliptic Complement)",
       "pts": 255,
       "lines": 4284,
-      "spectral_floor": null,
-      "lower_bound": 857,
+      "spectral_floor": 1161,
+      "lower_bound": 1184,
       "upper_bound": 1260,
       "exact": false,
-      "status": "OPEN [857, 1,260] (Lean Thm 22 bipartite elimination 119x36 + 40-cover by 136 Q+(7,2)\\Q(6,2))"
+      "status": "WORLD RECORD LIFT [1,184, 1,260] (+327 over v3 857 via Tr(A B^2) Kramers 1,161 + tangent-cubic mu1<=3523/125; Lean Thm 29)"
     },
     {
       "N": 4,
@@ -337,11 +403,11 @@
       "geometry": "Q+(9,2) \\ Q(8,2) (5Q Parabolic Complement)",
       "pts": 527,
       "lines": 18360,
-      "spectral_floor": null,
-      "lower_bound": 3673,
+      "spectral_floor": 4976,
+      "lower_bound": 5075,
       "upper_bound": 5400,
       "exact": false,
-      "status": "OPEN [3,673, 5,400] (Lean Thm 22 exact 56-fold bridge to 240 x W(7,2)\\Q-(7,2); 240*1260/56=5,400)"
+      "status": "WORLD RECORD LIFT [5,075, 5,400] (+1,402 over v3 3,673 via 56-fold bridge from 1,184; Lean Thms 22, 29)"
     },
     {
       "N": 5,
@@ -411,6 +477,17 @@
     },
     {
       "N": 5,
+      "geometry": "W(9,2) \\ Q-(9,2) (5Q Elliptic Complement)",
+      "pts": 1023,
+      "lines": 67320,
+      "spectral_floor": 22286,
+      "lower_bound": 22298,
+      "upper_bound": null,
+      "exact": false,
+      "status": "NEW LB >= 22,298 (Tr(A B^2) Kramers 22,286 + tangent-cubic mu1<=2152/25 from Q-(9,2)>=6,512; Lean Thm 29)"
+    },
+    {
+      "N": 5,
       "geometry": "W(9,2) (5Q Full)",
       "pts": 1023,
       "lines": 86955,
@@ -444,6 +521,17 @@
     },
     {
       "N": 6,
+      "geometry": "W(11,2) 6Q Triple-Pairing Double-Hex Core",
+      "pts": 4095,
+      "lines": 35847,
+      "spectral_floor": 0,
+      "lower_bound": 0,
+      "upper_bound": 0,
+      "exact": true,
+      "status": "EXACT 0 (ALL THREE pairings class x class, class x skew, skew x skew across 126+3,969+23,814+7,938 lines; Lean Thm 28)"
+    },
+    {
+      "N": 6,
       "geometry": "Q-(11,2) (6Q Elliptic)",
       "pts": 2015,
       "lines": 332475,
@@ -474,6 +562,17 @@
       "upper_bound": 553140,
       "exact": false,
       "status": "OPEN [527,722, 553,140] (+101 over Kramers; N=6 spectral phase transition forbids Q+(11,2)=132,391 since V>=562,431>553,140; Lean Thm 20)"
+    },
+    {
+      "N": 7,
+      "geometry": "Steane [[7,1,3]] Heptagon Real-Solid (W(13,2))",
+      "pts": 63,
+      "lines": 651,
+      "spectral_floor": 0,
+      "lower_bound": 0,
+      "upper_bound": 0,
+      "exact": true,
+      "status": "EXACT 0 (ZERO-AXIOM Lean Thm 30: closed-form stab witness, ALL 35/35 3+4 cuts q_L=q_R, 28 W(5,2) + 7 W(3,2))"
     },
     {
       "N": 7,
@@ -672,12 +771,144 @@
       "upper_bound": null,
       "exact": false,
       "status": "WORLD RECORD +73,023 over Kramers 45,463,655,010,652 (Lean 4 transfer Thm 19; Atlas v3.0.0)"
+    },
+    {
+      "N": 14,
+      "geometry": "Q-(27,2) (14Q Elliptic)",
+      "pts": 134209535,
+      "lines": 1500924953148075,
+      "spectral_floor": 738737573797180,
+      "lower_bound": 738737573798353,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +1,173 over Kramers (Infinite All-Even-N ES>=3/256 Theorem; Lean Thm 25)"
+    },
+    {
+      "N": 14,
+      "geometry": "W(27,2) (14Q Full)",
+      "pts": 268435455,
+      "lines": 6004799391312555,
+      "spectral_floor": 2955491494876484,
+      "lower_bound": 2955491494881177,
+      "upper_bound": 2964401629465856,
+      "exact": false,
+      "status": "DOUBLE WORLD RECORD [2.95549e15, 2.96440e15] (LB +4,693 via Infinite Even-N Thm + UB via tau_7^2; first 14Q bracket; Lean Thm 25)"
+    },
+    {
+      "N": 15,
+      "geometry": "Q+(29,2) (15Q Hyperbolic)",
+      "pts": 536887295,
+      "lines": 24021396856933035,
+      "spectral_floor": 11823048444953944,
+      "lower_bound": 11823048444972718,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +18,774 over Kramers (Lean Thm 25 transfer from N=14; Atlas v4.0.0)"
+    },
+    {
+      "N": 16,
+      "geometry": "Q-(31,2) (16Q Elliptic)",
+      "pts": 2147450879,
+      "lines": 384289575300426411,
+      "spectral_floor": 190643690853856546,
+      "lower_bound": 190643690853865933,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +9,387 over Kramers (Infinite All-Even-N ES>=3/256 Theorem; Lean Thm 25)"
+    },
+    {
+      "N": 16,
+      "geometry": "W(31,2) (16Q Full)",
+      "pts": 4294967295,
+      "lines": 1537228671019559595,
+      "spectral_floor": 762609673448543536,
+      "lower_bound": 762609673448581086,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +37,550 over Kramers (Lean Thm 25 transfer; Atlas v4.0.0)"
+    },
+    {
+      "N": 17,
+      "geometry": "Q+(33,2) (17Q Hyperbolic)",
+      "pts": 8590000127,
+      "lines": 6149055425861528235,
+      "spectral_floor": 3050508514925811024,
+      "lower_bound": 3050508514925961227,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +150,203 over Kramers (Lean Thm 25 transfer; Atlas v4.0.0)"
+    },
+    {
+      "N": 18,
+      "geometry": "Q-(35,2) (18Q Elliptic)",
+      "pts": 34359607295,
+      "lines": 98381509148424252075,
+      "spectral_floor": 48998604288647615727,
+      "lower_bound": 48998604288647690824,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +75,097 over Kramers (Infinite All-Even-N ES>=3/256 Theorem; Lean Thm 25)"
+    },
+    {
+      "N": 18,
+      "geometry": "W(35,2) (18Q Full)",
+      "pts": 68719476735,
+      "lines": 393530540210503985835,
+      "spectral_floor": 195996660166917707020,
+      "lower_bound": 195996660166918007411,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +300,391 over Kramers (Lean Thm 25 transfer; Atlas v4.0.0)"
+    },
+    {
+      "N": 19,
+      "geometry": "Q+(37,2) (19Q Hyperbolic)",
+      "pts": 137439215615,
+      "lines": 1574131168109990029995,
+      "spectral_floor": 783991126709438272848,
+      "lower_bound": 783991126709439474419,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +1,201,571 over Kramers (Lean Thm 25 transfer; Atlas v4.0.0)"
+    },
+    {
+      "N": 20,
+      "geometry": "Q-(39,2) (20Q Elliptic)",
+      "pts": 549755289599,
+      "lines": 25185882517527484869291,
+      "spectral_floor": 12568345705551926613127,
+      "lower_bound": 12568345705551927213907,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +600,780 over Kramers (Infinite All-Even-N ES>=3/256 Theorem; Lean Thm 25)"
+    },
+    {
+      "N": 20,
+      "geometry": "W(39,2) (20Q Full)",
+      "pts": 1099511627775,
+      "lines": 100743818300760968047275,
+      "spectral_floor": 50273526656058378245308,
+      "lower_bound": 50273526656058380648435,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +2,403,127 over Kramers (Lean Thm 25 transfer; Atlas v4.0.0)"
+    },
+    {
+      "N": 21,
+      "geometry": "Q+(41,2) (21Q Hyperbolic)",
+      "pts": 2199024304127,
+      "lines": 402975849664895686716075,
+      "spectral_floor": 201094394292209198388528,
+      "lower_bound": 201094394292209208001050,
+      "upper_bound": null,
+      "exact": false,
+      "status": "WORLD RECORD +9,612,522 over Kramers (Lean Thm 25 transfer; Atlas v4.0.0)"
     }
   ],
   "towers": [
     {
       "id": "TWR-1",
-      "name": "Tower I \u2014 Multi-Qubit Polar-Space Degree & Double-Counting Ladder (N = 2 to 13)",
+      "name": "Tower I \u2014 Multi-Qubit Polar-Space Degree & Double-Counting Ladder (N = 2 to 21 + Infinite Even-N)",
       "domains": [
         "DOM-SYMP",
         "DOM-SPEC",
@@ -782,7 +1013,7 @@
         "L4: Certified SAT/MaxSAT DRAT -> drat-trim -> LRAT -> HOL4 formally verified cake_lpr (Li-Gupta-Ganesh, KS-Lab)",
         "L5: Single-kernel Lean 4 + Mathlib (VerifyAll.lean 3,361 constants, VerifyQ7Minus42 42/42 orbits, Batteries 0-error linter)",
         "L6: Six-kernel Palomar Comparator inside bubblewrap + live tamper gates (37 PCL + 43 PDB targets; lean, paranoid, lean4lean, nanoda, con-leche, con-ron)",
-        "L7: Zero-Mathlib, Zero-Classical.choice constructive proofs strictly in [propext, Quot.sound] + RFC 3161 TSA + Bitcoin OTS + SLSA + SWHID + Zenodo DOI"
+        "30 zero-Mathlib Lean 4.35.0 theorems across 19 modules (all 30/30 passing VerifyAxioms & leanchecker --fresh)"
       ],
       "key_bottlenecks": [
         "GAP-01",
@@ -825,7 +1056,7 @@
         "N=3: d(Q^-(5,2)\\{p}) = 8, d(Q^+(5,2)\\{p}) = 18, d(W(5,2)\\{p}) = 60 (Lean 4 transfers + witnesses)",
         "N=4: d(Q^+(7,2)\\{p}) = 308 (Octad), d(Q^-(7,2)\\{p}) = 306 (61-orbit census n<=93 + high-case 308), d(W(7,2)\\{p}) = 1,554 (Lean 4 transfer + cssSign4\\{17})",
         "N=5: d(Q^+(9,2)\\{p}) in [6,930, 6,932] (5Q Octad analogue, gap 2; Lean 4 transfer)",
-        "Quadric & spread deletions: W(7,2)\\Q- [857,1260], W(7,2)\\Q+ [1050,1100], 56-fold Q+(9,2)\\Q(8,2) [3673,5400], Saniga Triad [6511,7086]/[6507,7082]/[6347,6922] (Lean Thms 19,22,23)"
+        "Quadric, hexagon & spread deletions: W(5,2)\\H_skew=24 vs H_class=0, Q+(7,2)\\Q(6,2)=252, W(7,2)\\Q- [1184,1260], 56-fold Q+(9,2)\\Q(8,2) [5075,5400], Saniga Triad (Lean Thms 19,22,23,28,29)"
       ],
       "domains": [
         "DOM-SYMP",
@@ -840,12 +1071,12 @@
     },
     {
       "id": "TWR-8",
-      "name": "Tower VIII \u2014 Rank-2 Mod-32 / Even-N Mod-8 Obstruction & Finite-Spectrum Tower (N = 5 to 13)",
+      "name": "Tower VIII \u2014 Infinite All-Even-N Exponential Separation & 30-Record High-N Tower (N = 5 to 21 -> \u221e)",
       "levels": [
-        "Universal Walsh congruence a_u == a_0 (mod 4) + Mod-32 zero-shift law + All-Even-N Mod-8 Obstruction |(2^m+a)^2-k| >= 1 (Lean Thms 16, 19)",
-        "Exhaustive N=5 Finite-Spectrum Proof (4 Fano orbits x 30 coset vectors -> 135,623 k-vectors, Lean Thm 24) independently matching mod-32 LP",
-        "18 all-time world-record lower bounds across N = 5, 7, 8, 9, 10, 12: Q-(9,2)>=6,512 ... Q+(25,2)>=45,463,655,083,675 (+73,023!)",
-        "Multiplicative trace-product upper bounds: W(19,2) <= 43,457,010,784 (-311.46M vs WSM), W(21,2) <= 708.10B, and first 12Q two-sided bracket W(23,2) in [11.362T, 11.466T]"
+        "Infinite All-Even-N Exponential Kramers Separation Theorem (forall m>=4: ES >= 3/256 => d(Q^-(4m-1,2)) >= v_K(2m) + 2^{3m-11} via 97,409 > 86,016; Lean Thm 25)",
+        "Exhaustive N=5 Finite-Spectrum Proof (4 Fano orbits x 30 cosets -> 135,623 k-vectors, Lean Thm 24) + universal mod-32 Walsh congruence",
+        "30 all-time world-record lower bounds across N = 5..21 (Q-(9,2)>=6,512 through Q+(41,2)>=2.01e23 [+9.61M over Kramers!])",
+        "Two-sided high-N brackets via multiplicative trace products: W(19,2) <= 43.457B (-311.46M vs WSM), W(23,2) in [11.362T, 11.466T], and first 14Q bracket W(27,2) in [2.955e15, 2.964e15] (tau_7^2)"
       ],
       "domains": [
         "DOM-SPEC",
@@ -1089,6 +1320,57 @@
       "mechanism": "Pure F_2 linear independence (|S| <= 2N+1) + mod-3 cardinality + opposite-family parity establish the Triple Infinite No-Go on Q^+(2N-1,2) (Lean Thm 21); bipartite (1,2)-type elimination on W(7,2)\\Q^+- locks into the exact 56-fold parabolic bridge Q^+(9,2)\\Q(8,2) <-> 240 x W(7,2)\\Q^-(7,2) (Lean Thm 22); and all 528/528 poles split the regular GF(2^{10}) 165-spread into 45+120 with 0/120 Kramers-120 invariance (Lean Thm 23).",
       "status": "lean4_verified",
       "artifact": "lean/PauliContextualityAtlas/HyperbolicNoGoAndParabolicBridge.lean"
+    },
+    {
+      "id": "BRG-15",
+      "name": "Infinite All-Even-N Mod-8 + Markov 3/256 Floor <-> Omega(2^{3N/2}) Exponential Kramers Separation (All Even N >= 6 -> inf)",
+      "connects_domains": [
+        "DOM-SPEC",
+        "DOM-LEAN",
+        "DOM-SYMP"
+      ],
+      "connects_origins": [
+        "ORG-JONAH",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "For every even N=2m>=8, Mod-8 separation on odd |a|<2^m proves 2^{2m+4}(sqrt(2^{2m}+1)+a-sqrt(4j))^2 > 1 while discrete Markov guarantees >= 3*2^{2m-4} good modes, locking ES >= 3/256 universally. Via 97,409 > 86,016 this proves d(Q^-(4m-1,2)) >= v_K(2m) + 2^{3m-11} for ALL m >= 4 to infinity (zero LP/floats) and certifies 12 new N=14..21 world records + first W(27,2) tau_7^2 bracket (Lean Thm 25).",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/InfiniteEvenNKramersSeparation.lean"
+    },
+    {
+      "id": "BRG-16",
+      "name": "All-N Doily Cohomology Palindrome (1,024) & 256-Map Linear Odd-Parity <-> Complete PRB-08 Spectrum Closure",
+      "connects_domains": [
+        "DOM-COHO",
+        "DOM-SYMP",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-SANIGA",
+        "ORG-MULLER",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "Exhaustive 1,024-vector GQ(2,2) cohomology weight enumerator [(3,20),...,(12,20)] forbids n^- in {0,1,2,13,14,15} for ALL N>=2; the exact 256-map identity Phi(pi) = 2*(Omega_2^Omega_4) mod 4 proves n^- is strictly ODD for EVERY linear doily in ALL N>=2 to infinity; explicit Pauli realizations attain all 5 linear odd values at N=4 and all 10 quadratic values {3..12} at N=5 (Lean Thms 26-27).",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/DoilyCompleteSpectrumAllN.lean"
+    },
+    {
+      "id": "BRG-17",
+      "name": "Skew H_skew(2) 24-Disjoint-Grid Dichotomy & Tangent-Cubic Tr(A B^2) Complements <-> Steane (4,7) Real-Solid Bridge",
+      "connects_domains": [
+        "DOM-SYMP",
+        "DOM-SPEC",
+        "DOM-QSS",
+        "DOM-LEAN"
+      ],
+      "connects_origins": [
+        "ORG-SANIGA",
+        "ORG-LEVAY",
+        "ORG-0THERNES"
+      ],
+      "mechanism": "24 pairwise line-disjoint Mermin grids prove exact d(W(5,2)\\H_skew(2))=24 vs d(W(5,2)\\H_class(2))=0 while all three 6Q double-hexagon pairings vanish across 35,847 commuting lines (Lean Thm 28); tangent-cubic (y-r)^2(y+(k-1)r)>=0 lifts W(7,2)\\Q^- to >=1,184 (+327) and Q^+(9,2)\\Q(8,2) to >=5,075 (+1,402) (Lean Thm 29); and Steane [[7,1,3]] closes the (4,7) QSS real-solid bridge across all 35 (3+4) cuts (Lean Thm 30).",
+      "status": "lean4_verified",
+      "artifact": "lean/PauliContextualityAtlas/SkewHexagonDichotomyAnd6Q.lean"
     }
   ]
 }

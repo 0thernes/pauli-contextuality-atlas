@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this atlas, dossier, knowledge graph, solver suite, or Lean 4 formalization, please cite it as below."
-title: "Pauli Contextuality Atlas (v3.0.0): A 120-Item 10-Class Defect Taxonomy, 8 Escalation Towers, 14 Bridges, 24 Zero-Mathlib Lean 4 Breakthroughs, 18 World-Record Bounds (N=5..12), and Triple Infinite No-Go Theorem"
+title: "Pauli Contextuality Atlas (v4.0.0): Infinite All-Even-N Exponential Kramers Separation, All-N Doily Spectrum & Linear Odd-Parity, Skew H(2) 24-Grid Dichotomy, Cubic-Kramers Complements, and 30 Zero-Mathlib Lean 4 Theorems"
 type: software
-version: "3.0.0"
+version: "4.0.0"
 date-released: "2026-12-23"
 authors:
   - family-names: "Donahue"
@@ -26,6 +26,9 @@ keywords:
   - "rank-2 Walsh compression"
   - "spectral phase transition"
   - "regular GF(2^10) spread"
+  - "infinite all-even-N Kramers separation"
+  - "skew split Cayley hexagon"
+  - "Steane real-solid"
   - "Lean 4"
   - "knowledge graph"
   - "hypergrams"

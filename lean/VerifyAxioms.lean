@@ -4,9 +4,9 @@
 import Solution
 
 /-!
-# Axiom Audit (`VerifyAxioms.lean`, v3.0.0 — 24 Machine-Checked Theorems)
+# Axiom Audit (`VerifyAxioms.lean`, v4.0.0 — 30 Machine-Checked Theorems)
 
-Prints exact kernel axioms for all twenty-four exported theorems in `Solution.lean`.
+Prints exact kernel axioms for all thirty exported theorems in `Solution.lean`.
 Expected output: strictly within Lean's standard axioms `[propext, Classical.choice, Quot.sound]`
 (ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`).
 -/
@@ -35,3 +35,9 @@ Expected output: strictly within Lean's standard axioms `[propext, Classical.cho
 #print axioms PauliContextualityAtlas.Solution.solve_parabolic_bridge_and_w72_elimination
 #print axioms PauliContextualityAtlas.Solution.solve_regular_gf1024_spread_theorem
 #print axioms PauliContextualityAtlas.Solution.solve_five_qubit_fano_and_coset_reduction
+#print axioms PauliContextualityAtlas.Solution.solve_infinite_even_n_kramers_separation
+#print axioms PauliContextualityAtlas.Solution.solve_doily_cohomology_and_linear_odd_parity_all_N
+#print axioms PauliContextualityAtlas.Solution.solve_doily_full_spectrum_realization
+#print axioms PauliContextualityAtlas.Solution.solve_skew_hexagon_dichotomy_and_6q_collapse
+#print axioms PauliContextualityAtlas.Solution.solve_cubic_kramers_quadric_complement_bounds
+#print axioms PauliContextualityAtlas.Solution.solve_steane_713_real_solid_3plus4_bridge

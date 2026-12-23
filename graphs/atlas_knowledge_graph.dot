@@ -1,6 +1,6 @@
 digraph PauliContextualityAtlas {
   rankdir=LR;
-  graph [fontname="Helvetica", fontsize=11, label="Pauli Contextuality Atlas v3.0.0 Knowledge Graph (83 Nodes, 104 Edges)"];
+  graph [fontname="Helvetica", fontsize=11, label="Pauli Contextuality Atlas v4.0.0 Knowledge Graph (92 Nodes, 122 Edges)"];
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
   edge [fontname="Helvetica", fontsize=8, color="#64748b"];
   "DOM-SYMP" [label="Symplectic Geometry & Doilies", fillcolor="#38bdf8"];
@@ -86,6 +86,15 @@ digraph PauliContextualityAtlas {
   "SOL-PARAB56" [label="SOLVED (Lean Thm 22): 56-Fold Q+(9,2)\Q(8,2) Bridge & W(7,2)\Q+- Elimination", fillcolor="#4ade80"];
   "SOL-GF1024" [label="SOLVED (Lean Thm 23): Regular GF(2^10) S_165 528/528 Split (45+120, 0 Kramers)", fillcolor="#4ade80"];
   "SOL-FANO30" [label="SOLVED (Lean Thm 24): N=5 4-Orbit Fano & 30-Coset XOR-Invariant Reduction", fillcolor="#4ade80"];
+  "BRG-15" [label="BRG-15: Infinite All-Even-N Mod-8 + Markov 3/256 Separation", fillcolor="#2dd4bf"];
+  "BRG-16" [label="BRG-16: All-N Doily Cohomology & 256-Map Linear Odd-Parity", fillcolor="#2dd4bf"];
+  "BRG-17" [label="BRG-17: Skew H(2) 24-Grid Dichotomy, Cubic Tr(AB^2) & Steane (4,7)", fillcolor="#2dd4bf"];
+  "SOL-INFEVEN" [label="SOLVED (Lean Thm 25): Infinite All-Even-N >= v_K + 2^{3m-11} & 30 Records (N=5..21)", fillcolor="#4ade80"];
+  "SOL-DOILY-ALLN" [label="SOLVED (Lean Thm 26): All-N Doily {3..12} Palindrome & Linear Odd-Parity", fillcolor="#4ade80"];
+  "SOL-DOILY-REAL" [label="SOLVED (Lean Thm 27): PRB-08 Realization N=4 Linear {3..11} & N=5 Quad {3..12}", fillcolor="#4ade80"];
+  "SOL-SKEWH2" [label="SOLVED (Lean Thm 28): PRB-06 d(W\H_skew)=24 (24 Grids) & 3x 35,847-Line 6Q=0", fillcolor="#4ade80"];
+  "SOL-CUBIC-AB2" [label="SOLVED (Lean Thm 29): Tangent-Cubic Tr(AB^2) W(7,2)\Q->=1,184 & Q+(9,2)\Q8>=5,075", fillcolor="#4ade80"];
+  "SOL-STEANE7" [label="SOLVED (Lean Thm 30): Steane [[7,1,3]] Real-Solid (63 pts, 651 lines, 35 cuts)", fillcolor="#4ade80"];
   "ORG-SANIGA" -> "TWR-2" [label="originated"];
   "ORG-SANIGA" -> "TWR-3" [label="originated"];
   "ORG-JONAH" -> "TWR-1" [label="spectral_floor"];
@@ -190,4 +199,22 @@ digraph PauliContextualityAtlas {
   "SOL-PARAB56" -> "PRB-12" [label="eliminates_w72_quadric_vars"];
   "SOL-GF1024" -> "PRB-11" [label="resolves_regular_spread_anatomy"];
   "SOL-N5N12" -> "TWR-5" [label="verified_zero_mathlib_lean4"];
+  "TWR-8" -> "BRG-15" [label="generalizes_to_all_even_N"];
+  "BRG-15" -> "SOL-INFEVEN" [label="proves_exponential_separation"];
+  "SOL-INFEVEN" -> "PRB-02" [label="proves_non_tight_all_even_N"];
+  "SOL-INFEVEN" -> "TWR-5" [label="verified_zero_mathlib_lean4"];
+  "TWR-2" -> "BRG-16" [label="powers_doily_cohomology"];
+  "BRG-16" -> "SOL-DOILY-ALLN" [label="proves_palindrome_and_odd_parity"];
+  "BRG-16" -> "SOL-DOILY-REAL" [label="realizes_complete_spectrum"];
+  "SOL-DOILY-ALLN" -> "PRB-08" [label="forbids_0_1_2_13_14_15_and_even_lin"];
+  "SOL-DOILY-REAL" -> "PRB-08" [label="closes_all_N_doily_spectrum"];
+  "TWR-6" -> "BRG-17" [label="unifies_skew_cubic_steane"];
+  "BRG-17" -> "SOL-SKEWH2" [label="proves_24_disjoint_grids_and_6q"];
+  "BRG-17" -> "SOL-CUBIC-AB2" [label="proves_tangent_cubic_complement_lifts"];
+  "BRG-17" -> "SOL-STEANE7" [label="closes_47_qss_real_solid"];
+  "SOL-SKEWH2" -> "PRB-06" [label="closes_classical_and_skew_dichotomy"];
+  "SOL-CUBIC-AB2" -> "PRB-04" [label="lifts_parabolic_complement_to_5075"];
+  "SOL-CUBIC-AB2" -> "PRB-12" [label="lifts_w72_elliptic_comp_to_1184"];
+  "SOL-STEANE7" -> "BRG-07" [label="completes_35_and_47_qss_hierarchy"];
+  "SOL-SKEWH2" -> "TWR-5" [label="verified_zero_axiom_lean4"];
 }

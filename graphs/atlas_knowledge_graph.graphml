@@ -3,7 +3,7 @@
   <key id="d0" for="node" attr.name="type" attr.type="string"/>
   <key id="d1" for="node" attr.name="label" attr.type="string"/>
   <key id="d2" for="edge" attr.name="relation" attr.type="string"/>
-  <graph id="PauliContextualityAtlasV3" edgedefault="directed">
+  <graph id="PauliContextualityAtlasV4" edgedefault="directed">
     <node id="DOM-SYMP"><data key="d0">domain</data><data key="d1">Symplectic Geometry &amp; Doilies</data></node>
     <node id="DOM-SPEC"><data key="d0">domain</data><data key="d1">Spectral &amp; Hoggar Bounds</data></node>
     <node id="DOM-COHO"><data key="d0">domain</data><data key="d1">Cohomology, Hypergrams &amp; Parity Circuits</data></node>
@@ -87,6 +87,15 @@
     <node id="SOL-PARAB56"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 22): 56-Fold Q+(9,2)\Q(8,2) Bridge &amp; W(7,2)\Q+- Elimination</data></node>
     <node id="SOL-GF1024"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 23): Regular GF(2^10) S_165 528/528 Split (45+120, 0 Kramers)</data></node>
     <node id="SOL-FANO30"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 24): N=5 4-Orbit Fano &amp; 30-Coset XOR-Invariant Reduction</data></node>
+    <node id="BRG-15"><data key="d0">bridge</data><data key="d1">BRG-15: Infinite All-Even-N Mod-8 + Markov 3/256 Separation</data></node>
+    <node id="BRG-16"><data key="d0">bridge</data><data key="d1">BRG-16: All-N Doily Cohomology &amp; 256-Map Linear Odd-Parity</data></node>
+    <node id="BRG-17"><data key="d0">bridge</data><data key="d1">BRG-17: Skew H(2) 24-Grid Dichotomy, Cubic Tr(AB^2) &amp; Steane (4,7)</data></node>
+    <node id="SOL-INFEVEN"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 25): Infinite All-Even-N &gt;= v_K + 2^{3m-11} &amp; 30 Records (N=5..21)</data></node>
+    <node id="SOL-DOILY-ALLN"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 26): All-N Doily {3..12} Palindrome &amp; Linear Odd-Parity</data></node>
+    <node id="SOL-DOILY-REAL"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 27): PRB-08 Realization N=4 Linear {3..11} &amp; N=5 Quad {3..12}</data></node>
+    <node id="SOL-SKEWH2"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 28): PRB-06 d(W\H_skew)=24 (24 Grids) &amp; 3x 35,847-Line 6Q=0</data></node>
+    <node id="SOL-CUBIC-AB2"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 29): Tangent-Cubic Tr(AB^2) W(7,2)\Q-&gt;=1,184 &amp; Q+(9,2)\Q8&gt;=5,075</data></node>
+    <node id="SOL-STEANE7"><data key="d0">solved</data><data key="d1">SOLVED (Lean Thm 30): Steane [[7,1,3]] Real-Solid (63 pts, 651 lines, 35 cuts)</data></node>
     <edge id="e0" source="ORG-SANIGA" target="TWR-2"><data key="d2">originated</data></edge>
     <edge id="e1" source="ORG-SANIGA" target="TWR-3"><data key="d2">originated</data></edge>
     <edge id="e2" source="ORG-JONAH" target="TWR-1"><data key="d2">spectral_floor</data></edge>
@@ -191,5 +200,23 @@
     <edge id="e101" source="SOL-PARAB56" target="PRB-12"><data key="d2">eliminates_w72_quadric_vars</data></edge>
     <edge id="e102" source="SOL-GF1024" target="PRB-11"><data key="d2">resolves_regular_spread_anatomy</data></edge>
     <edge id="e103" source="SOL-N5N12" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
+    <edge id="e104" source="TWR-8" target="BRG-15"><data key="d2">generalizes_to_all_even_N</data></edge>
+    <edge id="e105" source="BRG-15" target="SOL-INFEVEN"><data key="d2">proves_exponential_separation</data></edge>
+    <edge id="e106" source="SOL-INFEVEN" target="PRB-02"><data key="d2">proves_non_tight_all_even_N</data></edge>
+    <edge id="e107" source="SOL-INFEVEN" target="TWR-5"><data key="d2">verified_zero_mathlib_lean4</data></edge>
+    <edge id="e108" source="TWR-2" target="BRG-16"><data key="d2">powers_doily_cohomology</data></edge>
+    <edge id="e109" source="BRG-16" target="SOL-DOILY-ALLN"><data key="d2">proves_palindrome_and_odd_parity</data></edge>
+    <edge id="e110" source="BRG-16" target="SOL-DOILY-REAL"><data key="d2">realizes_complete_spectrum</data></edge>
+    <edge id="e111" source="SOL-DOILY-ALLN" target="PRB-08"><data key="d2">forbids_0_1_2_13_14_15_and_even_lin</data></edge>
+    <edge id="e112" source="SOL-DOILY-REAL" target="PRB-08"><data key="d2">closes_all_N_doily_spectrum</data></edge>
+    <edge id="e113" source="TWR-6" target="BRG-17"><data key="d2">unifies_skew_cubic_steane</data></edge>
+    <edge id="e114" source="BRG-17" target="SOL-SKEWH2"><data key="d2">proves_24_disjoint_grids_and_6q</data></edge>
+    <edge id="e115" source="BRG-17" target="SOL-CUBIC-AB2"><data key="d2">proves_tangent_cubic_complement_lifts</data></edge>
+    <edge id="e116" source="BRG-17" target="SOL-STEANE7"><data key="d2">closes_47_qss_real_solid</data></edge>
+    <edge id="e117" source="SOL-SKEWH2" target="PRB-06"><data key="d2">closes_classical_and_skew_dichotomy</data></edge>
+    <edge id="e118" source="SOL-CUBIC-AB2" target="PRB-04"><data key="d2">lifts_parabolic_complement_to_5075</data></edge>
+    <edge id="e119" source="SOL-CUBIC-AB2" target="PRB-12"><data key="d2">lifts_w72_elliptic_comp_to_1184</data></edge>
+    <edge id="e120" source="SOL-STEANE7" target="BRG-07"><data key="d2">completes_35_and_47_qss_hierarchy</data></edge>
+    <edge id="e121" source="SOL-SKEWH2" target="TWR-5"><data key="d2">verified_zero_axiom_lean4</data></edge>
   </graph>
 </graphml>
