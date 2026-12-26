@@ -1,0 +1,37 @@
+{
+  "title": "The Pauli Contextuality Atlas (v6.0.0): Exhaustive W(3,2) Quartic Closure, 2^60 Frembs Constancy, Pure-Kernel GAP-02 MET-SDP, Five-Front Frontier Expansion, and 38 Zero-Mathlib Lean 4 Theorems",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-23",
+  "version": "6.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "description": "Unified Pauli contextuality Atlas v6.0.0 (120 grounded findings across 10 classes x 12 items, 204 domain incidences, 77 multi-domain, 55 primary references, 12 audited correspondence threads, 9 verified 0thernes quantum repos, 82-row N=2..21 ladder, 8 Escalation Towers, 25 Cross-Domain Bridges, 110x159 directed knowledge graph, zero-CDN WCAG 2.2 AA Observatory, 0-warning 10-page AMS-LaTeX monograph) paired with 38 zero-Mathlib Lean 4.35.0 theorems across 28 library modules independently verified by Ubuntu leanchecker --fresh Solution (CI #51392655585): (1) Thms 1-30 (v1.0.0-v4.0.0 retained): PRB-03 D_4-triality 960+960 spreads, PRB-01 D(45)-elimination & IIIY flip 1,358, GAP-02 Kramers-28 & PRB-02 Kramers-120, BRG-01 H^1 parity-circuit duality, Two-Spread d=1 all N>=2, 6Q double-hexagon d=0, GAP-08 2*sqrt(2) SOS, Point-Deletion Tower N=2..5, N=5..21 improved lower bounds & Infinite All-Even-N Exponential Kramers Separation (forall m>=4), PRB-08 all-N doily spectrum & linear odd-parity, PRB-06 skew H(2) 24-grid dichotomy & 6Q 35,847-line collapse, Tr(A B^2) tangent-cubic complements (1,184/5,075/22,298), and Steane (4,7) real-solid; (2) Thms 31-35 (v5.0.0 Five-Front Expansion): exact all-N Quartic-Variance Identity & Universal Section-Square Master Cancellation (diff=0) with integer-variance lifts on W(7,2) (1,451->1,452) and W(9,2) (28,786->28,787) plus Magic-Ratio-17 -3 family; Catalan/Mihailescu all-N Hoggar (N=3) & real Pauli-flat psi_16 (N=4) uniqueness + closed-form GL(N,2) tower; Quantum Catalytic Space (BQCL subseteq DQC1) <-> Pauli Contextuality bridge (720-split Sp(4,2) 1+1 monotonicity vs 1+2 Gaussian-integer break 112/15->113/15, catalytic T-count >=3, >=4, DQC1=3 collapse); 3D KS Minimality Wall (Cabello 33/14 13-basis load-bearing core, Conway-Kochen 31 formal tree uncolorability, Peres 33, Hoffman-Singleton integer rank-3 PSD SOS 3*750 < 2,500); and Frembs 192-ovoid Cameron-Liebler classification + SI-C visibility wall shattering (3/5->7/17->0.3367-><1/500); (3) Thms 36-38 (v6.0.0 Exhaustive Closures & GAP-02): universal discrete Hamburger ceiling 36*beta^2 <= m(mu_4 - m^2) and unconditional exhaustive kernel verification of all 32,768 W(3,2) valuations (2,048 gauge orbits) proving max Tr(A_f^4)/4 = 477 < 525 (closing d(W(3,2))=3 directly from Okumura's 2) + Z[sqrt(3)] polynomial (t^2-6t-3)(t+3)^2 + conditional N=3..5 lifts; sound 6-sharded unit-propagation DFS over all 2^60 Boolean functions on Stab_2 proving exact necessity (w=1:0, w=2:192, w=3:0) plus unconditional 2-case n=3 constancy (w in {0,8} via 9>7 & 315>135, eliminating all canonical and non-canonical w=4 supports) and all-n>=3 global constancy; and GAP-02 closure (d(E'_{0,1,2})=252) via universal 56x56 Gershgorin-Cholesky + frustrated-triangle soundness, zero-carry Kronecker base-2^45 dot-product equivalence, pure-kernel verification of all 10/10 hard MET-SDP certificates (968 masks at SCALE=256), and standalone zero-float verification of all 18,240/18,240 matrices across all 19 W(5,2) orbits (n<=89). AI-assisted independent research; not externally peer reviewed.",
+  "keywords": [
+    "quantum contextuality",
+    "Pauli configurations",
+    "Kochen-Specker",
+    "Lean 4",
+    "formal verification",
+    "0thernes 0TH-2026-075"
+  ],
+  "notes": "Master Research Archive ID: 0TH-2026-075 (https://github.com/0thernes/0thernes-research-archive). Independent research preprint; not externally peer reviewed; AI-assisted under human direction.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/pauli-contextuality-atlas/releases/tag/v6.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/swh:1:snp:4c96d3e3d9a3621d419725a042d102cdf23e4d61",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    }
+  ]
+}
